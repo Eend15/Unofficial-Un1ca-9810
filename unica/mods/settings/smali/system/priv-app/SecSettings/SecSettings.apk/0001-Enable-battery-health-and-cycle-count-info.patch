@@ -1,0 +1,205 @@
+diff --git a/smali_classes3/com/samsung/android/settings/deviceinfo/batteryinfo/BatteryHealthPreferenceController.smali b/smali_classes3/com/samsung/android/settings/deviceinfo/batteryinfo/BatteryHealthPreferenceController.smali
+index 1bd4f66..eaa60c3 100644
+--- a/smali_classes3/com/samsung/android/settings/deviceinfo/batteryinfo/BatteryHealthPreferenceController.smali
++++ b/smali_classes3/com/samsung/android/settings/deviceinfo/batteryinfo/BatteryHealthPreferenceController.smali
+@@ -29,15 +29,62 @@
+ .end method
+ 
+ .method private getBatteryHealths()[J
+-    .locals 2
++    .locals 6
+ 
+-    iget-object p0, p0, Lcom/samsung/android/settings/deviceinfo/batteryinfo/BatteryHealthPreferenceController;->mBatteryManager:Landroid/os/BatteryManager;
++    iget-object v0, p0, Lcom/samsung/android/settings/deviceinfo/batteryinfo/BatteryHealthPreferenceController;->mBatteryManager:Landroid/os/BatteryManager;
+ 
+-    const/16 v0, 0x6b
++    const/16 v1, 0x6b
+ 
+-    invoke-virtual {p0, v0}, Landroid/os/BatteryManager;->semGetValuesAsLong(I)[J
++    invoke-virtual {v0, v1}, Landroid/os/BatteryManager;->semGetValuesAsLong(I)[J
+ 
+-    move-result-object p0
++    move-result-object v0
++
++    if-eqz v0, :un1ca_asoc_fallback
++
++    array-length v1, v0
++
++    if-lez v1, :un1ca_asoc_fallback
++
++    const/4 v1, 0x0
++
++    aget-wide v2, v0, v1
++
++    const-wide/16 v4, 0x0
++
++    cmp-long v1, v2, v4
++
++    if-gtz v1, :un1ca_health_done
++
++    :un1ca_asoc_fallback
++    const-string v1, "/sys/class/power_supply/battery/fg_asoc"
++
++    invoke-virtual {p0, v1}, Lcom/samsung/android/settings/deviceinfo/batteryinfo/BatteryRegulatoryPreferenceController;->readNodeAsInt(Ljava/lang/String;)I
++
++    move-result v1
++
++    if-gtz v1, :un1ca_asoc_ok
++
++    const-string v1, "/efs/FactoryApp/asoc"
++
++    invoke-virtual {p0, v1}, Lcom/samsung/android/settings/deviceinfo/batteryinfo/BatteryRegulatoryPreferenceController;->readNodeAsInt(Ljava/lang/String;)I
++
++    move-result v1
++
++    :un1ca_asoc_ok
++    if-lez v1, :un1ca_health_done
++
++    const/4 v0, 0x1
++
++    new-array v0, v0, [J
++
++    int-to-long v2, v1
++
++    const/4 v1, 0x0
++
++    aput-wide v2, v0, v1
++
++    :un1ca_health_done
++    move-object p0, v0
+ 
+     new-instance v0, Ljava/lang/StringBuilder;
+ 
+diff --git a/smali_classes3/com/samsung/android/settings/deviceinfo/batteryinfo/BatteryInfoUtils.smali b/smali_classes3/com/samsung/android/settings/deviceinfo/batteryinfo/BatteryInfoUtils.smali
+index 9fc23a0..fa794bf 100644
+--- a/smali_classes3/com/samsung/android/settings/deviceinfo/batteryinfo/BatteryInfoUtils.smali
++++ b/smali_classes3/com/samsung/android/settings/deviceinfo/batteryinfo/BatteryInfoUtils.smali
+@@ -156,76 +156,11 @@
+ .end method
+ 
+ .method public static isAvailableBatteryRegulatory(Landroid/content/Context;)Z
+-    .locals 3
++    .locals 1
+ 
+-    sget-boolean v0, Lcom/samsung/android/settings/Rune;->FEATURE_BATTERY_INFO_EU_REGULATORY_WITHOUT_BATTERY_IC:Z
++    const/4 v0, 0x1
+ 
+-    const/4 v1, 0x0
+-
+-    if-eqz v0, :cond_0
+-
+-    invoke-static {}, Lcom/samsung/android/settings/Rune;->isDomesticModel()Z
+-
+-    move-result v0
+-
+-    goto :goto_0
+-
+-    :cond_0
+-    move v0, v1
+-
+-    :goto_0
+-    const/4 v2, 0x1
+-
+-    if-eqz v0, :cond_1
+-
+-    goto :goto_1
+-
+-    :cond_1
+-    const-class v0, Landroid/os/BatteryManager;
+-
+-    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+-
+-    move-result-object p0
+-
+-    check-cast p0, Landroid/os/BatteryManager;
+-
+-    const/16 v0, 0x6a
+-
+-    invoke-virtual {p0, v0}, Landroid/os/BatteryManager;->semGetValueAsBoolean(I)Z
+-
+-    move-result p0
+-
+-    if-eqz p0, :cond_4
+-
+-    sget p0, Lcom/samsung/android/settings/deviceinfo/SecAboutDeviceItems;->ABOUTITEM_STATUS_EU_ECO_DESIGN:I
+-
+-    const/4 v0, -0x1
+-
+-    if-eq p0, v0, :cond_2
+-
+-    if-ne p0, v2, :cond_4
+-
+-    goto :goto_1
+-
+-    :cond_2
+-    sget-boolean p0, Lcom/samsung/android/settings/Rune;->FEATURE_BATTERY_INFO_EU_REGULATORY_ALL_REGION:Z
+-
+-    if-eqz p0, :cond_3
+-
+-    :goto_1
+-    return v2
+-
+-    :cond_3
+-    sget-boolean p0, Lcom/samsung/android/settings/Rune;->FEATURE_BATTERY_INFO_EU_REGULATORY:Z
+-
+-    if-eqz p0, :cond_4
+-
+-    sget-boolean p0, Lcom/samsung/android/settings/deviceinfo/batteryinfo/BatteryInfoUtils;->mIsCountryUnderEcoRegulatory:Z
+-
+-    return p0
+-
+-    :cond_4
+-    return v1
++    return v0
+ .end method
+ 
+ .method public static isExist(Ljava/lang/String;Z)Z
+diff --git a/smali_classes3/com/samsung/android/settings/deviceinfo/batteryinfo/SecBatteryCycleCountPreferenceController.smali b/smali_classes3/com/samsung/android/settings/deviceinfo/batteryinfo/SecBatteryCycleCountPreferenceController.smali
+index e810559..56afea7 100644
+--- a/smali_classes3/com/samsung/android/settings/deviceinfo/batteryinfo/SecBatteryCycleCountPreferenceController.smali
++++ b/smali_classes3/com/samsung/android/settings/deviceinfo/batteryinfo/SecBatteryCycleCountPreferenceController.smali
+@@ -35,24 +35,37 @@
+ .end method
+ 
+ .method private getCycleCountInfo(Ljava/lang/String;)Ljava/lang/String;
+-    .locals 0
++    .locals 2
+ 
+     invoke-virtual {p0, p1}, Lcom/samsung/android/settings/deviceinfo/batteryinfo/BatteryRegulatoryPreferenceController;->readNodeAsInt(Ljava/lang/String;)I
+ 
+-    move-result p0
++    move-result v0
++
++    const/4 v1, -0x1
++
++    if-ne v0, v1, :cond_check_div
++
++    const-string v0, "/sys/class/power_supply/battery/fg_cycle"
+ 
+-    const/4 p1, -0x1
++    invoke-virtual {p0, v0}, Lcom/samsung/android/settings/deviceinfo/batteryinfo/BatteryRegulatoryPreferenceController;->readNodeAsInt(Ljava/lang/String;)I
+ 
+-    if-ne p0, p1, :cond_0
++    move-result v0
++
++    if-ne v0, v1, :cond_return_val
+ 
+     const-string p0, ""
+ 
+     return-object p0
+ 
+-    :cond_0
+-    div-int/lit8 p0, p0, 0x64
++    :cond_check_div
++    const/16 v1, 0x64
++
++    if-lt v0, v1, :cond_return_val
++
++    div-int/lit8 v0, v0, 0x64
+ 
+-    invoke-static {p0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
++    :cond_return_val
++    invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+ 
+     move-result-object p0
+ 

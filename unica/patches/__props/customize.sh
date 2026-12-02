@@ -18,10 +18,14 @@ EVAL "echo \"ro.unica.device u:object_r:build_prop:s0 exact string\" >> \"$WORK_
 FINGERPRINT="unica/${TARGET_CODENAME}:"
 
 # version value is UN1CA version
-FINGERPRINT+="$(grep -o "^[0-9]\+\.[0-9]\+\.[0-9]\+" <<< "$ROM_VERSION")/"
+FP_VER="$(grep -o "^[0-9]\+\.[0-9]\+\.[0-9]\+" <<< "$ROM_VERSION" || true)"
+[ -n "$FP_VER" ] || FP_VER="${VERSION_MAJOR:-2}.${VERSION_MINOR:-0}.${VERSION_PATCH:-0}"
+FINGERPRINT+="${FP_VER}/"
 
 # build ID value is the UN1CA commit
-FINGERPRINT+="$(cut -d "-" -f 2 <<< "$ROM_VERSION")"
+FP_HASH="$(git -C "$SRC_DIR" rev-parse --short HEAD 2> /dev/null || echo "null")"
+FINGERPRINT+="$FP_HASH"
+unset FP_VER FP_HASH
 # append .dirty if dirty
 if grep -q -- "-dirty" <<< "$ROM_VERSION"; then
     FINGERPRINT+=".dirty/"
