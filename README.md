@@ -1,108 +1,185 @@
 <h1 align="center">
-  <img loading="lazy" src="readme-res/banner.png"/>
+  <img loading="lazy" src="readme-res/unofficial-un1ca-9810-oneui9-banner.webp" alt="Unofficial UN1CA One UI 9.0 for the Galaxy S9, S9+ and Note9"/>
 </h1>
 <p align="center">
-  <a href="https://github.com/salvogiangri/UN1CA/blob/sixteen/LICENSE"><img loading="lazy" src="https://img.shields.io/github/license/salvogiangri/UN1CA?style=for-the-badge&logo=github"/></a>
-  <a href="https://github.com/salvogiangri/UN1CA/commits/sixteen"><img loading="lazy" src="https://img.shields.io/github/last-commit/salvogiangri/UN1CA/sixteen?style=for-the-badge"/></a>
-  <a href="https://github.com/salvogiangri/UN1CA/stargazers"><img loading="lazy" src="https://img.shields.io/github/stars/salvogiangri/UN1CA?style=for-the-badge"/></a>
-  <a href="https://github.com/salvogiangri/UN1CA/actions/workflows/ci.yml"><img loading="lazy" src="https://img.shields.io/github/actions/workflow/status/salvogiangri/UN1CA/ci.yml?style=for-the-badge"/></a>
-  <a href="https://crowdin.com/project/UN1CA"><img loading="lazy" src="https://img.shields.io/badge/Crowdin-263238?style=for-the-badge&logo=crowdin"/></a>
+  <a href="LICENSE"><img loading="lazy" src="https://img.shields.io/github/license/Eend15/Unofficial-Un1ca-9810?style=for-the-badge&logo=github"/></a>
+  <a href="https://github.com/Eend15/Unofficial-Un1ca-9810/commits/Seventeen"><img loading="lazy" src="https://img.shields.io/github/last-commit/Eend15/Unofficial-Un1ca-9810/Seventeen?style=for-the-badge"/></a>
+  <a href="https://github.com/Eend15/Unofficial-Un1ca-9810/stargazers"><img loading="lazy" src="https://img.shields.io/github/stars/Eend15/Unofficial-Un1ca-9810?style=for-the-badge"/></a>
+  <img loading="lazy" src="https://img.shields.io/badge/Android-17-3DDC84?style=for-the-badge&logo=android&logoColor=white"/>
+  <img loading="lazy" src="https://img.shields.io/badge/One%20UI-9.0-1428A0?style=for-the-badge&logo=samsung&logoColor=white"/>
 </p>
-<p align="center">UN1CA <i>(/ˈu.ni.ka/)</i> is a work-in-progress custom firmware for Samsung Galaxy devices.</p>
+<p align="center">One UI 9.0 (Android 17) for the Exynos Galaxy S9, S9+ and Note9, built with the UN1CA build system.</p>
 
 <p align="center">
-  <a href="https://github.com/salvogiangri/UN1CA/discussions">🚀 Discussions</a>
+  <a href="https://t.me/+sE1dIX31j5w1OWRk">💬 Telegram</a>
   •
-  <a href="https://t.me/unicarom">💬 Telegram</a>
+  <a href="https://github.com/Eend15/Unofficial-Un1ca-9810/issues">🐞 Issues</a>
 </p>
 
-# What is UN1CA?
-UN1CA is a work-in-progress custom firmware for Samsung Galaxy devices, designed to provide a refined, optimized and more rich One UI experience.
-It is based on the latest and greatest iteration of Samsung's UX and it integrates numerous improvements, optimizations and exclusive features.
+# What is Unofficial UN1CA 9810?
+Unofficial UN1CA 9810 is a community port of [UN1CA](https://github.com/salvogiangri/UN1CA) to the Exynos 9810 Galaxy S9, Galaxy S9+ and Galaxy Note9. This branch (`Seventeen`) brings **One UI 9.0 on Android 17 QPR1** to these phones, using the Galaxy S24 FE firmware as the base.
 
-The UN1CA build system automatically builds the required tools, downloads and extracts firmware components, applies the required patches and generates a flashable zip for the target device.
+The UN1CA build system downloads and extracts the Samsung firmware, applies the patches, adds the Exynos 9810 device support and produces a flashable recovery zip, all in one command.
 
-The goal is to deliver a fast, smooth and modern UX while offering additional tools, modifications and system‑level enhancements tailored for power users.
+This is an unofficial port. It is not affiliated with Samsung or with the upstream UN1CA maintainers.
 
-Any form of contribution, suggestions, bug report or feature request for the project will be welcome.
+> [!WARNING]
+> **Work in progress.** One UI 9 on Exynos 9810 is still being brought up. Expect bugs and check [Status](#status) before flashing.
+
+# Supported devices
+| Device | Codename | Models |
+|---|---|---|
+| Galaxy S9 (Exynos) | `starlte` | SM-G960F, SM-G960FD, SM-G960N |
+| Galaxy S9+ (Exynos) | `star2lte` | SM-G965F, SM-G965FD, SM-G965N |
+| Galaxy Note9 (Exynos) | `crownlte` | SM-N960F, SM-N960FD, SM-N960N |
+
+**Snapdragon models are not supported.**
+
+# Base
+- **One UI 9.0 / Android 17 QPR1**, from the Galaxy S24 FE (`SM-S721B/EUX`, S721BXXSGEZK1)
+- Extra parts (dynamic resolution, Adaptive colour tone) from the Galaxy S24+ (`SM-S926B/EUX`, S926BXXSJEZK1)
+- Stock S9/S9+/Note9 firmware for the device-specific files
+- DS-ACK V1.14 kernel with KernelSU Next and SuSFS
+- EROFS by default, EXT4 optional
 
 # Features
-### Core features:
-- Based on the latest stable Galaxy S22 firmware
-- EROFS powered
-- Galaxy S25 wallpapers/sounds included
-- Galaxy AI support
-  - Audio eraser
-  - Browsing assist
-  - Call assist
-  - Drawing assist
-  - Interpreter
-  - Note assist
-  - Now brief
-  - Photo assist
-  - Semantic search
-  - Transcript assist
-  - Writing assist
-- High end animations
-- Native/live blur support
-- AOD clock transition support
-- Adaptive color tone support
-- Adaptive refresh rate support
-- Extra brightness support
-- Picture remaster support
-- Object, shadow and reflection eraser support
-- Image clipper support
-- Multi user support
-- Samsung DeX support*
-- Camera privacy toggle support
-- Debloated from useless system services/additional apps
-- Dual Messenger available for all apps
-- Custom FlipFont fonts support
-- Outdoor mode support
-- Auto PIN confirm with 4 digits
-- [BluetoothLibraryPatcher](https://github.com/3arthur6/BluetoothLibraryPatcher) integrated
-- [KnoxPatch](https://github.com/salvogiangri/KnoxPatch) integrated
-- Extra CSC features enabled (Call recording, Hiya, Network speed in status bar, AltZLife)
-
-\* DeX via HDMI not available for devices without USB-C DP support
-
-### UN1CA-exclusive features:
-- Integrated OTA updates app
-- Native/live blur toggle
-- One UI Home animations option
-- Vulkan renderer toggle
-- Key attestation spoof ([TrickyStore](https://github.com/5ec1cff/TrickyStore)) options*
-- Play Integrity Fix integrated
-- Ability to hide installed apps ([Hide My Applist](https://github.com/Dr-TSNG/Hide-My-Applist))
-- Ability to hide developer options
-- Allow app downgrade toggle
-- Allow installing apps with old targetSdk toggle
-- Allow secure screenshot toggle
-- Screenshot/screen recording detection toggle
-- Unlimited backup storage on Google Photos
-- Games FPS unlock toggle
+### From UN1CA
+- High-end animations, native/live blur
+- AOD clock transition, outdoor mode, extra brightness
+- Adaptive colour tone (fully ported, using the light sensor's colour temperature)
+- Dual Messenger for all apps, custom FlipFont fonts, multi-user
+- Extra CSC features (call recording, network speed in the status bar)
+- [KnoxPatch](https://github.com/salvogiangri/KnoxPatch) and [BluetoothLibraryPatcher](https://github.com/3arthur6/BluetoothLibraryPatcher) integrated
+- UN1CA settings: Play Integrity fix, key attestation spoof\*, hide installed apps, hide developer options, allow app downgrade, allow old targetSdk apps, allow secure screenshots, games FPS unlock and more
 
 \* Requires a valid keybox
 
-# Licensing
-This project is licensed under the terms of the [GNU General Public License v3.0](LICENSE). External dependencies might be distributed under a different license, such as:
-- [android-tools](https://github.com/nmeum/android-tools), licensed under the [Apache License 2.0](https://github.com/nmeum/android-tools/blob/master/LICENSE)
-- [apktool](https://github.com/iBotPeaches/Apktool), licensed under the [Apache License 2.0](https://github.com/iBotPeaches/Apktool/blob/master/LICENSE.md)
-- [erofs-utils](https://github.com/sekaiacg/erofs-utils/), dual license ([GPL-2.0](https://github.com/sekaiacg/erofs-utils/blob/dev/LICENSES/GPL-2.0), [Apache-2.0](https://github.com/sekaiacg/erofs-utils/blob/dev/LICENSES/Apache-2.0))
-- [img2sdat](https://github.com/xpirt/img2sdat), licensed under the [MIT License](https://github.com/xpirt/img2sdat/blob/master/LICENSE)
-- [platform_build](https://android.googlesource.com/platform/build/) (ext4_utils, f2fs_utils, signapk), licensed under the [Apache License 2.0](https://source.android.com/docs/setup/about/licenses)
+### Exynos 9810 port
+- Dedicated `exynos9810` platform with S9, S9+ and Note9 targets
+- Automatic repartitioning on first install (bigger system/vendor/odm for One UI 9)
+- Installer that flashes the matching DS-ACK kernel for EROFS or EXT4
+- **KernelSU Next** manager preinstalled
+- Rear fingerprint sensor with the S9 enrollment screens and swipe enrollment
+- Face unlock and iris scanner from the stock firmware, Intelligent Scan
+- Power + Volume down screenshot, correct device names (Galaxy S9 / S9+ / Note9)
+- Camera with the S9 single and S9+/Note9 dual camera setups
+- Smooth app switching: fix for the One UI Home recents freeze on fast app switching
+- Fast lock screen and developer settings (no 5 second engineering-mode wait)
+- NFC and contactless payments settings
+- 60 Hz panel handled correctly (no broken 120 Hz option)
 
-# Contributors
-<a href="https://github.com/salvogiangri/UN1CA/graphs/contributors"><img loading="lazy" src="https://contrib.rocks/image?repo=salvogiangri/UN1CA"/></a>
+# Status
+| Area | State |
+|---|---|
+| Boot, display, touch, Wi-Fi | ✅ Working |
+| Camera | ✅ Working |
+| Face unlock, iris scanner | ✅ Working |
+| Fingerprint | 🚧 Working, swipe enrollment being finished |
+| NFC | ✅ Service and settings working, tag/payment test pending |
+| Adaptive colour tone, outdoor mode | ✅ Working |
+| Bluetooth | ⚠️ Scan and pairing work, **audio (A2DP) is not working yet** |
+| Mobile data, calls | ❓ Not verified yet |
+
+Report bugs in the [Telegram group](https://t.me/+sE1dIX31j5w1OWRk) or as a [GitHub issue](https://github.com/Eend15/Unofficial-Un1ca-9810/issues), with a logcat if you can.
+
+# Building
+Use **Ubuntu 24.04**, natively or in WSL. In WSL, keep the source on the Linux filesystem (under `~`, not `/mnt/c`). Plan for about **100 GB of free space**.
+
+### 1. Install the dependencies
+```bash
+sudo apt update
+sudo apt install -y git git-lfs build-essential clang lld llvm cmake ninja-build \
+  pkg-config golang-go openjdk-21-jdk-headless python3 python3-venv python3-pip \
+  python3-cryptography p7zip-full bc brotli cpio curl webp ffmpeg file attr lz4 \
+  zstd zip unzip xxd rsync perl secilc protobuf-compiler libprotobuf-dev \
+  libbrotli-dev liblz4-dev libzstd-dev liblzma-dev libpcre2-dev libgtest-dev \
+  libunwind-dev zlib1g-dev
+```
+The first build also compiles the project's own tools (apktool, android-tools, erofs-utils, samloader, signapk) into `out/tools`. This happens automatically, once.
+
+### 2. Get the source
+```bash
+git clone --recurse-submodules -b Seventeen https://github.com/Eend15/Unofficial-Un1ca-9810.git
+cd Unofficial-Un1ca-9810
+```
+
+### 3. Add the device files that are not in git
+Two folders are too large for git and must be added by hand before building:
+
+| Path | Contents |
+|---|---|
+| `platform/exynos9810/blobs/` | Exynos 9810 vendor, device and runtime blobs (about 1.8 GB) |
+| `platform/exynos9810/prebuilt/` | DS-ACK V1.14 kernel zips, see [`prebuilt/README.md`](platform/exynos9810/prebuilt/README.md) for names and SHA-256 sums |
+
+Ask in the [Telegram group](https://t.me/+sE1dIX31j5w1OWRk) for the current blobs package. Both folders are ignored by git, so they stay in place when you pull updates.
+
+### 4. Firmware
+The build **downloads and extracts the firmware itself** from Samsung's servers:
+- Base: Galaxy S24 FE `SM-S721B/EUX` and Galaxy S24+ `SM-S926B/EUX`
+- Device: `SM-G960F`, `SM-G965F` or `SM-N960F` (`PHN`)
+
+To use your own copies instead, put the **extracted** firmware in `out/fw/` (for example `out/fw/SM-S721B_EUX`, `out/fw/SM-G965F_PHN`), each with an `.extracted` marker. A firmware zip alone is not enough.
+
+### 5. Build the ROM
+Choose your device, then build the flashable zip:
+```bash
+# Galaxy S9
+source buildenv.sh starlte
+# Galaxy S9+
+source buildenv.sh star2lte
+# Galaxy Note9
+source buildenv.sh crownlte
+
+unica make_rom -z
+```
+The zip is written to `out/`. If a build stops halfway, `unica make_rom -z -r` continues at the step that failed instead of starting over.
+
+**Options** (export before `unica make_rom`):
+| Variable | Default | Use |
+|---|---|---|
+| `EXYNOS9810_TARGET_OS_FILE_SYSTEM_TYPE` | `erofs` | `ext4` for an EXT4 build |
+| `EXYNOS9810_KERNEL_VARIANT` | `Permissive-KernelSU` | `Enforcing-KernelSU` for SELinux enforcing |
+
+For example, an EXT4 build with the enforcing kernel:
+```bash
+source buildenv.sh star2lte
+export EXYNOS9810_TARGET_OS_FILE_SYSTEM_TYPE=ext4
+export EXYNOS9810_KERNEL_VARIANT=Enforcing-KernelSU
+unica make_rom -z
+```
+
+# Installing
+### Before you start
+- Only for the [supported Exynos models](#supported-devices). **Snapdragon models are not supported.**
+- **Back up your files, EFS and modem.** The first install repartitions the phone, which **erases all data and internal storage**. Updating to a newer build of this ROM keeps your data.
+- Flash the [custom TWRP](https://drive.google.com/drive/u/1/folders/1fHC1F6aZkXxVGCHYRtzU_RQqX51rYGtk) for your device in Download Mode. It supports **EROFS** and **ROM zips larger than 5 GB**.
+
+### Flash the ROM
+1. Copy the ROM zip for your device to a **microSD card or USB OTG drive** (internal storage is erased on the first install).
+2. Boot into TWRP, tap **Install**, select the zip and swipe to flash. The installer checks the battery (at least 15% or charging) and the zip first, then repartitions if needed and installs the matching kernel.
+3. If it stops with a partition or recovery refresh error, reboot to TWRP, go to **Wipe > Format Data**, type `yes`, and flash again.
+4. Coming from One UI 8 or older, or seeing encryption/mount errors: **Wipe > Format Data**, type `yes`.
+5. **Reboot > System**. The first boot can take several minutes.
+
+### Disclaimer
+Flashing a custom ROM is at your own risk. It can void your warranty, erase your data or make your phone unusable. The maintainers are not responsible for any damage.
+
+# Branches
+| Branch | Content |
+|---|---|
+| `Seventeen` | **One UI 9.0 / Android 17** (this branch, in development) |
+| `Android-16` | One UI 8.0 / Android 16 |
+| `Qpr2` | Reserved for Android 16 QPR2 |
 
 # Credits
-A special thanks goes to the following for their invaluable contributions in no particular order:
-- **[ShaDisNX255](https://github.com/ShaDisNX255)** for his help, time and for his [NcX ROM](https://github.com/ShaDisNX255/NcX_Stock) which inspired this project
-- **[DavidArsene](https://github.com/DavidArsene)** for his help and time
-- **[paulowesll](https://github.com/paulowesll)** for his help and support
-- **[Simon1511](https://github.com/Simon1511)** for his support and some of the device-specific patches
-- **[ananjaser1211](https://github.com/ananjaser1211)** for troubleshooting and his time
-- **[Fede2782](https://github.com/Fede2782)** for his contributions and help with Exynos/MTK support
-- **[iDrinkCoffee](https://github.com/iDrinkCoffee-TG)** and **[RisenID](https://github.com/RisenID)** for their support
-- **[LineageOS Team](https://www.lineageos.org/)** for their original [OTA updater implementation](https://github.com/LineageOS/android_packages_apps_Updater)
-- *All the UN1CA project forks, contributors, testers and users ❤️*
+- [salvogiangri](https://github.com/salvogiangri) and all [UN1CA contributors](https://github.com/salvogiangri/UN1CA/graphs/contributors) for UN1CA and its build system
+- The Galaxy S9, S9+ and Note9 kernel and development community
+- Everyone who tests builds and reports bugs ❤️
+
+# License
+This project is licensed under the [GNU General Public License v3.0](LICENSE). External dependencies may use a different license:
+- [android-tools](https://github.com/nmeum/android-tools), [Apache License 2.0](https://github.com/nmeum/android-tools/blob/master/LICENSE)
+- [apktool](https://github.com/iBotPeaches/Apktool), [Apache License 2.0](https://github.com/iBotPeaches/Apktool/blob/master/LICENSE.md)
+- [erofs-utils](https://github.com/sekaiacg/erofs-utils/), dual license ([GPL-2.0](https://github.com/sekaiacg/erofs-utils/blob/dev/LICENSES/GPL-2.0), [Apache-2.0](https://github.com/sekaiacg/erofs-utils/blob/dev/LICENSES/Apache-2.0))
+- [img2sdat](https://github.com/xpirt/img2sdat), [MIT License](https://github.com/xpirt/img2sdat/blob/master/LICENSE)
+- [platform_build](https://android.googlesource.com/platform/build/) (ext4_utils, f2fs_utils, signapk), [Apache License 2.0](https://source.android.com/docs/setup/about/licenses)
