@@ -1,0 +1,11 @@
+--- a/smali/com/android/server/input/KeyGestureController.smali
++++ b/smali/com/android/server/input/KeyGestureController.smali
+@@ -735,7 +735,7 @@
+     iput-object p8, v0, Landroid/hardware/input/AidlKeyGestureEvent;->eventTimes:[J
+ 
+     :cond_0
+-    sget-boolean p0, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_GLOBAL_ACTION:Z
++    sget-boolean p0, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_SCREENSHOT_SIDE_KEY:Z
+ 
+     if-eqz p0, :cond_1
+ 

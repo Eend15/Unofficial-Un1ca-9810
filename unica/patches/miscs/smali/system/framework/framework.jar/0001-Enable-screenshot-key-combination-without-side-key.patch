@@ -1,0 +1,11 @@
+--- a/smali_classes6/com/samsung/android/rune/InputRune.smali
++++ b/smali_classes6/com/samsung/android/rune/InputRune.smali
+@@ -637,7 +637,7 @@
+ 
+     sput-boolean v5, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_GLOBAL_ACTION:Z
+ 
+-    sput-boolean v5, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_SCREENSHOT_SIDE_KEY:Z
++    sput-boolean v6, Lcom/samsung/android/rune/InputRune;->PWM_KEY_COMBINATION_SCREENSHOT_SIDE_KEY:Z
+ 
+     const-string/jumbo v7, "ro.csc.country_code"
+ 
