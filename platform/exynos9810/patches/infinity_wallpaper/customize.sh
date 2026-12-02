@@ -37,6 +37,7 @@ if [ -n "$PAYLOAD_DIR" ]; then
     python3 "$MODPATH/merge_catalog.py" \
         "$_WP_DIR/res/raw/resources_info.json" \
         "$_WP_DIR/res/raw/E12-resources_info.json" \
+        "$_WP_DIR/apktool.yml" \
         || ABORT "Failed to merge S9 Infinity + S24 FE wallpaper catalog"
     unset _WP_DIR
 

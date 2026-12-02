@@ -56,7 +56,6 @@ def merge_catalog(catalog_path: Path) -> None:
         })
         idx += 1
 
-    # Append donor S24 FE wallpapers after the 5 native S9 Infinity wallpapers
     for item in orig_phone:
         entry = dict(item)
         entry["index"] = idx
@@ -72,8 +71,23 @@ def merge_catalog(catalog_path: Path) -> None:
     catalog_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     print(f"Merged {len(INFINITY_ITEMS)} S9 Infinity + {len(orig_phone)} S24 FE entries -> {len(merged)} total in {catalog_path.name}")
 
+def ensure_uncompressed_mp4(apktool_yml: Path) -> None:
+    if not apktool_yml.is_file():
+        return
+    text = apktool_yml.read_text(encoding="utf-8")
+    if "\n- mp4\n" in text or "  - mp4\n" in text:
+        return
+    if "doNotCompress:\n" in text:
+        text = text.replace("doNotCompress:\n", "doNotCompress:\n- mp4\n", 1)
+    else:
+        text = text.rstrip() + "\ndoNotCompress:\n- mp4\n"
+    apktool_yml.write_text(text, encoding="utf-8")
+    print(f"Added mp4 to doNotCompress in {apktool_yml}")
+
 if __name__ == "__main__":
     for arg in sys.argv[1:]:
         p = Path(arg)
-        if p.is_file():
+        if p.name == "apktool.yml":
+            ensure_uncompressed_mp4(p)
+        elif p.is_file():
             merge_catalog(p)
