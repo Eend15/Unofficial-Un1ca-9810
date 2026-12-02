@@ -14,6 +14,30 @@ index c2934c1..9ef412c 100644
  
      const-string/jumbo v0, "ultrasonic"
  
+diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFingerprintEnrollClient.smali b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFingerprintEnrollClient.smali
+index 92e66dd..eec820c 100644
+--- a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFingerprintEnrollClient.smali
++++ b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFingerprintEnrollClient.smali
+@@ -1119,10 +1119,17 @@
+ 
+     const/4 v9, 0x0
+ 
+-    const/4 v11, 0x0
+-
+     const/4 v13, 0x0
+ 
++    const/16 v11, 0x12
++
++    if-ne p1, v11, :un1ca_not_swipe_enroll
++
++    const/4 v13, 0x1
++
++    :un1ca_not_swipe_enroll
++    const/4 v11, 0x0
++
+     const/4 v14, 0x0
+ 
+     const/4 v15, 0x0
 diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/Sensor.smali b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/Sensor.smali
 index 759de7c..32e2e4f 100644
 --- a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/Sensor.smali
