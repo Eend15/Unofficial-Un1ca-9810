@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<favorites
+  xmlns:launcher="http://schemas.android.com/apk/res-auto/com.android.launcher3">
+    <homeGridInfo default="4x6" />
+    <home>
+        <appwidget className="com.sec.android.daemonapp.appwidget.WeatherForecastWidget" packageName="com.sec.android.daemonapp" screen="0" spanX="2" spanY="2" x="0" y="2" />
+        <favorite className="com.sec.android.app.samsungapps.SamsungAppsMainActivity" packageName="com.sec.android.app.samsungapps" screen="0" x="0" y="5" />
+        <favorite className="com.android.vending.AssetBrowserActivity" packageName="com.android.vending" screen="0" x="1" y="5" />
+        <favorite className="com.samsung.android.gallery.app.activity.GalleryActivity" packageName="com.sec.android.gallery3d" screen="0" x="2" y="5" />
+        <folder screen="0" title="Google" x="3" y="5">
+            <favorite className="com.google.android.googlequicksearchbox.SearchActivity" packageName="com.google.android.googlequicksearchbox" screen="0" />
+            <favorite className="com.google.android.apps.chrome.Main" packageName="com.android.chrome" screen="1" />
+            <favorite className="com.google.android.gm.ConversationListActivityGmail" packageName="com.google.android.gm" screen="2" />
+            <favorite className="com.google.android.maps.MapsActivity" packageName="com.google.android.apps.maps" screen="3" />
+            <favorite className="com.google.android.youtube.app.honeycomb.Shell$HomeActivity" packageName="com.google.android.youtube" screen="4" />
+            <favorite className="com.google.android.apps.docs.app.NewMainProxyActivity" packageName="com.google.android.apps.docs" screen="5" />
+            <favorite className="com.google.android.apps.youtube.music.activities.MusicActivity" packageName="com.google.android.apps.youtube.music" screen="6" />
+            <favorite className="com.google.android.videos.GoogleTvEntryPoint" packageName="com.google.android.videos" screen="7" />
+            <favorite className="com.google.android.apps.tachyon.MainActivity" packageName="com.google.android.apps.tachyon" screen="8" />
+            <favorite className="com.google.android.apps.photos.home.HomeActivity" packageName="com.google.android.apps.photos" screen="9" />
+            <favorite className="com.google.commerce.tapandpay.android.wallet.WalletActivity" packageName="com.google.android.apps.walletnfcrel" screen="10" />
+        </folder>
+    </home>
+    <hotseat launcher:refPackageName="">
+        <favorite className="com.samsung.android.dialer.DialtactsActivity" packageName="com.samsung.android.dialer" screen="0" />
+        <favorite className="com.google.android.apps.messaging.ui.ConversationListActivity" packageName="com.google.android.apps.messaging" screen="1" />
+        <favorite className="com.sec.android.app.camera.Camera" packageName="com.sec.android.app.camera" screen="2" />
+    </hotseat>
+</favorites>
