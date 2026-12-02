@@ -206,3 +206,5 @@ if [ -f "$WORK_DIR/system/system/lib64/libhwui.so" ]; then
     python3 "$MODPATH/patch_libhwui_seal.py" "$WORK_DIR/system/system/lib64/libhwui.so"         || ABORT "Failed to patch libhwui.so F_SEAL_FUTURE_WRITE"
     LOG_STEP_OUT
 fi
+
+DELETE_FROM_WORK_DIR "system" "system/priv-app/SamsungSmartSuggestions"

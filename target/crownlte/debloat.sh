@@ -27,6 +27,7 @@ system/product/app/YouTube
 system/app/GalaxyResourceUpdater
 system/app/GearManagerStub
 system/app/KidsHome_Installer
+system/app/MdecService
 system/app/StickerCenter
 system/app/UniversalMDMClient
 system/etc/default-permissions/default-permissions-com.sec.enterprise.knox.cloudmdm.smdms.xml

@@ -42,6 +42,10 @@ if [[ "$TARGET_CODENAME" != "star2lte" ]]; then
         crownlte) MODEL="SM-N960F" ;;
     esac
     sed -i "s/^ro.factory.model=.*/ro.factory.model=$MODEL/" "$WORK_DIR/vendor/build.prop"
+    if [[ "$TARGET_CODENAME" == "crownlte" ]] && [[ -f "$WORK_DIR/vendor/lib64/sensors.sensorhub.so" ]]; then
+        python3 "$SRC_DIR/platform/exynos9810/patches/infinity_wallpaper/patch_note9_sensorhub.py" \
+            "$WORK_DIR/vendor/lib64/sensors.sensorhub.so" || exit 1
+    fi
     LOG_STEP_OUT
 fi
 
