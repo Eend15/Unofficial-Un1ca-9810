@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">ਆਈਰਿਸਜ਼</string>
+    <string name="my_irises">ਆਈਰਿਸ ਡੈਟਾ ਹਟਾਉ</string>
+    <string name="register_irises">ਆਈਰਿਸਜ਼ ਰਜਿਸਟਰ ਕਰੋ</string>
+    <string name="iris_unlock">ਆਈਰਿਸ ਅਨਲੌਕ</string>
+    <string name="iris_unlock_summary">ਆਪਣੀਆਂ ਆਈਰਿਸਜ਼ ਦੇ ਨਾਲ ਆਪਣਾ ਫ਼ੋਨ ਅਨਲੌਕ ਕਰੋ।</string>
+    <string name="use_iris_first_lock">ਸਕ੍ਰੀਨ-ਔਨ ਆਈਰਿਸ ਪਛਾਣ</string>
+    <string name="use_iris_first_lock_summary">ਸਕ੍ਰੀਨ ਦੇ ਚਾਲੂ ਹੁੰਦੇ ਹੀ, ਸਵਾਈਪ ਕੀਤੇ ਬਿਨਾਂ ਆਪਣੀਆਂ ਆਈਰਿਸਜ਼ ਦੇ ਨਾਲ ਆਪਣੇ ਫ਼ੋਨ ਨੂੰ ਅਨਲੌਕ ਕਰੋ।</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">ਲੌਕ ਸਕ੍ਰੀਨ ਤੇ ਹੀ ਰਹੋ</string>
+    <string name="iris_stay_on_lockscreen_summary">ਜਦੋਂ ਤੁਸੀਂ ਆਈਰਿਸ ਪਛਾਣ ਨਾਲ ਅਨਲੌਕ ਕਰਦੇ ਹੋ, ਤਾਂ ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਸਵਾਈਪ ਨਹੀਂ ਕਰਦੇ ਉਦੋਂ ਤੱਕ ਲੌਕ ਸਕ੍ਰੀਨ ਤੇ ਰਹੋ।</string>
+    <string name="tips_for_iris">ਆਈਰਿਸ ਪਛਾਣ ਦਾ ਉਪਯੋਗ ਕਰਨ ਦੀਆਂ ਯੁਕਤੀਆਂ</string>
+    <string name="iris_delete_popup_title">ਕੀ ਆਈਰਿਸ ਡੈਟਾ ਹਟਾਉਣਾ ਹੈ?</string>
+    <string name="iris_delete_popup_message_with_related_func">ਆਈਰਿਸਜ਼ ਦੀ ਵਰਤੋਂ ਕਰਨ ਵਾਲੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਨੂੰ ਬੰਦ ਕਰ ਦਿੱਤਾ ਜਾਵੇਗਾ।</string>
+    <string name="iris_register_summary">ਤੁਹਾਡੇ ਆਈਰਿਸਜ਼ ਨੂੰ ਰਜਿਸਟਰ ਕਰ ਲਿਆ ਗਿਆ ਹੈ।</string>
+    <string name="iris_add_summary">ਆਪਣੇ ਆਈਰਿਸਜ਼ ਰਜਿਸਟਰ ਕਰੋ।</string>
+    <string name="common_remove">ਹਟਾਉ</string>
+    <string name="iris_failed_to_register">ਆਈਰਿਸਜ਼ ਨੂੰ ਰਜਿਸਟਰ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ</string>
+    <string name="iris_eye_safety_msg">ਤੁਹਾਡੀਆਂ ਆਈਰਿਸਜ਼ ਦੀ ਪਛਾਣ ਨਹੀਂ ਹੋਈ ਸੀ।</string>
+    <string name="iris_proximity_restriction_popop_message">ਆਪਣੇ ਫ਼ੋਨ ਨੂੰ ਆਪਣੇ ਚਿਹਰੇ ਤੋਂ ਥੋੜ੍ਹਾ ਹੋਰ ਦੂਰ ਹੋਲਡ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="iris_sensor_not_working_popup_title">ਆਈਰਿਸ ਪਛਾਣ ਕੰਮ ਨਹੀਂ ਕਰ ਰਹੀ</string>
+    <string name="iris_sensor_not_working_msg">ਆਈਰਿਸ ਸੈਂਸਰ ਪ੍ਰਤੀਕਿਰਿਆ ਨਹੀਂ ਦੇ ਰਿਹਾ। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="iris_hw_problem_msg">ਜੇਕਰ ਅਜਿਹਾ ਬਾਰ-ਬਾਰ ਹੁੰਦਾ ਰਹਿੰਦਾ ਹੈ, ਤਾਂ ਆਪਣੇ ਫ਼ੋਨ ਨੂੰ ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ।</string>
+    <string name="lockpattern_retry_button_text">ਦੁਬਾਰਾ ਕਰੋ</string>
+    <string name="bio_intelligentscan_title">ਸੂਝਵਾਨ ਸਕੈਨ</string>
+    <string name="sec_intelligentscan_choose_lock_summary">ਬਿਹਤਰ ਸਟੀਕਤਾ ਅਤੇ ਸੁਰੱਖਿਆ ਲਈ ਚਿਹਰਾ ਅਤੇ ਆਈਰਿਸ ਪਛਾਣ ਦੀ ਇਕੱਠੇ ਵਰਤੋਂ ਕਰੋ।</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">ਤੁਹਾਡੇ ਚਿਹਰੇ ਅਤੇ ਆਈਰਿਸਜ਼ ਨੂੰ ਰਜਿਸਟਰ ਕਰ ਲਿਆ ਗਿਆ ਹੈ।</string>
+    <string name="sec_intelligentscan_register_face_and_iris">ਚਿਹਰਾ ਅਤੇ ਆਈਰਿਸਜ਼ ਰਜਿਸਟਰ ਕਰੋ</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">ਚਿਹਰੇ ਅਤੇ ਆਈਰਿਸ ਦਾ ਡੈਟਾ ਹਟਾਉ</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">ਕੀ ਚਿਹਰੇ ਅਤੇ ਆਈਰਿਸ ਦਾ ਡੈਟਾ ਹਟਾਉਣਾ ਹੈ?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">ਜੇਕਰ ਤੁਸੀਂ ਐਪਸ ਵਿੱਚ ਚਿਹਰਾ ਜਾਂ ਆਈਰਿਸ ਪ੍ਰਮਾਣੀਕਰਨ ਦੀ ਵਰਤੋਂ ਕਰ ਰਹੇ ਹੋ, ਤਾਂ ਉਨ੍ਹਾਂ ਐਪਸ ਵਿੱਚ ਸਾਈਨ ਇਨ ਕਰਨ ਲਈ ਤੁਹਾਨੂੰ ਆਪਣੇ ਚਿਹਰੇ ਜਾਂ ਆਈਰਿਸਜ਼ ਨੂੰ ਦੁਬਾਰਾ ਰਜਿਸਟਰ ਕਰਨਾ ਹੋਵੇਗਾ।</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">ਸੁਰੱਖਿਅਤ, ਸੁਵਿਧਾਜਨਕ ਢੰਗ ਨਾਲ ਅਨਲੌਕ ਅਤੇ ਤਸਦੀਕ ਕਰਨ ਲਈ ਆਈਰਿਸਜ਼ ਅਤੇ ਚਿਹਰਾ ਪਛਾਣ ਦੀ ਇਕੱਠੀ ਵਰਤੋਂ ਕਰੋ।</string>
+    <string name="sec_intelligentscan_unlock_title">ਸੂਝਵਾਨ ਸਕੈਨ ਅਨਲੌਕ</string>
+    <string name="sec_intelligentscan_unlock_summary">ਸੰਯੁਕਤ ਚਿਹਰਾ ਅਤੇ ਆਈਰਿਸ ਸਕੈਨਿੰਗ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਆਪਣੇ ਫ਼ੋਨ ਨੂੰ ਅਨਲੌਕ ਕਰੋ।</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">ਸਕ੍ਰੀਨ-ਔਨ ਸੂਝਵਾਨ ਸਕੈਨ</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">ਸਕ੍ਰੀਨ ਦੇ ਚਾਲੂ ਹੁੰਦੇ ਹੀ, ਸਵਾਈਪ ਕੀਤੇ ਬਿਨਾਂ ਸੂਝਵਾਨ ਸਕੈਨ ਦੇ ਨਾਲ ਆਪਣੇ ਫ਼ੋਨ ਨੂੰ ਅਨਲੌਕ ਕਰੋ।</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">ਜਦੋਂ ਤੁਸੀਂ ਸੂਝਵਾਨ ਸਕੈਨ ਨਾਲ ਅਨਲੌਕ ਕਰਦੇ ਹੋ, ਤਾਂ ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਸਵਾਈਪ ਨਹੀਂ ਕਰਦੇ ਉਦੋਂ ਤੱਕ ਲੌਕ ਸਕ੍ਰੀਨ ਤੇ ਰਹੋ।</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">ਜਦੋਂ ਚਿਹਰਾ ਅਤੇ ਆਈਰਿਸ ਦੋਵੇਂ ਬੰਦ ਹੁੰਦੇ ਹਨ ਤਾਂ ਸੂਝਵਾਨ ਸਕੈਨ ਨੂੰ ਵੀ ਸਵੈਚਲਿਤ ਬੰਦ ਕਰ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ।</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">ਜਦੋਂ ਸੂਝਵਾਨ ਸਕੈਨ ਨੂੰ ਬੰਦ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਤਾਂ ਚਿਹਰੇ ਅਤੇ ਆਈਰਿਸ ਨੂੰ ਵੀ ਸਵੈਚਲਿਤ ਬੰਦ ਕਰ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ।</string>
+    <string name="iris_backup_lock_type_helptext_2">ਆਪਣੇ ਆਈਰਿਸਜ਼ ਰਜਿਸਟਰ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ, ਤੁਹਾਨੂੰ ਇੱਕ ਸੁਰੱਖਿਅਤ ਸਕ੍ਰੀਨ ਲੌਕ (ਸ਼ੈਲੀ, PIN, ਜਾਂ ਪਾਸਵਰਡ) ਸੈੱਟ ਕਰਨ ਦੀ ਲੋੜ ਹੈ।</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">ਆਪਣੇ ਚਿਹਰੇ ਅਤੇ ਆਈਰਿਸਜ਼ ਨੂੰ ਰਜਿਸਟਰ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ, ਤੁਹਾਨੂੰ ਇੱਕ ਸੁਰੱਖਿਅਤ ਸਕ੍ਰੀਨ ਲੌਕ (ਸ਼ੈਲੀ, PIN, ਜਾਂ ਪਾਸਵਰਡ) ਸੈੱਟ ਕਰਨ ਦੀ ਲੋੜ ਹੈ।</string>
+    <string name="un1ca_iris_preview_title">ਕੈਮਰਾ ਪੂਰਵ-ਝਲਕ ਦਿਖਾਓ</string>
+    <string name="un1ca_iris_preview_summary">ਤੁਹਾਡੀਆਂ ਆਇਰਿਸ ਸਕੈਨ ਹੋਣ ਸਮੇਂ ਸਕ੍ਰੀਨ ਦੇ ਸਿਖਰ \'ਤੇ ਕੈਮਰਾ ਪੂਰਵ-ਝਲਕ ਦਿਖਾਓ।</string>
+</resources>

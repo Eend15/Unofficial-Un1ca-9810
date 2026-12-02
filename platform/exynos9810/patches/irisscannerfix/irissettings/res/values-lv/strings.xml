@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Varavīksnenes</string>
+    <string name="my_irises">Noņemt varavīksnenes datus</string>
+    <string name="register_irises">Varavīksneņu reģistrēšana</string>
+    <string name="iris_unlock">Atbloķēšana ar varavīksneni</string>
+    <string name="iris_unlock_summary">Atbloķējiet savu tālruni ar savām varavīksnenēm.</string>
+    <string name="use_iris_first_lock">Varavīksnenes atpazīšana ekrānā</string>
+    <string name="use_iris_first_lock_summary">Atbloķējiet tālruni ar varavīksnenēm, tiklīdz ekrāns tiek ieslēgts, neveicot pavilkšanu.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Palikt bloķēšanas ekrānā</string>
+    <string name="iris_stay_on_lockscreen_summary">Kad atbloķējat, izmantojot varavīksnenes atpazīšanu, palieciet bloķēšanas ekrānā, līdz pavelkat.</string>
+    <string name="tips_for_iris">Varavīksnenes atpazīš. ieteik.</string>
+    <string name="iris_delete_popup_title">Vai noņemt varavīksnes datus?</string>
+    <string name="iris_delete_popup_message_with_related_func">Funkcijas, kas izmanto varavīksnenes, tiks izslēgtas.</string>
+    <string name="iris_register_summary">Jūsu varavīksnenes ir reģistrētas.</string>
+    <string name="iris_add_summary">Reģistrējiet savas varavīksnenes.</string>
+    <string name="common_remove">Noņemt</string>
+    <string name="iris_failed_to_register">Nevarēja reģistrēt varavīksnenes</string>
+    <string name="iris_eye_safety_msg">Jūsu varavīksnenes netika atpazītas.</string>
+    <string name="iris_proximity_restriction_popop_message">Turiet tālruni tālāk no sejas un mēģiniet vēlreiz.</string>
+    <string name="iris_sensor_not_working_popup_title">Varavīksnenes atpazīšana nedarbojas</string>
+    <string name="iris_sensor_not_working_msg">Varavīksnenes sensors nereaģē. Mēģiniet vēlreiz vēlāk.</string>
+    <string name="iris_hw_problem_msg">Ja tā notiek atkārtoti, restartējiet tālruni.</string>
+    <string name="lockpattern_retry_button_text">Atkārtot</string>
+    <string name="bio_intelligentscan_title">Intelligent Scan</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Lai nodrošinātu augstāku precizitāti un drošību, izmantojiet sejas un varavīksnenes atpazīšanu kopā.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Jūsu seja un varavīksnenes ir reģistrētas.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Reģistrēt seju un varavīksnenes</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Noņ. sejas un varavīksn. datus</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">Vai noņemt sejas un varavīksnenes datus?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">Ja programmās izmantojat sejas vai varavīksnenes autentifikāciju, jums būs vēlreiz jāreģistrē seja vai varavīksnenes, lai pierakstītos šajās programmās.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Lai atbloķēšana un verificēšana būtu droša un ērta, izmantojiet gan varavīksnenes, gan sejas atpazīšanas funkciju.</string>
+    <string name="sec_intelligentscan_unlock_title">Intelligent Scan atbloķēšana</string>
+    <string name="sec_intelligentscan_unlock_summary">Atbloķējiet tālruni, izmantojot apvienoto sejas un varavīksnenes skenēšanu.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Ekrāna Intelligent Scan</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">Atbloķējiet tālruni, izmantojot Intelligent Scan, tiklīdz ekrāns tiek ieslēgts, neveicot pavilkšanu.</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">Kad atbloķējat, izmantojot Intelligent Scan, palieciet bloķēšanas ekrānā, līdz pavelkat.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">Izslēdzot funkcijas Seja un Varavīksnene, funkcija Intelligent Scan tika automātiski izslēgta.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">Izslēdzot Intelligent Scan, funkcijas Seja un Varavīksnene tika automātiski izslēgtas.</string>
+    <string name="iris_backup_lock_type_helptext_2">Lai reģistrētu savas varavīksnenes, vispirms iestatiet drošu ekrāna bloķēšanu (figūra, PIN kods vai parole).</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Lai reģistrētu savu seju un varavīksnenes, vispirms iestatiet drošu ekrāna bloķēšanu (figūra, PIN kods vai parole).</string>
+    <string name="un1ca_iris_preview_title">Rādīt kameras priekšskatījumu</string>
+    <string name="un1ca_iris_preview_summary">Rādīt kameras priekšskatījumu ekrāna augšdaļā, kamēr tiek skenētas jūsu varavīksnenes.</string>
+</resources>

@@ -1,0 +1,51 @@
+# Genuine Samsung RGB Face Unlock (FaceunlockFix) for Exynos 9810 (starlte/star2lte/crownlte).
+# Uses the stock Android 10 faced daemon isolated via libfaceunlockfix_hwredirect.so and the
+# V2 HIDL bridge in services.jar (with Intelligent Scan shared-camera stream support).
+[[ "$TARGET_CODENAME" =~ ^(starlte|star2lte|crownlte)$ ]] || return 0
+
+TARGET_FW="$(cut -d "/" -f 1 -s <<< "$TARGET_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$TARGET_FIRMWARE")"
+STOCK_SYS="$FW_DIR/$TARGET_FW/system/system"
+SYS="$WORK_DIR/system/system"
+
+LOG_STEP_IN "- Staging FaceunlockFix native runtime and V2 HIDL bridge"
+
+mkdir -p "$SYS/bin" "$SYS/lib64/faceunlockfix" "$SYS/etc/init"
+
+cp -f "$STOCK_SYS/bin/faced" "$SYS/bin/faced" || ABORT "Missing stock faced in $TARGET_FW"
+cp -f "$STOCK_SYS/lib64/hw/face.default.so" "$SYS/lib64/faceunlockfix/face.faceunlockfix.so" || ABORT "Missing stock face.default.so"
+cp -f "$STOCK_SYS/lib64/libFaceService.so" "$SYS/lib64/faceunlockfix/libFaceService.so" || ABORT "Missing stock libFaceService.so"
+cp -f "$STOCK_SYS/lib64/libsecfr_engine.so" "$SYS/lib64/faceunlockfix/libsecfr_engine.so" || ABORT "Missing stock libsecfr_engine.so"
+
+clang --target=aarch64-linux-android31 -shared -fPIC -nostdlib \
+    -DFACEUNLOCKFIX_STANDALONE_CROSSCOMPILE -I"$MODPATH" \
+    -Wl,-soname,libfaceunlockfix_hwredirect.so -Wl,-z,now -Wl,-z,relro \
+    -o "$SYS/lib64/faceunlockfix/libfaceunlockfix_hwredirect.so" \
+    "$MODPATH/faceunlockfix_hwredirect.c" || ABORT "Failed to compile libfaceunlockfix_hwredirect.so"
+
+cp -f "$MODPATH/faceunlockfixd.rc" "$SYS/etc/init/faceunlockfixd.rc"
+
+# Disable any competing legacy vendor faced init stanza
+for RC in "$WORK_DIR/vendor/etc/init/"*faced*.rc; do
+    [ -f "$RC" ] && sed -i 's/^service faced /# disabled by faceunlockfix: service faced /' "$RC"
+done
+
+SET_METADATA "system" "system/bin/faced" 0 2000 755 "u:object_r:faced_exec:s0"
+SET_METADATA "system" "system/lib64/faceunlockfix" 0 0 755 "u:object_r:system_lib_file:s0"
+for LIB in face.faceunlockfix.so libFaceService.so libsecfr_engine.so libfaceunlockfix_hwredirect.so; do
+    SET_METADATA "system" "system/lib64/faceunlockfix/$LIB" 0 0 644 "u:object_r:system_lib_file:s0"
+done
+SET_METADATA "system" "system/etc/init/faceunlockfixd.rc" 0 0 644 "u:object_r:system_file:s0"
+SET_PROP "system" "ro.un1ca.faceunlockfix.builtin" "1"
+
+# Stage FaceunlockFix bridge classes into services.jar (smali_classes3)
+DECODE_APK "system" "system/framework/services.jar"
+BRIDGE_TMP="$(mktemp -d)"
+cp "$MODPATH/faceunlockfix_bridge.dex" "$BRIDGE_TMP/classes.dex"
+(cd "$BRIDGE_TMP" && zip -q0 bridge.jar classes.dex)
+"$TOOLS_DIR/bin/apktool" d -f -r -o "$BRIDGE_TMP/decoded" "$BRIDGE_TMP/bridge.jar" > /dev/null
+rm -rf "$APKTOOL_DIR/system/framework/services.jar/smali_classes3"
+cp -a "$BRIDGE_TMP/decoded/smali" "$APKTOOL_DIR/system/framework/services.jar/smali_classes3"
+rm -rf "$BRIDGE_TMP"
+
+unset TARGET_FW STOCK_SYS SYS RC LIB BRIDGE_TMP
+LOG_STEP_OUT

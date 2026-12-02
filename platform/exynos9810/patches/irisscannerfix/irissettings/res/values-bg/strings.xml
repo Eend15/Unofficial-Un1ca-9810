@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Ириси</string>
+    <string name="my_irises">Премахване на данни за ирис</string>
+    <string name="register_irises">Регистриране на ириси</string>
+    <string name="iris_unlock">Отключване с ирис</string>
+    <string name="iris_unlock_summary">Отключете телефона с ириси.</string>
+    <string name="use_iris_first_lock">Разпознав. ирис при вкл. екран</string>
+    <string name="use_iris_first_lock_summary">Отключете телефона с ирисите си, когато екранът се включи, без първо да плъзгате.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Оставане на заключен екран</string>
+    <string name="iris_stay_on_lockscreen_summary">Когато отключите с разпознаване на ирис, останете на заключения екран, докато плъзнете.</string>
+    <string name="tips_for_iris">Съв. използ. разпозн. на ирис</string>
+    <string name="iris_delete_popup_title">Премахване на данните за ириси?</string>
+    <string name="iris_delete_popup_message_with_related_func">Функциите, използващи ириси, ще бъдат изключени.</string>
+    <string name="iris_register_summary">Ирисите ви са регистрирани.</string>
+    <string name="iris_add_summary">Регистрирайте своите ириси.</string>
+    <string name="common_remove">Премаxв.</string>
+    <string name="iris_failed_to_register">Не може да се регистрират ириси</string>
+    <string name="iris_eye_safety_msg">Ирисите ви не са разпознати.</string>
+    <string name="iris_proximity_restriction_popop_message">Задръжте телефона по-далеч от лицето си и опитайте отново.</string>
+    <string name="iris_sensor_not_working_popup_title">Разпознаването на ириси не работи</string>
+    <string name="iris_sensor_not_working_msg">Сензорът за ириси не отговаря. Опитайте отново по-късно.</string>
+    <string name="iris_hw_problem_msg">Ако това продължава да се случва, рестартирайте телефона.</string>
+    <string name="lockpattern_retry_button_text">Отново</string>
+    <string name="bio_intelligentscan_title">Интелигентно сканиране</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Използвайте заедно разпознаване на лице и ирис за по-голяма точност и защита.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Лицето и ирисите ви са регистрирани.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Регистриране на лице и ириси</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Премахване данни лице и ириси</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">Премахване на данните за лице и ириси?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">Ако използвате удостоверяване на лице или ириси в приложенията, ще трябва да регистрирате лицето или ирисите си отново, за да влезете в тези приложения.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Използвайте разпознаване на ириси и лице заедно за безопасно, удобно отключване и потвърждаване.</string>
+    <string name="sec_intelligentscan_unlock_title">Отключване с Интелиг. сканиране</string>
+    <string name="sec_intelligentscan_unlock_summary">Отключете телефона чрез комбинирано сканиране на лице и ириси.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Интел. сканиране при вкл. екран</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">Отключете телефона с „Интелигентно сканиране“, когато екранът се включи, без първо да плъзгате.</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">Когато отключите с „Интелигентно сканиране“, останете на заключения екран, докато плъзнете.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">„Интелигентно сканиране“ се изключва автоматично, когато „Лице“ и „Ирис“ се изключат.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">„Лице“ и „Ириси“ се изключват автоматично, когато се изключи „Интелигентно сканиране“.</string>
+    <string name="iris_backup_lock_type_helptext_2">Преди да регистрирате ирисите си, трябва да зададете защитено заключване на екрана (шаблон, PIN или парола).</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Преди да регистрирате лицето и ирисите си, трябва да зададете защитено заключване на екрана (шаблон, PIN или парола).</string>
+    <string name="un1ca_iris_preview_title">Показване на визуализация от камерата</string>
+    <string name="un1ca_iris_preview_summary">Показване на визуализация от камерата в горната част на екрана, докато се сканират ирисите ви.</string>
+</resources>

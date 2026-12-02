@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Вясёлкавыя абалонкі</string>
+    <string name="my_irises">Выдаліць даныя вясёлк. абалонак</string>
+    <string name="register_irises">Зарэг. вясёлкав. абалонкі</string>
+    <string name="iris_unlock">Разблакіроўка вясёлк. абалонк.</string>
+    <string name="iris_unlock_summary">Разблакіруйце тэлефон вясёлкавымі абалонкамі.</string>
+    <string name="use_iris_first_lock">Распазн вяс абал на ўкл экране</string>
+    <string name="use_iris_first_lock_summary">Разблакіруйце тэлефон з дапамогай вясёлкавых абалонак адразу пасля ўключэння экрана, без папярэдняга правядзення пальцам.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Заставацца на экране блакіроўкі</string>
+    <string name="iris_stay_on_lockscreen_summary">Калі вы разблакіроўваеце з дапамогай распазнавання вясёлкавых абалонак, заставайцеся на экране блакіроўкі, пакуль не праведзяце.</string>
+    <string name="tips_for_iris">Парады па вык. рас. вяс. абал.</string>
+    <string name="iris_delete_popup_title">Выдаліць даныя вясёлкавых абалонак?</string>
+    <string name="iris_delete_popup_message_with_related_func">Функцыі, якія выкарыстоўваюць вясёлкавыя абалонкі, будуць выключаны.</string>
+    <string name="iris_register_summary">Вясёлкавыя абалонкі зарэгістраваны.</string>
+    <string name="iris_add_summary">Зарэгіструйце свае вясёлкавыя абалонкі.</string>
+    <string name="common_remove">Выдаліць</string>
+    <string name="iris_failed_to_register">Немагчыма зарэгістраваць вясёлк. абалонкі</string>
+    <string name="iris_eye_safety_msg">Вашы вясёлкавыя абалонкі не былі распазнаны.</string>
+    <string name="iris_proximity_restriction_popop_message">Трымайце тэлефон далей ад твару і паўтарыце спробу.</string>
+    <string name="iris_sensor_not_working_popup_title">Распазнаванне вясёлк. абалонкі не працуе</string>
+    <string name="iris_sensor_not_working_msg">Датчык вясёлкавай абалонкі не адказвае. Паўтарыце спробу пазней.</string>
+    <string name="iris_hw_problem_msg">Калі гэта адбываецца зноў, перазапусціце тэлефон.</string>
+    <string name="lockpattern_retry_button_text">Паўтарыць</string>
+    <string name="bio_intelligentscan_title">Intelligent Scan</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Для павышэння дакладнасці і бяспекі выкарыстоўвайце распазнаванне твару і вясёлкавых абалонак разам.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Твар і вясёлкавыя абалонкі зарэгістраваны.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Зарэг твар і вясёлк абалонкі</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Выдал. даныя твару і вяс. абал.</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">Выдаліць даныя твару і вясёлк. абалонак?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">Калі вы выкарыстоўваеце распазнаванне твару або вясёлкавых абалонак у праграмах, вам трэба будзе зарэгістраваць твар або вясёлкавыя абалонкі яшчэ раз, каб уваходзіць у гэтыя праграмы.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Выкарыстоўвайце распазнаванне вясёлкавых абалонак і твару разам для бяспечнай, зручнай разблакіроўкі і праверкі.</string>
+    <string name="sec_intelligentscan_unlock_title">Разблакіроўка Intelligent Scan</string>
+    <string name="sec_intelligentscan_unlock_summary">Разблакіруйце тэлефон з дапамогай скамбінаванага сканіравання твару і вясёлкавых абалонак.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Intelligent Scan на экране</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">Разблакіруйце тэлефон з дапамогай Intelligent Scan адразу пасля ўключэння экрана, без папярэдняга правядзення пальцам.</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">Калі вы разблакіруеце з дапамогай Intelligent Scan, заставайцеся на экране блакіроўкі, пакуль не праведзяце.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">Intelligent Scan аўтаматычна выключана, калі выключаны даныя твару і вясёлкавых абалонак.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">Твар і вясёлкавыя абалонкі аўтаматычна выключаны пры выключэнні Intelligent Scan.</string>
+    <string name="iris_backup_lock_type_helptext_2">Перш чым зарэгістраваць вясёлкавыя абалонкі, трэба задаць тып бяспечнай блакіроўкі экрана (узор, PIN-код ці пароль).</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Перш чым зарэгістраваць твар і вясёлкавыя абалонкі, трэба задаць тып бяспечнай блакіроўкі экрана (узор, PIN-код ці пароль).</string>
+    <string name="un1ca_iris_preview_title">Паказваць папярэдні прагляд камеры</string>
+    <string name="un1ca_iris_preview_summary">Паказваць папярэдні прагляд камеры ўверсе экрана падчас сканавання вясёлкавых абалонак.</string>
+</resources>

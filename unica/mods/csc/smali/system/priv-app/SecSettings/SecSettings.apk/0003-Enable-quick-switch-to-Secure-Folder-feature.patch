@@ -4,15 +4,15 @@ Date: Mon, 17 Nov 2025 00:46:42 +0100
 Subject: [PATCH] Enable quick switch to Secure Folder feature
 
 ---
- .../android/settings/usefulfeature/Usefulfeature$1.smali | 9 ---------
- .../usefulfeature/functionkey/FunctionKeyUtils.smali     | 4 +---
+ .../samsung/android/settings/usefulfeature/Usefulfeature$1.smali | 9 ---------
+ .../usefulfeature/functionkey/item/SecureFolderAction.smali      | 4 +---
  2 files changed, 1 insertion(+), 12 deletions(-)
 
 diff --git a/smali_classes3/com/samsung/android/settings/usefulfeature/Usefulfeature$1.smali b/smali_classes3/com/samsung/android/settings/usefulfeature/Usefulfeature$1.smali
-index 979ecac3a..500a18679 100644
+index 059a47c29..22411cdfd 100644
 --- a/smali_classes3/com/samsung/android/settings/usefulfeature/Usefulfeature$1.smali
 +++ b/smali_classes3/com/samsung/android/settings/usefulfeature/Usefulfeature$1.smali
-@@ -250,14 +250,6 @@
+@@ -256,14 +256,6 @@
  
      iput-object v1, v0, Lcom/android/settingslib/search/SearchIndexableRaw;->keywords:Ljava/lang/String;
  
@@ -27,7 +27,7 @@ index 979ecac3a..500a18679 100644
      new-instance v1, Ljava/lang/StringBuilder;
  
      invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-@@ -280,7 +272,6 @@
+@@ -286,7 +278,6 @@
  
      iput-object p1, v0, Lcom/android/settingslib/search/SearchIndexableRaw;->keywords:Ljava/lang/String;
  
@@ -35,21 +35,21 @@ index 979ecac3a..500a18679 100644
      const-string p1, "function_key_setting"
  
      iput-object p1, v0, Landroid/provider/SearchIndexableData;->key:Ljava/lang/String;
-diff --git a/smali_classes3/com/samsung/android/settings/usefulfeature/functionkey/FunctionKeyUtils.smali b/smali_classes3/com/samsung/android/settings/usefulfeature/functionkey/FunctionKeyUtils.smali
-index 833fde60a..0a5d87f52 100644
---- a/smali_classes3/com/samsung/android/settings/usefulfeature/functionkey/FunctionKeyUtils.smali
-+++ b/smali_classes3/com/samsung/android/settings/usefulfeature/functionkey/FunctionKeyUtils.smali
-@@ -589,9 +589,7 @@
+diff --git a/smali_classes3/com/samsung/android/settings/usefulfeature/functionkey/item/SecureFolderAction.smali b/smali_classes3/com/samsung/android/settings/usefulfeature/functionkey/item/SecureFolderAction.smali
+index bbb263f97..b8d021cfc 100644
+--- a/smali_classes3/com/samsung/android/settings/usefulfeature/functionkey/item/SecureFolderAction.smali
++++ b/smali_classes3/com/samsung/android/settings/usefulfeature/functionkey/item/SecureFolderAction.smali
+@@ -143,9 +143,7 @@
  
-     invoke-virtual {v12}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+     invoke-virtual {v6}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
  
--    invoke-static {v1, v0}, Lcom/android/settings/Utils;->hasPackage(Landroid/content/Context;Ljava/lang/String;)Z
+-    invoke-static {p0, v0}, Lcom/android/settings/Utils;->hasPackage(Landroid/content/Context;Ljava/lang/String;)Z
 -
 -    move-result v0
 +    const/4 v0, 0x1
  
-     if-nez v0, :cond_6
+     if-nez v0, :cond_1
  
 -- 
-2.51.2
+2.43.0
 

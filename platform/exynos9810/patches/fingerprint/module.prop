@@ -1,0 +1,4 @@
+id=fingerprint
+name=Exynos 9810 Rear Fingerprint Sensor
+author=Eend15
+description=Disable optical UDFPS and force TYPE_REAR sensorType for Exynos 9810 rear Egis fingerprint sensor

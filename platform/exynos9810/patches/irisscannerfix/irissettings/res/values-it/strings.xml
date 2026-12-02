@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Iridi</string>
+    <string name="my_irises">"Rimuovi i dati sull'iride"</string>
+    <string name="register_irises">Registra iridi</string>
+    <string name="iris_unlock">Sblocco con iride</string>
+    <string name="iris_unlock_summary">Sbloccate il telefono con le iridi.</string>
+    <string name="use_iris_first_lock">Riconoscimento iride su schermo</string>
+    <string name="use_iris_first_lock_summary">Sbloccate il telefono con le iridi non appena lo schermo si accende senza dover trascinare lo schermo.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Resta su schermata di blocco</string>
+    <string name="iris_stay_on_lockscreen_summary">Quando è attivo lo sblocco con il riconoscimento delle iridi, rimane sulla schermata di blocco finché non trascinate.</string>
+    <string name="tips_for_iris">Suggerimenti per riconosc. iridi</string>
+    <string name="iris_delete_popup_title">"Rimuovere i dati sull'iride?"</string>
+    <string name="iris_delete_popup_message_with_related_func">Le funzioni che utilizzano le iridi verranno disattivate.</string>
+    <string name="iris_register_summary">Le iridi sono state registrate.</string>
+    <string name="iris_add_summary">Registrate le iridi.</string>
+    <string name="common_remove">Rimuovi</string>
+    <string name="iris_failed_to_register">Impossibile registrare le iridi</string>
+    <string name="iris_eye_safety_msg">Le iridi non sono state riconosciute.</string>
+    <string name="iris_proximity_restriction_popop_message">Tenete il telefono più lontano dal viso e riprovate.</string>
+    <string name="iris_sensor_not_working_popup_title">"Riconoscimento dell'iride non funzionante"</string>
+    <string name="iris_sensor_not_working_msg">Il sensore delle iridi non risponde. Riprovate più tardi.</string>
+    <string name="iris_hw_problem_msg">Se il problema persiste, riavviate il telefono.</string>
+    <string name="lockpattern_retry_button_text">Riprova</string>
+    <string name="bio_intelligentscan_title">Scansione intelligente</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Utilizzate il riconoscimento del viso e delle iridi per maggior precisione e protezione.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Il viso e le iridi sono stati registrati.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Registra viso e iridi</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Rimuovi dati di viso e iride</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">Rimuovere i dati del viso e dell’iride?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">Se utilizzate l’autenticazione del viso o dell’iride nelle applicazioni, dovrete registrare nuovamente il viso o le iridi per accedere a tali applicazioni.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Utilizzate il riconoscimento delle iridi e del viso per delle operazioni di verifica e sblocco sicure e semplici.</string>
+    <string name="sec_intelligentscan_unlock_title">Sblocco Scansione intelligente</string>
+    <string name="sec_intelligentscan_unlock_summary">Consente di sbloccare lo smartphone usando la scansione combinata di viso e iride.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Scans. int. all’accens. schermo</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">Consente di sbloccare lo smartphone usando la funzione Scansione intelligente non appena lo schermo si accende, senza dover trascinare lo schermo.</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">Quando è attivo lo sblocco con Scansione intelligente, rimane sulla schermata di blocco finché non trascinate.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">La funzione Scansione intelligente viene disattivata automaticamente quando Viso e Iride sono disattivati.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">Viso e Iride disattivati automaticamente quando Scansione intelligente è disattivata.</string>
+    <string name="iris_backup_lock_type_helptext_2">Prima di registrare le iridi, occorre impostare un blocco schermo sicuro (segno, PIN o password).</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Prima di registrare il viso e le iridi, occorre impostare un blocco schermo sicuro (segno, PIN o password).</string>
+    <string name="un1ca_iris_preview_title">Mostra anteprima fotocamera</string>
+    <string name="un1ca_iris_preview_summary">Mostra l\'anteprima della fotocamera nella parte superiore dello schermo durante la scansione delle iridi.</string>
+</resources>

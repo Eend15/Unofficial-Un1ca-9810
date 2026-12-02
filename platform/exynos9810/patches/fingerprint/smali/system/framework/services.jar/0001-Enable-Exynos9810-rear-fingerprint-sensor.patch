@@ -1,0 +1,29 @@
+diff --git a/smali/com/android/server/biometrics/SemBiometricFeature.smali b/smali/com/android/server/biometrics/SemBiometricFeature.smali
+index c2934c1..9ef412c 100644
+--- a/smali/com/android/server/biometrics/SemBiometricFeature.smali
++++ b/smali/com/android/server/biometrics/SemBiometricFeature.smali
+@@ -167,9 +167,9 @@
+ 
+     sput-boolean v0, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_USE_AOSP_HAL:Z
+ 
+-    sput-boolean v2, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_IN_DISPLAY_TYPE:Z
++    sput-boolean v3, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_IN_DISPLAY_TYPE:Z
+ 
+-    sput-boolean v2, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_OPTICAL:Z
++    sput-boolean v3, Lcom/android/server/biometrics/SemBiometricFeature;->FP_FEATURE_SENSOR_IS_OPTICAL:Z
+ 
+     const-string/jumbo v0, "ultrasonic"
+ 
+diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/Sensor.smali b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/Sensor.smali
+index 759de7c..32e2e4f 100644
+--- a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/Sensor.smali
++++ b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/Sensor.smali
+@@ -138,7 +138,7 @@
+ 
+     iget v3, v3, Landroid/hardware/biometrics/common/CommonProps;->maxEnrollmentsPerUser:I
+ 
+-    iget-byte v5, p0, Landroid/hardware/biometrics/fingerprint/SensorProps;->sensorType:B
++    const/4 v5, 0x1
+ 
+     iget-boolean v6, p0, Landroid/hardware/biometrics/fingerprint/SensorProps;->halControlsIllumination:Z
+ 

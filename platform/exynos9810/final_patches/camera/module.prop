@@ -1,0 +1,4 @@
+id=exynos9810_camera
+name=Exynos9810 One UI 9.0 Camera Adaptation
+author=UN1CA
+description=Adapts One UI 9.0 SamsungCamera.apk, camera-feature.xml, and vendor lib floating features for Exynos9810.

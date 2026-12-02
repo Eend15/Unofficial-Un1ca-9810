@@ -63,9 +63,13 @@ if [[ "$SOURCE_DVFSAPP_CONFIG_SSRM_POLICY_FILENAME" != "$TARGET_DVFSAPP_CONFIG_S
         EVAL "cp -a \"$MODPATH/assets/siop_default.xml\" \"$APKTOOL_DIR/system/priv-app/SamsungDeviceHealthManagerService/SamsungDeviceHealthManagerService.apk/assets/ssrm_default.xml\""
     fi
 
-    # com/sec/android/sdhms/util/Feature
+    # com/sec/android/sdhms/util/Feature (obfuscated; the class name changes with every SDHMS
+    # build, e.g. U1/w on Android 16 and n5/i0 on Android 17), so find it by the policy name.
+    SDHMS_FEATURE_SMALI="$(cd "$APKTOOL_DIR/system/priv-app/SamsungDeviceHealthManagerService/SamsungDeviceHealthManagerService.apk" && \
+        grep -rlF "\"$SOURCE_DVFSAPP_CONFIG_SSRM_POLICY_FILENAME\"" smali* | head -n 1)"
+    [ -n "$SDHMS_FEATURE_SMALI" ] || ABORT "SDHMS Feature class with $SOURCE_DVFSAPP_CONFIG_SSRM_POLICY_FILENAME not found"
     SMALI_PATCH "system" "system/priv-app/SamsungDeviceHealthManagerService/SamsungDeviceHealthManagerService.apk" \
-        "smali/U1/w.smali" "replace" \
+        "$SDHMS_FEATURE_SMALI" "replace" \
         "<clinit>()V" \
         "$SOURCE_DVFSAPP_CONFIG_SSRM_POLICY_FILENAME" \
         "$TARGET_DVFSAPP_CONFIG_SSRM_POLICY_FILENAME"

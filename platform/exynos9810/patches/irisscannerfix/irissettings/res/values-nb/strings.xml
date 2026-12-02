@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Iriser</string>
+    <string name="my_irises">Fjern irisdata</string>
+    <string name="register_irises">Registrer iriser</string>
+    <string name="iris_unlock">Irisopplåsing</string>
+    <string name="iris_unlock_summary">Lås opp telefonen med irisene dine.</string>
+    <string name="use_iris_first_lock">Skjerm på-irisgjenkjenning</string>
+    <string name="use_iris_first_lock_summary">Lås opp telefonen med irisene dine så snart skjermen slås på, uten å stryke først.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Bli på låseskjermen</string>
+    <string name="iris_stay_on_lockscreen_summary">Når du låser opp med irisgjenkjenning, blir du på låseskjermen til du stryker.</string>
+    <string name="tips_for_iris">Tips om bruk av irisgjenkjenn.</string>
+    <string name="iris_delete_popup_title">Vil du fjerne irisdata?</string>
+    <string name="iris_delete_popup_message_with_related_func">Funksjoner som bruker iriser, blir slått av.</string>
+    <string name="iris_register_summary">Irisene er registrert.</string>
+    <string name="iris_add_summary">Registrer irisene.</string>
+    <string name="common_remove">Fjern</string>
+    <string name="iris_failed_to_register">Kunne ikke registrere iriser</string>
+    <string name="iris_eye_safety_msg">Irisene ble ikke gjenkjent.</string>
+    <string name="iris_proximity_restriction_popop_message">Hold telefonen lengre unna ansiktet, og prøv igjen.</string>
+    <string name="iris_sensor_not_working_popup_title">Irisgjenkjenning fungerer ikke</string>
+    <string name="iris_sensor_not_working_msg">Irissensoren svarer ikke. Prøv igjen senere.</string>
+    <string name="iris_hw_problem_msg">Hvis dette fortsetter å skje, starter du telefonen på nytt.</string>
+    <string name="lockpattern_retry_button_text">Prøv igjen</string>
+    <string name="bio_intelligentscan_title">Intelligent skanning</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Bruk ansikts- eller irisgjenkjenning sammen for bedre nøyaktighet og sikkerhet.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Ansiktet og irisene er registrert.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Registrer ansikt og iriser</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Fjern ansikts- og irisdata</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">Vil du fjerne ansikts- og irisdata?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">Hvis du bruker ansikts- eller irisgodkjenning i apper, må du registrere ansiktet eller irisene på nytt for å logge på disse appene.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Bruk både iris- og ansiktsgjenkjenning for å få sikker og praktisk opplåsing og bekreftelse.</string>
+    <string name="sec_intelligentscan_unlock_title">Lås opp med Intelligent skanning</string>
+    <string name="sec_intelligentscan_unlock_summary">Lås opp telefonen ved å bruke kombinert ansikts- og irisskanning.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Intelligent skanning ved start</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">Lås opp telefonen med Intelligent skanning så snart skjermen slås på, uten å stryke først.</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">Når du låser opp med Intelligent skanning, blir du på låseskjermen til du stryker.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">Intelligent skanning slås av automatisk når både Ansikt og Iris er slått av.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">Ansikt og Iris slås av automatisk når Intelligent skanning slås av.</string>
+    <string name="iris_backup_lock_type_helptext_2">Før du kan registrere irisene, må du angi en skjermlåstype (mønster, PIN-kode eller passord).</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Før du kan registrere ansiktet og irisene, må du angi en skjermlåstype (mønster, PIN-kode eller passord).</string>
+    <string name="un1ca_iris_preview_title">Vis forhåndsvisning fra kameraet</string>
+    <string name="un1ca_iris_preview_summary">Vis forhåndsvisningen fra kameraet øverst på skjermen mens irisene dine skannes.</string>
+</resources>

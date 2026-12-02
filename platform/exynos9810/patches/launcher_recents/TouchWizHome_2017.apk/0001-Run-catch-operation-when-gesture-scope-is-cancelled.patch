@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Eend15 <Eend15@users.noreply.github.com>
+Subject: [PATCH] Run catch operation when gesture scope is cancelled
+
+When a swipe catches a launch animation, the state change is posted on
+the manager scope. That scope can already be cancelled by the previous
+input session, so the operation never ran, the recents transition was
+never finished and the screen froze on the task card. Run it directly
+in that case.
+
+---
+diff --git a/smali_classes3/com/honeyspace/gesture/recentsanimation/RecentsAnimationManager.smali b/smali_classes3/com/honeyspace/gesture/recentsanimation/RecentsAnimationManager.smali
+index c14f4e4..b1906c3 100644
+--- a/smali_classes3/com/honeyspace/gesture/recentsanimation/RecentsAnimationManager.smali
++++ b/smali_classes3/com/honeyspace/gesture/recentsanimation/RecentsAnimationManager.smali
+@@ -5619,6 +5619,22 @@
+ 
+     iget-object v2, p0, Lcom/honeyspace/gesture/recentsanimation/RecentsAnimationManager;->scope:Lkotlinx/coroutines/CoroutineScope;
+ 
++    invoke-static {v2}, Lkotlinx/coroutines/CoroutineScopeKt;->isActive(Lkotlinx/coroutines/CoroutineScope;)Z
++
++    move-result v2
++
++    if-nez v2, :cond_scope_active
++
++    const-string v2, "nextOprationAfterCatch, scope inactive, run now"
++
++    invoke-static {p0, v2}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
++
++    goto :cond_1
++
++    :cond_scope_active
++
++    iget-object v2, p0, Lcom/honeyspace/gesture/recentsanimation/RecentsAnimationManager;->scope:Lkotlinx/coroutines/CoroutineScope;
++
+     iget-object v3, p0, Lcom/honeyspace/gesture/recentsanimation/RecentsAnimationManager;->mainDispatcher:Lkotlinx/coroutines/CoroutineDispatcher;
+ 
+     new-instance v5, Lcom/honeyspace/gesture/recentsanimation/RecentsAnimationManager$nextOprationAfterCatch$1;

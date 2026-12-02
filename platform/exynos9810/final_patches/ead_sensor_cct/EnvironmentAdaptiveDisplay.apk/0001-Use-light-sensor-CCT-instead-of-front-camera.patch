@@ -1,0 +1,104 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Eend15 <Eend15@users.noreply.github.com>
+Subject: [PATCH] Use light sensor CCT instead of front camera
+
+---
+ .../samsung/android/sead/EadCameraController.smali  | 17 +++++++++++++++--
+ .../samsung/android/sead/EadLuxController$2.smali   | 21 +++++++++++++++++++--
+ 2 files changed, 34 insertions(+), 4 deletions(-)
+
+diff --git a/smali/com/samsung/android/sead/EadCameraController.smali b/smali/com/samsung/android/sead/EadCameraController.smali
+index d657df227..734753be6 100644
+--- a/smali/com/samsung/android/sead/EadCameraController.smali
++++ b/smali/com/samsung/android/sead/EadCameraController.smali
+@@ -61,6 +61,8 @@
+ 
+ .field private static final UPDATE_KELVIN_KEY:Ljava/lang/String; = "kelvin_value"
+ 
++.field public static sSensorCct:I
++
+ 
+ # instance fields
+ .field private broadcastReceiver:Landroid/content/BroadcastReceiver;
+@@ -1538,6 +1540,17 @@
+ .method public startCamera(II)V
+     .locals 1
+ 
++    sget v0, Lcom/samsung/android/sead/EadCameraController;->sSensorCct:I
++
++    if-lez v0, :cond_0
++
++    const/4 p1, 0x0
++
++    invoke-direct {p0, v0, p1}, Lcom/samsung/android/sead/EadCameraController;->sendCCT(IZ)V
++
++    return-void
++
++    :cond_0
+     const-string v0, "startCamera"
+ 
+     invoke-virtual {p0, v0}, Lcom/samsung/android/sead/EadCameraController;->addDumpList(Ljava/lang/String;)V
+@@ -1580,13 +1593,13 @@
+ 
+     iget-boolean p1, p0, Lcom/samsung/android/sead/EadCameraController;->isCameraRunning:Z
+ 
+-    if-nez p1, :cond_0
++    if-nez p1, :cond_1
+ 
+     invoke-direct {p0}, Lcom/samsung/android/sead/EadCameraController;->openCamera()V
+ 
+     return-void
+ 
+-    :cond_0
++    :cond_1
+     const-string p1, "camera is running state"
+ 
+     invoke-static {p2, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+diff --git a/smali/com/samsung/android/sead/EadLuxController$2.smali b/smali/com/samsung/android/sead/EadLuxController$2.smali
+index 3f4d3c22f..c1a4cc519 100644
+--- a/smali/com/samsung/android/sead/EadLuxController$2.smali
++++ b/smali/com/samsung/android/sead/EadLuxController$2.smali
+@@ -55,7 +55,7 @@
+ 
+     iget-boolean v0, v0, Lcom/samsung/android/sead/EadLuxController;->mLightSensorEnabled:Z
+ 
+-    if-eqz v0, :cond_1
++    if-eqz v0, :cond_2
+ 
+     iget-object v0, p0, Lcom/samsung/android/sead/EadLuxController$2;->this$0:Lcom/samsung/android/sead/EadLuxController;
+ 
+@@ -86,6 +86,23 @@
+     invoke-static {v2, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     :cond_0
++    iget-object v0, p1, Landroid/hardware/SensorEvent;->values:[F
++
++    array-length v2, v0
++
++    const/4 v3, 0x2
++
++    if-lt v2, v3, :cond_1
++
++    const/4 v2, 0x1
++
++    aget v0, v0, v2
++
++    float-to-int v0, v0
++
++    sput v0, Lcom/samsung/android/sead/EadCameraController;->sSensorCct:I
++
++    :cond_1
+     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+ 
+     move-result-wide v2
+@@ -98,6 +115,6 @@
+ 
+     invoke-virtual {p0, v2, v3, p1}, Lcom/samsung/android/sead/EadLuxController;->handleLightSensorEvent(JF)V
+ 
+-    :cond_1
++    :cond_2
+     return-void
+ .end method
+-- 
+2.43.0
+

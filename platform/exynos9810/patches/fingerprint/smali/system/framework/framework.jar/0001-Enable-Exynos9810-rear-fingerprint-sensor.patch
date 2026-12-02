@@ -1,0 +1,26 @@
+diff --git a/smali_classes2/android/hardware/fingerprint/FingerprintManager.smali b/smali_classes2/android/hardware/fingerprint/FingerprintManager.smali
+index 819ad08..b173d93 100644
+--- a/smali_classes2/android/hardware/fingerprint/FingerprintManager.smali
++++ b/smali_classes2/android/hardware/fingerprint/FingerprintManager.smali
+@@ -1215,7 +1215,7 @@
+ .method public static blacklist semGetSensorPosition()I
+     .locals 1
+ 
+-    const/4 v0, 0x2
++    const/4 v0, 0x3
+ 
+     return v0
+ .end method
+diff --git a/smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager$Characteristics.smali b/smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager$Characteristics.smali
+index f2114d6..d6a5d9a 100644
+--- a/smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager$Characteristics.smali
++++ b/smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager$Characteristics.smali
+@@ -94,7 +94,7 @@
+ .method public whitelist getSensorType()I
+     .locals 0
+ 
+-    const/4 p0, 0x2
++    const/4 p0, 0x1
+ 
+     return p0
+ .end method

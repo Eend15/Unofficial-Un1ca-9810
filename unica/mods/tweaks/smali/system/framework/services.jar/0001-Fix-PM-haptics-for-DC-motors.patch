@@ -4,14 +4,14 @@ Date: Mon, 17 Aug 2026 22:34:20 +0200
 Subject: [PATCH] Fix PM haptics for DC motors
 
 ---
- .../server/vibrator/HapticFeedbackVibrationProvider.smali     | 4 ++++
+ .../com/android/server/vibrator/HapticFeedbackVibrationProvider.smali | 4 ++++
  1 file changed, 4 insertions(+)
 
 diff --git a/smali_classes2/com/android/server/vibrator/HapticFeedbackVibrationProvider.smali b/smali_classes2/com/android/server/vibrator/HapticFeedbackVibrationProvider.smali
-index ffed3436c..c78438b84 100644
+index 960116524..e87b68acd 100644
 --- a/smali_classes2/com/android/server/vibrator/HapticFeedbackVibrationProvider.smali
 +++ b/smali_classes2/com/android/server/vibrator/HapticFeedbackVibrationProvider.smali
-@@ -251,6 +251,10 @@
+@@ -248,6 +248,10 @@
  
      if-eqz p0, :cond_1
  
@@ -23,5 +23,5 @@ index ffed3436c..c78438b84 100644
  
      if-ne p0, v0, :cond_0
 -- 
-2.55.0
+2.43.0
 

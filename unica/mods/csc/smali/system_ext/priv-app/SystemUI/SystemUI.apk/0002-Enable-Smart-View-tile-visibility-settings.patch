@@ -4,32 +4,30 @@ Date: Fri, 17 Oct 2025 12:21:16 +0200
 Subject: [PATCH] Enable Smart View tile visibility settings
 
 ---
- smali/com/android/systemui/QpRune.smali | 12 +-----------
- 1 file changed, 1 insertion(+), 11 deletions(-)
+ smali/com/android/systemui/QpRune.smali | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
 diff --git a/smali/com/android/systemui/QpRune.smali b/smali/com/android/systemui/QpRune.smali
-index 101dc880f..3a0a8861a 100644
+index ed8ffb8d7..a2cf8fa16 100644
 --- a/smali/com/android/systemui/QpRune.smali
 +++ b/smali/com/android/systemui/QpRune.smali
-@@ -308,17 +308,7 @@
+@@ -411,15 +411,7 @@
  
-     sput-boolean v3, Lcom/android/systemui/QpRune;->QUICK_TILE_FLASHLIGHT_INTENSITY:Z
+     sput-boolean v6, Lcom/android/systemui/QpRune;->QUICK_TILE_FLASHLIGHT_INTENSITY:Z
  
 -    invoke-static {}, Lcom/samsung/android/feature/SemCscFeature;->getInstance()Lcom/samsung/android/feature/SemCscFeature;
 -
--    move-result-object v3
+-    move-result-object v6
 -
--    const-string v4, "CscFeature_Common_SupportZProjectFunctionInGlobal"
+-    const-string v7, "CscFeature_Common_SupportZProjectFunctionInGlobal"
 -
--    invoke-virtual {v3, v4, v2}, Lcom/samsung/android/feature/SemCscFeature;->getBoolean(Ljava/lang/String;Z)Z
+-    invoke-virtual {v6, v7, v3}, Lcom/samsung/android/feature/SemCscFeature;->getBoolean(Ljava/lang/String;Z)Z
 -
--    move-result v3
--
--    sput-boolean v3, Lcom/android/systemui/QpRune;->QUICK_TILE_HIDE_FROM_BAR:Z
-+    sput-boolean v1, Lcom/android/systemui/QpRune;->QUICK_TILE_HIDE_FROM_BAR:Z
+-    move-result v6
++    const/4 v6, 0x1
  
-     invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
+     sput-boolean v6, Lcom/android/systemui/QpRune;->QUICK_TILE_HIDE_FROM_BAR:Z
  
 -- 
-2.51.0
+2.43.0
 

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Dúhovky</string>
+    <string name="my_irises">Odstrániť údaje o dúhovkách</string>
+    <string name="register_irises">Registrovať dúhovky</string>
+    <string name="iris_unlock">Odomknutie dúhovkou</string>
+    <string name="iris_unlock_summary">Umožňuje odomykať telefón dúhovkami.</string>
+    <string name="use_iris_first_lock">Rozp. dúhoviek pri zapnutí obr.</string>
+    <string name="use_iris_first_lock_summary">Môžete odomknúť telefón pomocou dúhoviek hneď po zapnutí obrazovky bez predchádzajúceho potiahnutia.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Zostať na zamknutej obrazovke</string>
+    <string name="iris_stay_on_lockscreen_summary">Po odomknutí pomocou rozpoznávania dúhoviek zostane až do potiahnutia prstom zobrazená zamknutá obrazovka.</string>
+    <string name="tips_for_iris">Tipy na rozpoznávanie dúhoviek</string>
+    <string name="iris_delete_popup_title">Chcete odstrániť údaje o dúhovkách?</string>
+    <string name="iris_delete_popup_message_with_related_func">Funkcie, ktoré používajú dúhovky, sa vypnú.</string>
+    <string name="iris_register_summary">Vaše dúhovky sa zaregistrovali.</string>
+    <string name="iris_add_summary">Zaregistrujte svoje dúhovky.</string>
+    <string name="common_remove">Odstrániť</string>
+    <string name="iris_failed_to_register">Nepodarilo sa zaregistrovať dúhovky</string>
+    <string name="iris_eye_safety_msg">Vaše dúhovky sa nerozpoznali.</string>
+    <string name="iris_proximity_restriction_popop_message">Podržte telefón ďalej od svojej tváre a skúste to znova.</string>
+    <string name="iris_sensor_not_working_popup_title">Rozpoznávanie dúhoviek nefunguje</string>
+    <string name="iris_sensor_not_working_msg">Snímač dúhoviek nereaguje. Skúste to znova neskôr.</string>
+    <string name="iris_hw_problem_msg">Ak tento problém pretrváva, reštartujte telefón.</string>
+    <string name="lockpattern_retry_button_text">Opakovať</string>
+    <string name="bio_intelligentscan_title">Inteligentné skenovanie</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Pomocou spoločného rozpoznávania tváre a dúhoviek sa zlepšuje presnosť a zabezpečenie.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Vaša tvár a vaše dúhovky sa zaregistrovali.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Registrovať tvár a dúhovky</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Odstrániť údaje tváre a dúhoviek</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">Odstrániť údaje tváre a dúhoviek?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">Ak používate v aplikáciách overovanie tváre alebo dúhoviek, pred prihlásením k týmto aplikáciám budete musieť znova zaregistrovať svoju tvár alebo dúhovky.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Na bezpečné a pohodlné odomykanie a overovanie používajte spoločne rozpoznávanie dúhoviek aj tváre.</string>
+    <string name="sec_intelligentscan_unlock_title">Odomknutie cez Intel. skenovanie</string>
+    <string name="sec_intelligentscan_unlock_summary">Odomknite telefón pomocou kombinovaného skenovania tváre a dúhoviek.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Intel. skenovanie pri zap. obr.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">Telefón sa odomkne pomocou funkcie Inteligentné skenovanie hneď po zapnutí obrazovky bez toho, aby ste museli najprv vykonať potiahnutie prstom.</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">Po odomknutí pomocou funkcie Inteligentné skenovanie zostane až do potiahnutia prstom zobrazená zamknutá obrazovka.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">Funkcia Inteligentné skenovanie sa pri vypnutí oboch funkcií Tvár aj Dúhovka automaticky vypne.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">Funkcie Tvár a Dúhovka sa pri vypnutí funkcie Inteligentné skenovanie automaticky vypnú.</string>
+    <string name="iris_backup_lock_type_helptext_2">Pred zaregistrovaním dúhoviek musíte nastaviť bezpečný zámok obrazovky (vzor, kód PIN alebo heslo).</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Pred zaregistrovaním tváre a dúhoviek musíte nastaviť bezpečný zámok obrazovky (vzor, kód PIN alebo heslo).</string>
+    <string name="un1ca_iris_preview_title">Zobraziť ukážku fotoaparátu</string>
+    <string name="un1ca_iris_preview_summary">Zobraziť ukážku fotoaparátu v hornej časti obrazovky počas skenovania dúhoviek.</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Íris</string>
+    <string name="my_irises">Remover dados da íris</string>
+    <string name="register_irises">Registrar as íris</string>
+    <string name="iris_unlock">Desbloquear com a íris</string>
+    <string name="iris_unlock_summary">Desbloqueie seu telefone usando as íris.</string>
+    <string name="use_iris_first_lock">Reconhecimento de íris ao ligar</string>
+    <string name="use_iris_first_lock_summary">Desbloqueie seu telefone com suas íris assim que a tela ligar, sem deslizar primeiro.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Permanecer na Tela de bloqueio</string>
+    <string name="iris_stay_on_lockscreen_summary">Quando desbloqueia com o reconhecimento de íris, você permanece na Tela de bloqueio até deslizar.</string>
+    <string name="tips_for_iris">Dicas p/ usar reconhec. de íris</string>
+    <string name="iris_delete_popup_title">Remover os dados da íris?</string>
+    <string name="iris_delete_popup_message_with_related_func">As funções que usam íris serão desativadas.</string>
+    <string name="iris_register_summary">Suas íris foram cadastradas.</string>
+    <string name="iris_add_summary">Cadastre suas íris.</string>
+    <string name="common_remove">Remover</string>
+    <string name="iris_failed_to_register">Não foi possível cadastrar as íris</string>
+    <string name="iris_eye_safety_msg">Suas íris não foram reconhecidas.</string>
+    <string name="iris_proximity_restriction_popop_message">Mantenha o telefone mais afastado do rosto e tente novamente.</string>
+    <string name="iris_sensor_not_working_popup_title">O reconhecimento de íris não funciona</string>
+    <string name="iris_sensor_not_working_msg">O sensor de íris não está respondendo. Tente novamente mais tarde.</string>
+    <string name="iris_hw_problem_msg">Se isso continuar ocorrendo, reinicie seu telefone.</string>
+    <string name="lockpattern_retry_button_text">Repetir</string>
+    <string name="bio_intelligentscan_title">Leitura inteligente</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Use os reconhecimentos facial e de íris juntos para melhorar a precisão e a segurança.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Seu rosto e suas íris foram registradas.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Cadastrar rosto e íris</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Remover registro facial e íris</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">Remover registro facial e da íris?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">Se você estiver usando a autenticação facial ou de íris nos aplicativos, precisará registrar seu rosto ou suas íris novamente para entrar nesses aplicativos.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Use o reconhecimento facial e de íris ao mesmo tempo para desbloqueio e validação de forma prática e segura.</string>
+    <string name="sec_intelligentscan_unlock_title">Desbloq. Leitura inteligente</string>
+    <string name="sec_intelligentscan_unlock_summary">Desbloqueie seu telefone usando a leitura combinada do rosto e da íris.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Leitura inteligente ao ligar</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">Desbloqueie seu telefone com a Leitura inteligente assim que a tela ligar, sem deslizar primeiro.</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">Quando desbloqueia com a Leitura inteligente, você permanece na Tela de bloqueio até deslizar.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">A Leitura inteligente é desativada automaticamente quando tanto Rosto quanto Íris são desativados.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">Rosto e Íris são desativados automaticamente quando a Leitura inteligente é desativada.</string>
+    <string name="iris_backup_lock_type_helptext_2">Para que possa registrar suas íris, você precisa definir um bloqueio de tela seguro (Padrão, PIN ou Senha).</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Para que possa registrar seu rosto e suas íris, você precisa definir um bloqueio de tela seguro (Padrão, PIN ou Senha).</string>
+    <string name="un1ca_iris_preview_title">Mostrar visualização da câmera</string>
+    <string name="un1ca_iris_preview_summary">Mostrar a visualização da câmera na parte superior da tela enquanto suas íris são escaneadas.</string>
+</resources>

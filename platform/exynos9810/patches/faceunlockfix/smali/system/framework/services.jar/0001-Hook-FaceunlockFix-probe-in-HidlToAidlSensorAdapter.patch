@@ -1,0 +1,29 @@
+diff --git a/smali/com/android/server/biometrics/sensors/face/hidl/HidlToAidlSensorAdapter.smali b/smali/com/android/server/biometrics/sensors/face/hidl/HidlToAidlSensorAdapter.smali
+index b3c20d8..0a48b58 100644
+--- a/smali/com/android/server/biometrics/sensors/face/hidl/HidlToAidlSensorAdapter.smali
++++ b/smali/com/android/server/biometrics/sensors/face/hidl/HidlToAidlSensorAdapter.smali
+@@ -200,6 +200,24 @@
+     return-object v0
+ 
+     :cond_1
++    # Source-only FaceunlockFix probe: requires explicit native opt-in,
++    # real matching IFaceDaemon, and a registered verified HAL factory.
++    iget-object v0, p0, Lcom/android/server/biometrics/sensors/face/aidl/Sensor;->mContext:Landroid/content/Context;
++
++    invoke-static {v0}, Lcom/android/server/biometrics/sensors/face/faceunlockfix/FaceunlockFixProbe;->tryAcquire(Landroid/content/Context;)Landroid/hardware/biometrics/face/V1_0/IBiometricsFace;
++
++    move-result-object v0
++
++    if-eqz v0, :faceunlockfix_probe_fallback
++
++    iput-object v0, p0, Lcom/android/server/biometrics/sensors/face/hidl/HidlToAidlSensorAdapter;->mDaemon:Landroid/hardware/biometrics/face/V1_0/IBiometricsFace;
++
++    const-string v1, "HidlToAidlSensorAdapter"
++
++    goto :goto_2
++
++    :faceunlockfix_probe_fallback
++
+     new-instance v0, Ljava/lang/StringBuilder;
+ 
+     const-string v1, "Face daemon was null, reconnecting, current operation: "

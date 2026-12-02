@@ -1,0 +1,10 @@
+service un1ca_runtime32_linkerconfig /system/bin/sh /vendor/bin/un1ca_runtime32_linkerconfig.sh
+    class core
+    user root
+    group root
+    oneshot
+    disabled
+    seclabel u:r:init:s0
+
+on post-fs
+    exec_start un1ca_runtime32_linkerconfig

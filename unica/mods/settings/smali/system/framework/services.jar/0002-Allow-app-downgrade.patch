@@ -4,36 +4,51 @@ Date: Fri, 24 Oct 2025 14:45:06 +0200
 Subject: [PATCH] Allow app downgrade
 
 ---
- .../server/pm/PackageManagerService.smali        | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ .../android/server/pm/PackageManagerService.smali  | 24 +++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
 diff --git a/smali_classes2/com/android/server/pm/PackageManagerService.smali b/smali_classes2/com/android/server/pm/PackageManagerService.smali
-index 773266ffc..eb0880764 100644
+index 3fce12ceb..d85b1b1b8 100644
 --- a/smali_classes2/com/android/server/pm/PackageManagerService.smali
 +++ b/smali_classes2/com/android/server/pm/PackageManagerService.smali
-@@ -22001,6 +22001,22 @@
+@@ -21821,7 +21821,7 @@
+ .end method
  
-     if-nez v0, :cond_b
+ .method public final verifyReplacingVersionCode(Landroid/content/pm/PackageInfoLite;JI)Landroid/util/Pair;
+-    .locals 20
++    .locals 23
  
-+    iget-object v0, v2, Lcom/android/server/pm/InstallPackageHelper;->mContext:Landroid/content/Context;
-+
-+    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-+
-+    move-result-object v0
-+
-+    const-string v3, "unica_allow_downgrade"
-+
-+    const/4 v4, 0x0
-+
-+    invoke-static {v0, v3, v4}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
-+
+     move-object/from16 v5, p1
+ 
+@@ -22334,6 +22334,28 @@
+ 
+     invoke-static {v3, v0}, Lcom/android/server/pm/PackageManagerServiceUtils;->isDowngradePermitted(IZ)Z
+ 
 +    move-result v0
 +
-+    if-nez v0, :cond_b
++    if-nez v0, :cond_c
 +
-     :try_start_3
-     invoke-interface {v10}, Lcom/android/server/pm/pkg/AndroidPackage;->getLongVersionCode()J
- 
++    invoke-static {}, Landroid/app/ActivityThread;->currentActivityThread()Landroid/app/ActivityThread;
++
++    move-result-object v20
++
++    invoke-virtual/range {v20 .. v20}, Landroid/app/ActivityThread;->getSystemContext()Landroid/app/ContextImpl;
++
++    move-result-object v20
++
++    invoke-virtual/range {v20 .. v20}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v20
++
++    const-string v21, "unica_allow_downgrade"
++
++    const/16 v22, 0x0
++
++    invoke-static/range {v20 .. v22}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
++
+     move-result v0
+     :try_end_8
+     .catchall {:try_start_8 .. :try_end_8} :catchall_1
 -- 
-2.51.1
+2.43.0
 

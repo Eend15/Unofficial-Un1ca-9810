@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Iris</string>
+    <string name="my_irises">"Eliminar les dades d'iris"</string>
+    <string name="register_irises">"Registrar l'iris"</string>
+    <string name="iris_unlock">"Desbloqueig d'iris"</string>
+    <string name="iris_unlock_summary">"Desbloquegi el telèfon amb l'iris."</string>
+    <string name="use_iris_first_lock">"Reconeix d'iris amb pant activada"</string>
+    <string name="use_iris_first_lock_summary">"Desbloquegi el telèfon amb l'iris tan aviat com la pantalla s'activi, sense lliscar abans."</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Seguir a la Pantalla de bloqueig</string>
+    <string name="iris_stay_on_lockscreen_summary">"Quan desbloquegis amb el reconeixement d'iris, mantén-te a la Pantalla de bloqueig fins que la desplacis."</string>
+    <string name="tips_for_iris">Consells utilit reconeixem iris</string>
+    <string name="iris_delete_popup_title">"Vol eliminar les dades d'iris?"</string>
+    <string name="iris_delete_popup_message_with_related_func">"Es desactivaran les funcions que utilitzen l'iris."</string>
+    <string name="iris_register_summary">"S'ha registrat l'iris."</string>
+    <string name="iris_add_summary">"Registri l'iris."</string>
+    <string name="common_remove">Eliminar</string>
+    <string name="iris_failed_to_register">"No s'ha pogut registrar l'iris"</string>
+    <string name="iris_eye_safety_msg">"No s'ha reconegut l'iris."</string>
+    <string name="iris_proximity_restriction_popop_message">Mantingui el telèfon més lluny de la cara i torni-ho a intentar.</string>
+    <string name="iris_sensor_not_working_popup_title">"El reconeixement d'iris no funciona"</string>
+    <string name="iris_sensor_not_working_msg">"El sensor d'iris no respon. Torni-ho a intentar més tard."</string>
+    <string name="iris_hw_problem_msg">Si segueix passant, reiniciï el telèfon.</string>
+    <string name="lockpattern_retry_button_text">Reintent</string>
+    <string name="bio_intelligentscan_title">Escaneig intel·ligent</string>
+    <string name="sec_intelligentscan_choose_lock_summary">"Utilitza el reconeixement facial i d'iris junts per a una millor precisió i seguretat."</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">"S'han registrat la cara i l'iris."</string>
+    <string name="sec_intelligentscan_register_face_and_iris">"Registra la cara i l'iris"</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Eliminar les dades de cara i iris</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">Vols eliminar les dades de cara i iris?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">"Si utilitzes l'autenticació de cara o iris en aplicacions, hauràs de tornar a registrar la cara o l'iris per iniciar la sessió en aquestes aplicacions."</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">"Utilitza el reconeixement facial i d'iris junts per a un desbloqueig i una verificació còmodes i segurs."</string>
+    <string name="sec_intelligentscan_unlock_title">Desbloqueig Escaneig intel·ligent</string>
+    <string name="sec_intelligentscan_unlock_summary">"Desbloqueja el telèfon utilitzant l'escaneig combinat d'iris i de la cara."</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Escan intel·lig en activar pant</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">"Desbloqueja el telèfon amb l'Escaneig intel·ligent tan aviat com la pantalla s'activi, sense lliscar abans."</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">"Quan desbloquegis amb l'Escaneig intel·ligent, mantén-te a la Pantalla de bloqueig fins que la desplacis."</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">"L'Escaneig intel·ligent es desactiva automàticament quan s'han desactivat les opcions Cara i Iris."</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">"S'han desactivat les opcions Cara i Iris automàticament quan s'ha desactivat l'Escaneig intel·ligent."</string>
+    <string name="iris_backup_lock_type_helptext_2">Abans de registrar l\'iris, has d\'establir un bloqueig de pantalla segur (patró, PIN o contrasenya).</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Abans de registrar la cara i l\'iris, has d\'establir un bloqueig de pantalla segur (patró, PIN o contrasenya).</string>
+    <string name="un1ca_iris_preview_title">Mostra la previsualització de la càmera</string>
+    <string name="un1ca_iris_preview_summary">Mostra la previsualització de la càmera a la part superior de la pantalla mentre s\'escanegen els iris.</string>
+</resources>

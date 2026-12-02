@@ -4,14 +4,14 @@ Date: Wed, 15 Oct 2025 00:46:38 +0200
 Subject: [PATCH] Allow unlimited storage for Google Photos
 
 ---
- .../app/ApplicationPackageManager.smali       | 75 ++++++++++++++++---
- 1 file changed, 66 insertions(+), 9 deletions(-)
+ smali/android/app/ApplicationPackageManager.smali | 73 ++++++++++++++++++++---
+ 1 file changed, 65 insertions(+), 8 deletions(-)
 
 diff --git a/smali/android/app/ApplicationPackageManager.smali b/smali/android/app/ApplicationPackageManager.smali
-index b3b5a4dd..57833ded 100644
+index 6e4fdf783..4b670a467 100644
 --- a/smali/android/app/ApplicationPackageManager.smali
 +++ b/smali/android/app/ApplicationPackageManager.smali
-@@ -30,6 +30,8 @@
+@@ -36,6 +36,8 @@
  
  .field private static final greylist-max-o DEFAULT_EPHEMERAL_COOKIE_MAX_SIZE_BYTES:I = 0x4000
  
@@ -19,17 +19,8 @@ index b3b5a4dd..57833ded 100644
 +
  .field private static final blacklist HAS_SYSTEM_FEATURE_API:Ljava/lang/String; = "has_system_feature"
  
- .field private static final blacklist LIVE_ICON_SUFFIX:Ljava/lang/String; = ".LiveIconLoader"
-@@ -209,7 +211,7 @@
- .end method
- 
- .method static constructor blacklist <clinit>()V
--    .locals 5
-+    .locals 7
- 
-     new-instance v0, Landroid/util/ArrayMap;
- 
-@@ -255,6 +257,22 @@
+ .field public static final blacklist PERMISSION_CONTROLLER_RESOURCE_PACKAGE:Ljava/lang/String; = "com.android.permissioncontroller"
+@@ -237,6 +239,22 @@
  
      sput-object v0, Landroid/app/ApplicationPackageManager;->mHasSystemFeatureCache:Landroid/app/PropertyInvalidatedCache;
  
@@ -52,7 +43,7 @@ index b3b5a4dd..57833ded 100644
      new-instance v0, Landroid/app/ApplicationPackageManager$3;
  
      new-instance v1, Landroid/app/PropertyInvalidatedCache$Args;
-@@ -10449,26 +10467,65 @@
+@@ -10103,26 +10121,65 @@
  .end method
  
  .method public whitelist hasSystemFeature(Ljava/lang/String;I)Z
@@ -122,7 +113,7 @@ index b3b5a4dd..57833ded 100644
  
      invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
  
-@@ -10476,10 +10533,10 @@
+@@ -10130,10 +10187,10 @@
  
      return p0
  
@@ -135,7 +126,7 @@ index b3b5a4dd..57833ded 100644
  
      invoke-static {}, Landroid/content/pm/SystemFeaturesCache;->getInstance()Landroid/content/pm/SystemFeaturesCache;
  
-@@ -10489,7 +10546,7 @@
+@@ -10143,7 +10200,7 @@
  
      move-result-object p0
  
@@ -144,7 +135,7 @@ index b3b5a4dd..57833ded 100644
  
      invoke-virtual {p0}, Ljava/lang/Boolean;->booleanValue()Z
  
-@@ -10497,7 +10554,7 @@
+@@ -10151,7 +10208,7 @@
  
      return p0
  
@@ -154,5 +145,5 @@ index b3b5a4dd..57833ded 100644
  
      new-instance v0, Landroid/app/ApplicationPackageManager$HasSystemFeatureQuery;
 -- 
-2.51.1
+2.43.0
 

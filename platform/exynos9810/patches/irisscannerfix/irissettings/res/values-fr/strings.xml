@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Iris</string>
+    <string name="my_irises">"Supprimer les données d'iris"</string>
+    <string name="register_irises">Enregistrement des iris</string>
+    <string name="iris_unlock">Déverrouillage par iris</string>
+    <string name="iris_unlock_summary">Déverrouillez votre téléphone avec vos iris.</string>
+    <string name="use_iris_first_lock">"Reco. iris à allumage de l'écran"</string>
+    <string name="use_iris_first_lock_summary">"Déverrouillez votre téléphone avec vos iris dès que l'écran s'allume, sans glissement préalable."</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Maintien écran de verrouillage</string>
+    <string name="iris_stay_on_lockscreen_summary">"Lorsque vous effectuez un déverrouillage avec la reconnaissance par iris, restez sur l'écran de verrouillage jusqu'à ce que vous fassiez glisser un doigt."</string>
+    <string name="tips_for_iris">Astuces reconnaissance d’iris</string>
+    <string name="iris_delete_popup_title">"Supprimer les données d'iris ?"</string>
+    <string name="iris_delete_popup_message_with_related_func">Les fonctions qui utilisent les iris seront désactivées.</string>
+    <string name="iris_register_summary">Vos iris ont été enregistrés.</string>
+    <string name="iris_add_summary">Enregistrez vos iris.</string>
+    <string name="common_remove">Supprimer</string>
+    <string name="iris_failed_to_register">"Impossible d'enregistrer les iris"</string>
+    <string name="iris_eye_safety_msg">"Vos iris n'ont pas été reconnus."</string>
+    <string name="iris_proximity_restriction_popop_message">Éloignez votre téléphone de votre visage et réessayez.</string>
+    <string name="iris_sensor_not_working_popup_title">Dysfonction. de la reconnaissance par iris</string>
+    <string name="iris_sensor_not_working_msg">"Le capteur d'iris ne répond pas. Réessayez ultérieurement."</string>
+    <string name="iris_hw_problem_msg">Si cela se reproduit, redémarrez votre téléphone.</string>
+    <string name="lockpattern_retry_button_text">Réessayer</string>
+    <string name="bio_intelligentscan_title">Analyse intelligente</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Utilisez la reconnaissance faciale et par iris simultanément pour améliorer la précision et la sécurité.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Votre visage et vos iris ont été enregistrés.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Enregistrement visage et iris</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Supprimer données visage et iris</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">"Supprimer les données de visage et d'iris ?"</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">"Si vous utilisez l'authentification faciale ou par iris, vous devrez enregistrer à nouveau votre visage ou vos iris pour vous connecter à ces applications."</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Utilisez simultanément la reconnaissance par iris et faciale pour sécuriser et faciliter le déverrouillage et la vérification.</string>
+    <string name="sec_intelligentscan_unlock_title">Déverrouill. Analyse intelligente</string>
+    <string name="sec_intelligentscan_unlock_summary">"Déverrouillez votre téléphone en utilisant l'analyse combinée du visage et des iris."</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Analyse intelligente écran allumé</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">"Déverrouillez votre téléphone avec la fonction Analyse intelligente dès que l'écran s'allume, sans glissement préalable."</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">"Lorsque vous effectuez un déverrouillage avec la fonction Analyse intelligente, restez sur l'écran de verrouillage jusqu'à ce que vous fassiez glisser un doigt."</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">La fonction Analyse intelligente est désactivée automatiquement lorsque les éléments Visage et Iris sont désactivés.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">Les éléments Visage et Iris sont désactivés automatiquement lorsque la fonction Analyse intelligente est désactivée.</string>
+    <string name="iris_backup_lock_type_helptext_2">Avant de pouvoir enregistrer vos iris, vous devez définir un verrouillage d\'écran sécurisé (modèle, code PIN ou mot de passe).</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Avant de pouvoir enregistrer votre visage et vos iris, vous devez définir un verrouillage d\'écran sécurisé (modèle, code PIN ou mot de passe).</string>
+    <string name="un1ca_iris_preview_title">Afficher l\'aperçu de l\'appareil photo</string>
+    <string name="un1ca_iris_preview_summary">Afficher l\'aperçu de l\'appareil photo en haut de l\'écran pendant la numérisation de vos iris.</string>
+</resources>

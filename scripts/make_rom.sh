@@ -6,6 +6,7 @@
 source "$SRC_DIR/scripts/utils/build_utils.sh" || exit 1
 
 FORCE=false
+RESUME=false
 BUILD_ROM=false
 BUILD_TARGET_FILES=true
 BUILD_FLASHABLE_ZIP=false
@@ -53,6 +54,9 @@ PREPARE_SCRIPT()
     while [[ "$#" != 0 ]]; do
         if [[ "$1" == "--force" ]] || [[ "$1" == "-f" ]]; then
             FORCE=true
+        elif [[ "$1" == "--resume" ]] || [[ "$1" == "-r" ]]; then
+            RESUME=true
+            FORCE=true
         elif [[ "$1" == "--no-target-files" ]] || [[ "$1" == "-x" ]]; then
             BUILD_TARGET_FILES=false
             BUILD_FLASHABLE_ZIP=false
@@ -93,6 +97,7 @@ PRINT_USAGE()
 {
     echo "Usage: make_rom [options]" >&2
     echo " -f, --force : Force ROM build" >&2
+    echo " -r, --resume : Keep the work dir and continue at the module that failed" >&2
     echo " -x, --no-target-files : Do not build target-files zip" >&2
     echo " -z, --build-rom-zip : Build flashable zip" >&2
 }
@@ -120,7 +125,13 @@ trap 'PRINT_BUILD_OUTCOME' EXIT
 trap 'echo' INT
 
 if $BUILD_ROM; then
-    [ -d "$APKTOOL_DIR" ] && rm -rf "$APKTOOL_DIR"
+    if $RESUME && [ -d "$WORK_DIR/.applied" ]; then
+        LOGW "Resuming: keeping the work dir, skipping $(ls "$WORK_DIR/.applied" | wc -l) applied modules"
+        export UNICA_RESUME=true
+    else
+        RESUME=false
+        [ -d "$APKTOOL_DIR" ] && rm -rf "$APKTOOL_DIR"
+    fi
     [ -f "$WORK_DIR/.completed" ] && rm -f "$WORK_DIR/.completed"
 
     if [ ! -f "$FW_DIR/$SOURCE_FIRMWARE_PATH/.extracted" ] || [ ! -f "$FW_DIR/$TARGET_FIRMWARE_PATH/.extracted" ]; then
@@ -134,9 +145,12 @@ if $BUILD_ROM; then
         LOG_STEP_OUT
     fi
 
-    LOG_STEP_IN true "Creating work dir"
-    "$SRC_DIR/scripts/internal/create_work_dir.sh" || exit 1
-    LOG_STEP_OUT
+    if ! $RESUME; then
+        LOG_STEP_IN true "Creating work dir"
+        "$SRC_DIR/scripts/internal/create_work_dir.sh" || exit 1
+        rm -rf "$WORK_DIR/.applied"
+        LOG_STEP_OUT
+    fi
 
     if [ -d "$SRC_DIR/platform/$TARGET_PLATFORM/patches" ]; then
         LOG_STEP_IN true "Applying platform patches"
@@ -157,6 +171,11 @@ if $BUILD_ROM; then
     if [ -d "$SRC_DIR/unica/mods" ]; then
         LOG_STEP_IN true "Applying ROM mods"
         "$SRC_DIR/scripts/internal/apply_modules.sh" "$SRC_DIR/unica/mods" || exit 1
+        LOG_STEP_OUT
+    fi
+    if [ -d "$SRC_DIR/platform/$TARGET_PLATFORM/final_patches" ]; then
+        LOG_STEP_IN true "Applying platform final patches"
+        "$SRC_DIR/scripts/internal/apply_modules.sh" "$SRC_DIR/platform/$TARGET_PLATFORM/final_patches" || exit 1
         LOG_STEP_OUT
     fi
 

@@ -203,6 +203,10 @@ fi
 #     Defaults to "erofs".
 #     Using a different value than stock will require patching the device fstab file in vendor and kernel ramdisk.
 #
+#   TARGET_OS_BUILD_PRODUCT_PARTITION
+#     If set to false, product is merged into /system/product instead of a dedicated product partition.
+#     Defaults to true.
+#
 #   TARGET_OS_BUILD_SYSTEM_EXT_PARTITION
 #     If set to true, system_ext partition will be built.
 #
@@ -523,6 +527,7 @@ fi
     fi
     GET_BUILD_VAR "TARGET_OS_SINGLE_SYSTEM_IMAGE"
     GET_BUILD_VAR "TARGET_OS_FILE_SYSTEM_TYPE" "erofs"
+    GET_BUILD_VAR "TARGET_OS_BUILD_PRODUCT_PARTITION" "true"
     GET_BUILD_VAR "TARGET_OS_BUILD_SYSTEM_EXT_PARTITION"
     GET_BUILD_VAR "SOURCE_AUDIO_CONFIG_RECORDALIVE_LIB_VERSION" "none"
     GET_BUILD_VAR "TARGET_AUDIO_CONFIG_RECORDALIVE_LIB_VERSION" "none"

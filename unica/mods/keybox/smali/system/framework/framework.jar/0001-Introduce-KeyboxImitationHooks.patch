@@ -71,11 +71,10 @@ index 80753521..217b4e3c 100644
  
      return-object v0
  .end method
-diff --git a/smali_classes3/android/system/keystore2/IKeystoreSecurityLevel$Stub$Proxy.smali b/smali_classes3/android/system/keystore2/IKeystoreSecurityLevel$Stub$Proxy.smali
-index 3f9a0c3e..09d89d0b 100644
---- a/smali_classes3/android/system/keystore2/IKeystoreSecurityLevel$Stub$Proxy.smali
-+++ b/smali_classes3/android/system/keystore2/IKeystoreSecurityLevel$Stub$Proxy.smali
-@@ -145,6 +145,15 @@
+diff --git a/smali_classes4/android/system/keystore2/IKeystoreSecurityLevel$Stub$Proxy.smali b/smali_classes4/android/system/keystore2/IKeystoreSecurityLevel$Stub$Proxy.smali
+--- a/smali_classes4/android/system/keystore2/IKeystoreSecurityLevel$Stub$Proxy.smali
++++ b/smali_classes4/android/system/keystore2/IKeystoreSecurityLevel$Stub$Proxy.smali
+@@ -145,6 +145,16 @@
          }
      .end annotation
  
@@ -83,33 +82,16 @@ index 3f9a0c3e..09d89d0b 100644
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_keybox_createOperation
 +
 +    return-object v0
 +
-+    :cond_0
++    :unica_keybox_createOperation
++
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreSecurityLevel$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -182,7 +191,7 @@
- 
-     move-result p0
- 
--    if-eqz p0, :cond_0
-+    if-eqz p0, :cond_1
- 
-     invoke-virtual {v1}, Landroid/os/Parcel;->readException()V
- 
-@@ -202,7 +211,7 @@
- 
-     return-object p0
- 
--    :cond_0
-+    :cond_1
-     :try_start_1
-     new-instance p0, Landroid/os/RemoteException;
- 
-@@ -232,6 +241,15 @@
+@@ -232,6 +242,16 @@
          }
      .end annotation
  
@@ -117,33 +99,16 @@ index 3f9a0c3e..09d89d0b 100644
 +
 +    move-result v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_keybox_deleteKey
 +
 +    return-void
 +
-+    :cond_0
++    :unica_keybox_deleteKey
++
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreSecurityLevel$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -265,7 +283,7 @@
- 
-     move-result p0
- 
--    if-eqz p0, :cond_0
-+    if-eqz p0, :cond_1
- 
-     invoke-virtual {v1}, Landroid/os/Parcel;->readException()V
-     :try_end_0
-@@ -277,7 +295,7 @@
- 
-     return-void
- 
--    :cond_0
-+    :cond_1
-     :try_start_1
-     new-instance p0, Landroid/os/RemoteException;
- 
-@@ -307,6 +325,15 @@
+@@ -307,6 +327,16 @@
          }
      .end annotation
  
@@ -151,33 +116,16 @@ index 3f9a0c3e..09d89d0b 100644
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_keybox_generateKey
 +
 +    return-object v0
 +
-+    :cond_0
++    :unica_keybox_generateKey
++
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreSecurityLevel$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -348,7 +375,7 @@
- 
-     move-result p0
- 
--    if-eqz p0, :cond_0
-+    if-eqz p0, :cond_1
- 
-     invoke-virtual {v1}, Landroid/os/Parcel;->readException()V
- 
-@@ -368,7 +395,7 @@
- 
-     return-object p0
- 
--    :cond_0
-+    :cond_1
-     :try_start_1
-     new-instance p0, Landroid/os/RemoteException;
- 
-@@ -572,6 +599,15 @@
+@@ -572,6 +602,16 @@
          }
      .end annotation
  
@@ -185,37 +133,19 @@ index 3f9a0c3e..09d89d0b 100644
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_keybox_importKey
 +
 +    return-object v0
 +
-+    :cond_0
++    :unica_keybox_importKey
++
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreSecurityLevel$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -613,7 +649,7 @@
- 
-     move-result p0
- 
--    if-eqz p0, :cond_0
-+    if-eqz p0, :cond_1
- 
-     invoke-virtual {v1}, Landroid/os/Parcel;->readException()V
- 
-@@ -633,7 +669,7 @@
- 
-     return-object p0
- 
--    :cond_0
-+    :cond_1
-     :try_start_1
-     new-instance p0, Landroid/os/RemoteException;
- 
-diff --git a/smali_classes3/android/system/keystore2/IKeystoreService$Stub$Proxy.smali b/smali_classes3/android/system/keystore2/IKeystoreService$Stub$Proxy.smali
-index 2bf02c02..0526df77 100644
---- a/smali_classes3/android/system/keystore2/IKeystoreService$Stub$Proxy.smali
-+++ b/smali_classes3/android/system/keystore2/IKeystoreService$Stub$Proxy.smali
-@@ -62,6 +62,15 @@
+diff --git a/smali_classes4/android/system/keystore2/IKeystoreService$Stub$Proxy.smali b/smali_classes4/android/system/keystore2/IKeystoreService$Stub$Proxy.smali
+--- a/smali_classes4/android/system/keystore2/IKeystoreService$Stub$Proxy.smali
++++ b/smali_classes4/android/system/keystore2/IKeystoreService$Stub$Proxy.smali
+@@ -62,6 +62,16 @@
          }
      .end annotation
  
@@ -223,33 +153,16 @@ index 2bf02c02..0526df77 100644
 +
 +    move-result v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_keybox_deleteKey
 +
 +    return-void
 +
-+    :cond_0
++    :unica_keybox_deleteKey
++
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -91,7 +100,7 @@
- 
-     move-result p0
- 
--    if-eqz p0, :cond_0
-+    if-eqz p0, :cond_1
- 
-     invoke-virtual {v1}, Landroid/os/Parcel;->readException()V
-     :try_end_0
-@@ -103,7 +112,7 @@
- 
-     return-void
- 
--    :cond_0
-+    :cond_1
-     :try_start_1
-     new-instance p0, Landroid/os/RemoteException;
- 
-@@ -307,6 +316,15 @@
+@@ -307,6 +317,16 @@
          }
      .end annotation
  
@@ -257,33 +170,16 @@ index 2bf02c02..0526df77 100644
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_keybox_getKeyEntry
 +
 +    return-object v0
 +
-+    :cond_0
++    :unica_keybox_getKeyEntry
++
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -336,7 +354,7 @@
- 
-     move-result p0
- 
--    if-eqz p0, :cond_0
-+    if-eqz p0, :cond_1
- 
-     invoke-virtual {v1}, Landroid/os/Parcel;->readException()V
- 
-@@ -356,7 +374,7 @@
- 
-     return-object p0
- 
--    :cond_0
-+    :cond_1
-     :try_start_1
-     new-instance p0, Landroid/os/RemoteException;
- 
-@@ -386,6 +404,19 @@
+@@ -386,6 +406,20 @@
          }
      .end annotation
  
@@ -291,7 +187,7 @@ index 2bf02c02..0526df77 100644
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_keybox_getNumberOfEntries
 +
 +    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
 +
@@ -299,29 +195,12 @@ index 2bf02c02..0526df77 100644
 +
 +    return p0
 +
-+    :cond_0
++    :unica_keybox_getNumberOfEntries
++
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -417,7 +448,7 @@
- 
-     move-result p0
- 
--    if-eqz p0, :cond_0
-+    if-eqz p0, :cond_1
- 
-     invoke-virtual {v1}, Landroid/os/Parcel;->readException()V
- 
-@@ -433,7 +464,7 @@
- 
-     return p0
- 
--    :cond_0
-+    :cond_1
-     :try_start_1
-     new-instance p0, Landroid/os/RemoteException;
- 
-@@ -617,6 +648,15 @@
+@@ -617,6 +651,16 @@
          }
      .end annotation
  
@@ -329,33 +208,16 @@ index 2bf02c02..0526df77 100644
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_keybox_grant
 +
 +    return-object v0
 +
-+    :cond_0
++    :unica_keybox_grant
++
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -650,7 +690,7 @@
- 
-     move-result p0
- 
--    if-eqz p0, :cond_0
-+    if-eqz p0, :cond_1
- 
-     invoke-virtual {v1}, Landroid/os/Parcel;->readException()V
- 
-@@ -670,7 +710,7 @@
- 
-     return-object p0
- 
--    :cond_0
-+    :cond_1
-     :try_start_1
-     new-instance p0, Landroid/os/RemoteException;
- 
-@@ -700,6 +740,15 @@
+@@ -700,6 +744,16 @@
          }
      .end annotation
  
@@ -363,33 +225,16 @@ index 2bf02c02..0526df77 100644
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_keybox_listEntries
 +
 +    return-object v0
 +
-+    :cond_0
-     invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
++    :unica_keybox_listEntries
++
+     .annotation runtime Ljava/lang/Deprecated;
+     .end annotation
  
-     move-result-object v0
-@@ -731,7 +780,7 @@
- 
-     move-result p0
- 
--    if-eqz p0, :cond_0
-+    if-eqz p0, :cond_1
- 
-     invoke-virtual {v1}, Landroid/os/Parcel;->readException()V
- 
-@@ -751,7 +800,7 @@
- 
-     return-object p0
- 
--    :cond_0
-+    :cond_1
-     :try_start_1
-     new-instance p0, Landroid/os/RemoteException;
- 
-@@ -781,6 +830,15 @@
+@@ -784,6 +838,16 @@
          }
      .end annotation
  
@@ -397,33 +242,16 @@ index 2bf02c02..0526df77 100644
 +
 +    move-result-object v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_keybox_listEntriesBatched
 +
 +    return-object v0
 +
-+    :cond_0
++    :unica_keybox_listEntriesBatched
++
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -814,7 +872,7 @@
- 
-     move-result p0
- 
--    if-eqz p0, :cond_0
-+    if-eqz p0, :cond_1
- 
-     invoke-virtual {v1}, Landroid/os/Parcel;->readException()V
- 
-@@ -834,7 +892,7 @@
- 
-     return-object p0
- 
--    :cond_0
-+    :cond_1
-     :try_start_1
-     new-instance p0, Landroid/os/RemoteException;
- 
-@@ -864,6 +922,15 @@
+@@ -867,6 +931,16 @@
          }
      .end annotation
  
@@ -431,33 +259,16 @@ index 2bf02c02..0526df77 100644
 +
 +    move-result v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_keybox_ungrant
 +
 +    return-void
 +
-+    :cond_0
++    :unica_keybox_ungrant
++
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -895,7 +962,7 @@
- 
-     move-result p0
- 
--    if-eqz p0, :cond_0
-+    if-eqz p0, :cond_1
- 
-     invoke-virtual {v1}, Landroid/os/Parcel;->readException()V
-     :try_end_0
-@@ -907,7 +974,7 @@
- 
-     return-void
- 
--    :cond_0
-+    :cond_1
-     :try_start_1
-     new-instance p0, Landroid/os/RemoteException;
- 
-@@ -937,6 +1004,15 @@
+@@ -940,6 +1014,16 @@
          }
      .end annotation
  
@@ -465,32 +276,15 @@ index 2bf02c02..0526df77 100644
 +
 +    move-result v0
 +
-+    if-eqz v0, :cond_0
++    if-eqz v0, :unica_keybox_update_subcomponent
 +
 +    return-void
 +
-+    :cond_0
++    :unica_keybox_update_subcomponent
++
      invoke-virtual {p0}, Landroid/system/keystore2/IKeystoreService$Stub$Proxy;->asBinder()Landroid/os/IBinder;
  
      move-result-object v0
-@@ -970,7 +1046,7 @@
- 
-     move-result p0
- 
--    if-eqz p0, :cond_0
-+    if-eqz p0, :cond_1
- 
-     invoke-virtual {v1}, Landroid/os/Parcel;->readException()V
-     :try_end_0
-@@ -982,7 +1058,7 @@
- 
-     return-void
- 
--    :cond_0
-+    :cond_1
-     :try_start_1
-     new-instance p0, Landroid/os/RemoteException;
- 
 diff --git a/smali_classes5/com/android/internal/org/bouncycastle/jcajce/provider/asymmetric/EC$Mappings.smali b/smali_classes5/com/android/internal/org/bouncycastle/jcajce/provider/asymmetric/EC$Mappings.smali
 index 7da5e848..581668b7 100644
 --- a/smali_classes5/com/android/internal/org/bouncycastle/jcajce/provider/asymmetric/EC$Mappings.smali

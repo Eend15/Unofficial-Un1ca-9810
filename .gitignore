@@ -12,3 +12,7 @@ security/unica_platform.pk8
 !.gitattributes
 !.gitignore
 !.gitmodules
+
+# Exynos9810 device blobs and kernel zips stay local (too large for git)
+platform/exynos9810/blobs/
+platform/exynos9810/prebuilt/*.zip

@@ -115,6 +115,10 @@ OUTPUT_FILE="$1"
 [ -d "$TMP_DIR" ] && rm -rf "$TMP_DIR"
 mkdir -p "$TMP_DIR"
 
+if ! ${TARGET_OS_BUILD_PRODUCT_PARTITION:-true}; then
+    "$SRC_DIR/scripts/internal/merge_product_into_system.sh" "$FW_DIR/${SOURCE_FIRMWARE%%/*}_$(cut -d "/" -f 2 <<< "$SOURCE_FIRMWARE")" || exit 1
+fi
+
 LOG_STEP_IN "- Building OS partitions"
 while IFS= read -r f; do
     PARTITION=$(basename "$f")

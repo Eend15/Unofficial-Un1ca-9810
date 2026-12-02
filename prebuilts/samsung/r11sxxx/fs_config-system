@@ -3,3 +3,6 @@ system/lib 0 0 755 capabilities=0x0
 system/lib/libnfc_sec_jni.so 0 0 644 capabilities=0x0
 system/lib64 0 0 755 capabilities=0x0
 system/lib64/libnfc_sec_jni.so 0 0 644 capabilities=0x0
+system/lib64/lib.engmode.samsung.so 0 0 644 capabilities=0x0
+system/lib64/lib.engmodejni.samsung.so 0 0 644 capabilities=0x0
+system/lib64/vendor.samsung.hardware.security.engmode@1.0.so 0 0 644 capabilities=0x0

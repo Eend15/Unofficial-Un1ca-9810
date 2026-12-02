@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">ມ່ານຕາ</string>
+    <string name="my_irises">ເອົາຂໍ້ມູນມ່ານຕາອອກໄປ</string>
+    <string name="register_irises">ລົງທະບຽນມ່ານຕາ</string>
+    <string name="iris_unlock">ການປົດລັອກດ້ວຍມ່ານຕາ</string>
+    <string name="iris_unlock_summary">ປົດລັອກໂທລະສັບຂອງທ່ານດ້ວຍມ່ານຕາຂອງທ່ານ.</string>
+    <string name="use_iris_first_lock">ການຈົດຈຳມ່ານຕາເທິງໜ້າຈໍ</string>
+    <string name="use_iris_first_lock_summary">ປົດລັອກໂທລະສັບຂອງທ່ານດ້ວຍມ່ານຕາຂອງທ່ານທັນທີທີ່ໜ້າຈໍເປີດ, ໂດຍບໍ່ຕ້ອງມີການຮູດກ່ອນ.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">ຢູ່ໃນໜ້າຈໍລັອກໄວ້</string>
+    <string name="iris_stay_on_lockscreen_summary">ເມື່ອທ່ານປົດລັອກດ້ວຍການຈົດຈຳມ່ານຕາ, ໃຫ້ຢູ່ໃນໜ້າຈໍລັອກຈົນກວ່າທ່ານຈະຮູດ.</string>
+    <string name="tips_for_iris">ເຄັດລັບເພື່ອໃຊ້ການຈົດຈຳມ່ານຕາ</string>
+    <string name="iris_delete_popup_title">ເອົາຂໍ້ມູນມ່ານຕາອອກໄປບໍ?</string>
+    <string name="iris_delete_popup_message_with_related_func">ຄຸນສົມບັດທີ່ໃຊ້ມ່ານຕາ ຈະຖືກປິດ.</string>
+    <string name="iris_register_summary">ມ່ານຕາຂອງທ່ານໄດ້ຖືກລົງທະບຽນແລ້ວ.</string>
+    <string name="iris_add_summary">ລົງທະບຽນມ່ານຕາຂອງທ່ານ.</string>
+    <string name="common_remove">ເອົາອອກ</string>
+    <string name="iris_failed_to_register">ບໍ່ສາມາດລົງທະບຽນມ່ານຕາໄດ້</string>
+    <string name="iris_eye_safety_msg">ມ່ານຕາຂອງທ່ານບໍ່ຖືກຈົດຈຳ.</string>
+    <string name="iris_proximity_restriction_popop_message">ຖືໂທລະສັບຂອງທ່ານຫ່າງຈາກໃບໜ້າຂອງທ່ານ ແລະລອງໃໝ່ອີກ.</string>
+    <string name="iris_sensor_not_working_popup_title">ການຈົດຈຳມ່ານຕາໃຊ້ບໍ່ໄດ້</string>
+    <string name="iris_sensor_not_working_msg">ເຊັນເຊີມ່ານຕາບໍ່ຕອບສະໜອງ. ລອງໃໝ່ອີກພາຍຫຼັງ.</string>
+    <string name="iris_hw_problem_msg">ຖ້າສິ່ງນີ້ຍັງສືບຕໍ່ເກີດຂຶ້ນຢູ່, ປິດເປີດໂທລະສັບຂອງທ່ານຄືນໃໝ່.</string>
+    <string name="lockpattern_retry_button_text">ລອງໃໝ່ອີກ</string>
+    <string name="bio_intelligentscan_title">ການສະແກນທີ່ສະຫຼາດ</string>
+    <string name="sec_intelligentscan_choose_lock_summary">ໃຊ້ການຈົດຈຳໃບໜ້າແລະມ່ານຕາຮ່ວມກັນສຳລັບຄວາມຖືກຕ້ອງ ແລະ ຄວາມປອດໄພທີ່ດີກວ່າ.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">ໃບໜ້າ ແລະ ມ່ານຕາຂອງທ່ານໄດ້ຖືກລົງທະບຽນແລ້ວ.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">ລົງທະບຽນໃບໜ້າ ແລະ ມ່ານຕາ</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">ເອົາຂໍ້ມູນໃບໜ້າ ແລະ ມ່ານຕາອອກໄປ</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">ເອົາຂໍ້ມູນໃບໜ້າ ແລະ ມ່ານຕາອອກໄປບໍ?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">ຖ້າທ່ານກຳລັງໃຊ້ການຮັບຮອງໃບໜ້າ ຫຼື ມ່ານຕາໃນແອັບ, ທ່ານຈຳເປັນຈະຕ້ອງໄດ້ລົງທະບຽນໃບໜ້າ ຫຼື ມ່ານຕາຂອງທ່ານອີກຄັ້ງ ເພື່ອລົງຊື່ເຂົ້າໃຊ້ແອັບເຫຼົ່ານັ້ນ.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">ໃຊ້ການຈົດຈຳມ່ານຕາ ແລະ ໃບໜ້າພ້ອມກັນເພື່ອການປົດລັອກ ແລະ ການກວດສອບທີ່ງ່າຍ ແລະ ສະດວກສະບາຍ.</string>
+    <string name="sec_intelligentscan_unlock_title">ການປົດລັອກການສະແກນທີ່ສະຫຼາດ</string>
+    <string name="sec_intelligentscan_unlock_summary">ປົດລັອກໂທລະສັບຂອງທ່ານໂດຍໃຊ້ການສະແກນໃບໜ້າແລະມ່ານຕາທີ່ລວມເຂົ້າກັນ.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">ການສະແກນທີ່ສະຫຼາດໃນໜ້າຈໍທີ່ເປີດຢູ່</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">ປົດລັອກໂທລະສັບຂອງທ່ານດ້ວຍການສະແກນທີ່ສະຫຼາດທັນທີທີ່ໜ້າຈໍເປີດ, ໂດຍບໍ່ຕ້ອງມີການຮູດກ່ອນ.</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">ເມື່ອທ່ານປົດລັອກດ້ວຍການສະແກນທີ່ສະຫຼາດ, ໃຫ້ຢູ່ໃນໜ້າຈໍລັອກຈົນກວ່າທ່ານຈະຮູດ.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">ການສະແກນທີ່ສະຫຼາດຖືກປິດໂດຍອັດຕະໂນມັດ ເມື່ອທັງໃບໜ້າ ແລະ ມ່ານຕາຖືກປິດ.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">ໃບໜ້າ ແລະ ມ່ານຕາປິດໂດຍອັດຕະໂນມັດ ເມື່ອສະແກນທີ່ສະຫຼາດປິດຢູ່.</string>
+    <string name="iris_backup_lock_type_helptext_2">ກ່ອນທີ່ທ່ານສາມາດລົງທະບຽນມ່ານຕາຂອງທ່ານໄດ້, ທ່ານຈຳເປັນຕ້ອງໄດ້ຕັ້ງລັອກໜ້າຈໍທີ່ປອດໄພ (ຮູບແບບ, PIN, ຫຼື ລະຫັດຜ່ານ).</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">ກ່ອນທີ່ທ່ານສາມາດລົງທະບຽນໃບໜ້າແລະມ່ານຕາຂອງທ່ານໄດ້, ທ່ານຈຳເປັນຕ້ອງໄດ້ຕັ້ງລັອກໜ້າຈໍທີ່ປອດໄພ (ຮູບແບບ, PIN, ຫຼື ລະຫັດຜ່ານ).</string>
+    <string name="un1ca_iris_preview_title">ສະແດງຕົວຢ່າງກ້ອງ</string>
+    <string name="un1ca_iris_preview_summary">ສະແດງຕົວຢ່າງກ້ອງຢູ່ເທິງສຸດຂອງໜ້າຈໍ ໃນຂະນະທີ່ກຳລັງສະແກນມ່ານຕາຂອງທ່ານ.</string>
+</resources>

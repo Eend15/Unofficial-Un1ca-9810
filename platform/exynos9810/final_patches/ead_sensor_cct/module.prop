@@ -1,0 +1,4 @@
+id=exynos9810_ead_sensor_cct
+name=Exynos9810 Adaptive colour tone light sensor
+author=UN1CA Exynos9810
+description=Feeds Adaptive colour tone with the CCT reported by the TMD4906 light_cct sensor, as 9810 has no hidden front camera stream for it.

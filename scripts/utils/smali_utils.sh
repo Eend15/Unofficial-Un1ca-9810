@@ -71,7 +71,22 @@ SMALI_PATCH()
 
     local FILE_PATH="$APKTOOL_DIR/$PARTITION/${FILE//system\//}"
 
+    # The class may have moved to another dex folder in this donor build
+    if [ ! -f "$FILE_PATH/$SMALI" ] && [[ "$SMALI" == smali* ]]; then
+        local DEX
+        for DEX in "$FILE_PATH"/smali "$FILE_PATH"/smali_classes*; do
+            if [ -f "$DEX/${SMALI#*/}" ]; then
+                SMALI="$(basename "$DEX")/${SMALI#*/}"
+                break
+            fi
+        done
+    fi
+
     # Check if provided smali exists
+    if [ ! -f "$FILE_PATH/$SMALI" ] && [[ "$OPERATION" == "remove" ]] && ${UNICA_RESUME:-false}; then
+        LOG "- \"$SMALI\" was already removed from /$PARTITION/$FILE (resumed build)"
+        return 0
+    fi
     if [ ! -f "$FILE_PATH/$SMALI" ]; then
         LOGE "Smali not found: \"/$PARTITION/$FILE/$SMALI\""
 
@@ -340,6 +355,11 @@ SMALI_PATCH()
 
         AFTER="$(sha1sum "$FILE_PATH/$SMALI")"
         if [[ "$BEFORE" == "$AFTER" ]]; then
+            if ${UNICA_RESUME:-false}; then
+                # the method body is unchanged because it already returns the value (resumed build)
+                LOG "  (already applied, resumed build)"
+                return 0
+            fi
             LOGE "Failed to replace return value of method \"$METHOD\" in /$PARTITION/$FILE/$SMALI to \"$VALUE\""
             return 1
         fi
@@ -378,6 +398,10 @@ SMALI_PATCH()
 
         AFTER="$(sha1sum "$FILE_PATH/$SMALI")"
         if [[ "$BEFORE" == "$AFTER" ]]; then
+            if ${UNICA_RESUME:-false} && [ -n "$REPLACEMENT" ] && grep -qF -- "$REPLACEMENT" "$FILE_PATH/$SMALI"; then
+                LOG "  (already applied, resumed build)"
+                return 0
+            fi
             LOGE "Failed to replace value \"$VALUE\" of method \"$METHOD\" in /$PARTITION/$FILE/$SMALI with \"$REPLACEMENT\""
             return 1
         fi
@@ -390,6 +414,10 @@ SMALI_PATCH()
 
         AFTER="$(sha1sum "$FILE_PATH/$SMALI")"
         if [[ "$BEFORE" == "$AFTER" ]]; then
+            if ${UNICA_RESUME:-false} && ! grep -qF -- "$VALUE" "$FILE_PATH/$SMALI"; then
+                LOG "  (already applied, resumed build)"
+                return 0
+            fi
             LOGE "Failed to replace all occurrences of \"$VALUE\" with \"$REPLACEMENT\" in /$PARTITION/$FILE/$SMALI"
             return 1
         fi

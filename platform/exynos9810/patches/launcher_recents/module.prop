@@ -1,0 +1,4 @@
+id=exynos9810_launcher_recents
+name=Exynos9810 launcher recents freeze fix
+author=UN1CA Exynos9810
+description=Fixes One UI Home freezing on the recents animation (grey card) when switching apps quickly.

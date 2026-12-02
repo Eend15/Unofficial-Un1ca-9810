@@ -1,0 +1,4 @@
+id=target_firmware_files
+name=Exynos9810 target firmware files
+author=UN1CA Exynos9810
+description=Adds files newer Galaxy firmware has in /system but the Android 10 9810 stock firmware lacks.

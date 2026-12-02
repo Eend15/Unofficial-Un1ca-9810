@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Göz qüzehləri</string>
+    <string name="my_irises">göz qişası məlumatını sil</string>
+    <string name="register_irises">Diafraqmaları qeyd keçir</string>
+    <string name="iris_unlock">Diafraqmanın kiliddən açılması</string>
+    <string name="iris_unlock_summary">Telefonu diafraqmalarla kiliddən açın.</string>
+    <string name="use_iris_first_lock">Ekranda göz qüzehi tanınması</string>
+    <string name="use_iris_first_lock_summary">Ekran yanan kimi sürüşdürmədən telefonu gözün qüzehli qişası ilə kiliddən açın.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Kilid ekranında qal</string>
+    <string name="iris_stay_on_lockscreen_summary">Göz qüzehi ilə kiliddən açdıqda sürüşdürənədək Kilid ekranında qalın.</string>
+    <string name="tips_for_iris">Diafr tanın istif üçün məsl</string>
+    <string name="iris_delete_popup_title">Diafraqma məlumatı silinsin?</string>
+    <string name="iris_delete_popup_message_with_related_func">Diafraqmalardan istifadə edən funksiyalar sönəcək.</string>
+    <string name="iris_register_summary">Gözün qüzehli qişası qeydiyyatdan keçirildi.</string>
+    <string name="iris_add_summary">Gözün qüzehli qişasını qeydiyyatdan keçirin.</string>
+    <string name="common_remove">Sil</string>
+    <string name="iris_failed_to_register">Diafraqmaları qeydiyyatdan keçirmək olmadı</string>
+    <string name="iris_eye_safety_msg">Diaqramlarınız tanınmadı.</string>
+    <string name="iris_proximity_restriction_popop_message">Telefonu üzünüzdən uzaq tutun və yenidən cəhd edin.</string>
+    <string name="iris_sensor_not_working_popup_title">Göz qişası tanınması işləmir</string>
+    <string name="iris_sensor_not_working_msg">Diafraqma sensoru cavab vermir. Daha sonra yenidən cəhd edin.</string>
+    <string name="iris_hw_problem_msg">Bu, baş verməyə davam edirsə, telefonu söndürüb yandırın.</string>
+    <string name="lockpattern_retry_button_text">Yenidən cəhd et</string>
+    <string name="bio_intelligentscan_title">Intelligent Scan</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Daha yaxşı dəqiqlik və təhlükəsizlik üçün üz və göz qüzehi tanınmasından istifadə edin.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Üzünüz və göz qüzehi eydiyyatdan keçirildi.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Üz və göz qüzehl qeyd keçirin</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Üz və göz qüzehi məlumatını sil</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">Barmaq izi və göz qüzehi məlumat silinsin?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">Proqramlarda üz və ya göz qüzehi təsdiqindən istifadə edirsinizsəö, bu proqramlara daxil olmaq üçün üzünüz və ya göz qüzehinizi qeydiyyatdan keçirməlisiniz.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Təhlükəsiz, rahat kiliddənaçma və təsdiq üçün göz qüzehləri və üz tanınmasından istifadə edin.</string>
+    <string name="sec_intelligentscan_unlock_title">Intelligent Scan-ın kilid açıl</string>
+    <string name="sec_intelligentscan_unlock_summary">Ümumi üz və göz qüzehi skanından istifadə edərək telefonu kiliddən açın.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Ekranda Intelligent Scan</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">Ekran yanan kimi sürüşdürmədən telefonu Intelligent Scan-la kiliddən açın.</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">Intelligent Scan ilə kiliddən açdıqda sürüşdürənədək Kilid ekranında qalın.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">Üz və Göz qüzehi sönülü olan zaman Intelligent Scan avtomatik söndür.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">Intelligent Scan sönən zaman Üz və Göz qüzehi avtomatik söndü.</string>
+    <string name="iris_backup_lock_type_helptext_2">Göz qüzehlərinizi əlavə etməzdən əvvəl siz təhlükəsiz ekran kilidi təyin etməlisiniz (naxış, PIN-kod və ya şifrə).</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Üzünüzü və göz qüzehlərinizi əlavə etməzdən əvvəl siz təhlükəsiz ekran kilidi təyin etməlisiniz (naxış, PIN-kod və ya şifrə).</string>
+    <string name="un1ca_iris_preview_title">Kamera önizləməsini göstər</string>
+    <string name="un1ca_iris_preview_summary">İrisləriniz skan edilərkən ekranın yuxarısında kamera önizləməsini göstər.</string>
+</resources>

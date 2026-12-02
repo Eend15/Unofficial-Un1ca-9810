@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Iris</string>
+    <string name="my_irises">Hapus data iris</string>
+    <string name="register_irises">Daftarkan iris</string>
+    <string name="iris_unlock">Buka kunci iris</string>
+    <string name="iris_unlock_summary">Membuka kunci ponsel dengan iris Anda.</string>
+    <string name="use_iris_first_lock">Pengenalan iris layar aktif</string>
+    <string name="use_iris_first_lock_summary">Buka kunci ponsel dengan iris segera setelah layar hidup, tanpa mengusapnya terlebih dahulu.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Tetap di Layar kunci</string>
+    <string name="iris_stay_on_lockscreen_summary">Saat membuka kunci dengan pengenalan iris, tetaplah pada Layar kunci sampai Anda mengusap.</string>
+    <string name="tips_for_iris">Kiat penggunaan pengenalan iris</string>
+    <string name="iris_delete_popup_title">Hapus data iris?</string>
+    <string name="iris_delete_popup_message_with_related_func">Fitur yang menggunakan iris akan dinonaktifkan.</string>
+    <string name="iris_register_summary">Iris Anda sudah terdaftar.</string>
+    <string name="iris_add_summary">Daftarkan iris Anda.</string>
+    <string name="common_remove">Hapus</string>
+    <string name="iris_failed_to_register">Tidak dapat mendaftarkan iris</string>
+    <string name="iris_eye_safety_msg">Iris Anda tidak dikenali.</string>
+    <string name="iris_proximity_restriction_popop_message">Pegang ponsel lebih jauh dari wajah dan coba lagi.</string>
+    <string name="iris_sensor_not_working_popup_title">Pengenalan iris tidak berfungsi</string>
+    <string name="iris_sensor_not_working_msg">Sensor iris tidak merespons. Coba lagi nanti.</string>
+    <string name="iris_hw_problem_msg">Jika ini terus berlangsung, mulai ulang telepon Anda.</string>
+    <string name="lockpattern_retry_button_text">Coba ulang</string>
+    <string name="bio_intelligentscan_title">Pemindaian Cerdas</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Gunakan pengenalan wajah dan iris secara bersamaan agar akurasi dan kemanan lebih baik.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Wajah dan iris Anda telah terdaftar.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Daftarkan wajah dan iris</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Hapus data wajah dan iris</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">Hapus data wajah dan iris?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">Jika Anda menggunakan otentikasi wajah atau iris di aplikasi, Anda harus mendaftarkan kembali wajah atau iris untuk masuk ke aplikasi tersebut.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Gunakan pengenalan wajah dan iris bersamaan untuk membuka kunci dan verifikasi dengan mudah dan aman.</string>
+    <string name="sec_intelligentscan_unlock_title">Buka kunci Pemindaian Cerdas</string>
+    <string name="sec_intelligentscan_unlock_summary">Buka kunci ponsel melalui kombinasi pemindaian wajah dan iris.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Pemindaian Cerdas layar nyala</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">Buka kunci ponsel dengan Pemindaian Cerdas segera setelah layar hidup, tanpa mengusapnya terlebih dahulu.</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">Saat membuka kunci dengan Pemindaian Cerdas, tetaplah pada Layar kunci sampai Anda mengusap.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">Pemindaian Cerdas dinonaktifkan secara otomatis saat Wajah dan Iris dinonaktifkan.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">Wajah dan Iris dinonaktifkan secara otomatis saat Pemindaian Cerdas dinonaktifkan.</string>
+    <string name="iris_backup_lock_type_helptext_2">Sebelum mendaftarkan iris, Anda harus mengatur kunci layar aman (pola, PIN, atau kata sandi).</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Sebelum mendaftarkan wajah dan iris, Anda harus mengatur kunci layar aman (pola, PIN, atau kata sandi).</string>
+    <string name="un1ca_iris_preview_title">Tampilkan pratinjau kamera</string>
+    <string name="un1ca_iris_preview_summary">Tampilkan pratinjau kamera di bagian atas layar saat iris Anda dipindai.</string>
+</resources>

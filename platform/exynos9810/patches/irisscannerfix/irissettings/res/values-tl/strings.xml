@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Mga iris</string>
+    <string name="my_irises">Alisin ang iris data</string>
+    <string name="register_irises">Irehistro ang mga iris</string>
+    <string name="iris_unlock">Pag-unlock ng iris</string>
+    <string name="iris_unlock_summary">I-unlock ang telepono mo gamit ang mga iris mo.</string>
+    <string name="use_iris_first_lock">Iris recognition sa pag-on ng screen</string>
+    <string name="use_iris_first_lock_summary">I-unlock ang telepono mo gamit ang mga iris mo sa sandaling mag-on ang screen, nang hindi muna nagsi-swipe.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Manatili sa Lock screen</string>
+    <string name="iris_stay_on_lockscreen_summary">Kapag nag-unlock ka gamit ang iris recognition, manatili sa Lock screen hanggang sa mag-swipe ka.</string>
+    <string name="tips_for_iris">Mga tip sa paggamit ng iris recognition</string>
+    <string name="iris_delete_popup_title">Alisin ang iris data?</string>
+    <string name="iris_delete_popup_message_with_related_func">Io-off ang mga feature na gumagamit ng mga iris.</string>
+    <string name="iris_register_summary">Nairehistro na ang mga iris mo.</string>
+    <string name="iris_add_summary">Irehistro ang mga iris mo.</string>
+    <string name="common_remove">Alisin</string>
+    <string name="iris_failed_to_register">Hindi mairehistro ang mga iris</string>
+    <string name="iris_eye_safety_msg">Hindi nakilala ang mga iris mo.</string>
+    <string name="iris_proximity_restriction_popop_message">Ilayo pa lalo ang telepono mula sa mukha mo at subukang muli.</string>
+    <string name="iris_sensor_not_working_popup_title">Hindi gumagana ang Iris recognition</string>
+    <string name="iris_sensor_not_working_msg">Hindi tumutugon ang sensor ng iris. Subukan muli mamaya.</string>
+    <string name="iris_hw_problem_msg">Kung patuloy itong nangyayari, i-restart ang telepono mo.</string>
+    <string name="lockpattern_retry_button_text">I-retry</string>
+    <string name="bio_intelligentscan_title">Intelligent Scan</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Magkasamang gamitin ang face at iris recognition para sa mas mahusay na katumpakan at seguridad.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Nairehistro na ang mukha at mga iris mo.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Irehistro ang mukha at mga iris</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Alisin ang face at iris data</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">Alisin ang face at iris data?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">Kung ginagamit mo ang face o iris authentication sa mga app, kakailanganin mong irehistro muli ang mukha o mga iris mo para mag-sign in sa mga app na iyon.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Gamitin nang magkasama ang iris at face recognition para sa ligtas at maginhawang pag-unlock at pag-verify.</string>
+    <string name="sec_intelligentscan_unlock_title">Intelligent Scan na pag-unlock</string>
+    <string name="sec_intelligentscan_unlock_summary">I-unlock ang telepono mo gamit ang pinagsamang face at iris scanning.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Screen-on Intelligent Scan</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">I-unlock ang telepono mo gamit ang Intelligent Scan sa sandaling mag-on ang screen, nang hindi muna nagsi-swipe.</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">Kapag nag-unlock ka gamit ang Intelligent Scan, manatili sa Lock screen hanggang sa mag-swipe ka.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">Awtomatikong ino-off ang Intelligent Scan kapag kapwa ini-off ang Face at Iris.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">Awtomatikong ini-off ang Face at Iris kapag ini-off ang Intelligent Scan.</string>
+    <string name="iris_backup_lock_type_helptext_2">Bago ka makakarehistro ng mga iris mo, kailangan mong mag-set ng isang secure na screen lock (pattern, PIN o password).</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Bago ka makakarehistro ng mukha at mga iris mo, kailangan mong mag-set ng isang secure na screen lock (pattern, PIN o password).</string>
+    <string name="un1ca_iris_preview_title">Ipakita ang preview ng camera</string>
+    <string name="un1ca_iris_preview_summary">Ipakita ang preview ng camera sa itaas ng screen habang ini-scan ang iyong mga iris.</string>
+</resources>

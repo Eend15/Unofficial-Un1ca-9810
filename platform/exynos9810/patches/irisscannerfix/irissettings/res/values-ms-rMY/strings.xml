@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Iris</string>
+    <string name="my_irises">Alih keluar data iris</string>
+    <string name="register_irises">Daftar iris</string>
+    <string name="iris_unlock">Buka kunci iris</string>
+    <string name="iris_unlock_summary">Buka kunci telefon anda dengan iris anda.</string>
+    <string name="use_iris_first_lock">Pengecaman iris skrin hidup</string>
+    <string name="use_iris_first_lock_summary">Buka kunci telefon anda dengan iris anda apabila skrin dihidupkan, tanpa perlu meleret terlebih dahulu.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Kekal pada Skrin kunci</string>
+    <string name="iris_stay_on_lockscreen_summary">Apabila anda membuka kunci dengan pengecaman iris, kekal dikunci pada Skrin kunci sehingga anda menyapu.</string>
+    <string name="tips_for_iris">Petua utk menggunakan pengecaman iris</string>
+    <string name="iris_delete_popup_title">Alih keluar data iris?</string>
+    <string name="iris_delete_popup_message_with_related_func">Ciri yang menggunakan iris akan dimatikan.</string>
+    <string name="iris_register_summary">Iris anda telah didaftarkan.</string>
+    <string name="iris_add_summary">Daftar iris anda.</string>
+    <string name="common_remove">Alh kluar</string>
+    <string name="iris_failed_to_register">Tidak dapat mendaftar iris</string>
+    <string name="iris_eye_safety_msg">Iris anda tidak dicam.</string>
+    <string name="iris_proximity_restriction_popop_message">Jauhkan lagi telefon anda dari muka anda dan cuba lagi.</string>
+    <string name="iris_sensor_not_working_popup_title">Pengecaman iris tidak berfungsi</string>
+    <string name="iris_sensor_not_working_msg">Penderia iris tidak memberikan respons. Cuba lagi kemudian.</string>
+    <string name="iris_hw_problem_msg">Jika ini kerap berlaku, mulakan semula telefon anda.</string>
+    <string name="lockpattern_retry_button_text">Cuba semula</string>
+    <string name="bio_intelligentscan_title">Imbas Pintar</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Gunakan pengecaman muka dan iris bersama-sama untuk ketepatan dan keselamatan yang lebih baik.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Muka dan iris anda telah didaftarkan.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Daftar muka dan iris</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Alih keluar data muka dan iris</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">Alih keluar data muka dan iris?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">Jika anda menggunakan pengesahan muka atau iris dalam aplikasi, anda akan perlu mendaftarkan muka dan iris anda sekali lagi dan log masuk ke aplikasi tersebut.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Guna iris dan pengecaman muka bersama-sama untuk pembukaan kunci dan pengesahan yang selamat dan mudah.</string>
+    <string name="sec_intelligentscan_unlock_title">Buka kunci Imbas Pintar</string>
+    <string name="sec_intelligentscan_unlock_summary">Buka kunci telefon anda menggunakan gabungan pengimbasan muka dan iris.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Imbas Pintar Skrin Hidup</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">Buka kunci telefon anda dengan Imbas Pintar anda sebaik sahaja skrin dihidupkan, tanpa perlu menyapu terlebih dahulu.</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">Apabila anda membuka kunci dengan Imbas Pintar, kekal pada Skrin kunci sehingga anda menyapu.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">Imbas Pintar dimatikan secara automatik apabila kedua-dua Muka dan Iris dimatikan.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">Muka dan Iris dimatikan secara automatik apabila Imbas Pintar dimatikan.</string>
+    <string name="iris_backup_lock_type_helptext_2">Sebelum anda boleh mendaftarkan iris, anda perlu menetapkan kunci skrin selamat (corak, PIN atau kata laluan).</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Sebelum anda boleh mendaftarkan muka dan iris anda, anda perlu menetapkan kunci skrin selamat (corak, PIN atau kata laluan).</string>
+    <string name="un1ca_iris_preview_title">Tunjukkan pratonton kamera</string>
+    <string name="un1ca_iris_preview_summary">Tunjukkan pratonton kamera di bahagian atas skrin semasa iris anda diimbas.</string>
+</resources>

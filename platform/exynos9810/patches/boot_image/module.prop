@@ -1,0 +1,4 @@
+id=boot_image
+name=Exynos9810 boot image
+author=UN1CA Exynos9810
+description=Replaces the stock boot.img in the work dir with the DS-ACK kernel + 9810 ramdisk in a standard header.

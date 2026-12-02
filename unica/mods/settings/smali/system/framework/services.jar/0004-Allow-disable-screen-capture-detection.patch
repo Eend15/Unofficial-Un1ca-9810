@@ -4,12 +4,12 @@ Date: Fri, 24 Oct 2025 15:49:28 +0200
 Subject: [PATCH] Allow disable screen capture detection
 
 ---
- .../ScreenRecordingCallbackController.smali   | 37 +++++++++---
- .../server/wm/WindowManagerService.smali      | 56 ++++++++++++++++---
- 2 files changed, 77 insertions(+), 16 deletions(-)
+ .../wm/ScreenRecordingCallbackController.smali     | 37 +++++++++++---
+ .../android/server/wm/WindowManagerService.smali   | 58 +++++++++++++++++++---
+ 2 files changed, 79 insertions(+), 16 deletions(-)
 
 diff --git a/smali_classes2/com/android/server/wm/ScreenRecordingCallbackController.smali b/smali_classes2/com/android/server/wm/ScreenRecordingCallbackController.smali
-index 7055b020f..9a82633e6 100644
+index d3c0c1f89..7a64d29d0 100644
 --- a/smali_classes2/com/android/server/wm/ScreenRecordingCallbackController.smali
 +++ b/smali_classes2/com/android/server/wm/ScreenRecordingCallbackController.smali
 @@ -47,15 +47,36 @@
@@ -103,10 +103,10 @@ index 7055b020f..9a82633e6 100644
  
      iget-object p0, p0, Lcom/android/server/wm/WindowManagerService;->mH:Lcom/android/server/wm/WindowManagerService$H;
 diff --git a/smali_classes2/com/android/server/wm/WindowManagerService.smali b/smali_classes2/com/android/server/wm/WindowManagerService.smali
-index 17739fae0..c59858ab9 100644
+index fe897af46..dfde61bba 100644
 --- a/smali_classes2/com/android/server/wm/WindowManagerService.smali
 +++ b/smali_classes2/com/android/server/wm/WindowManagerService.smali
-@@ -22663,8 +22663,31 @@
+@@ -28233,8 +28233,31 @@
  
      move-result v0
  
@@ -114,7 +114,7 @@ index 17739fae0..c59858ab9 100644
 +    if-eqz v0, :cond_2
 +
 +    iget-object v0, p0, Lcom/android/server/wm/WindowManagerService;->mContext:Landroid/content/Context;
- 
++
 +    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 +
 +    move-result-object v0
@@ -126,7 +126,7 @@ index 17739fae0..c59858ab9 100644
 +    invoke-static {v0, v1, v3}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 +
 +    move-result v0
-+
+ 
 +    if-eqz v0, :cond_0
 +
 +    invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;
@@ -138,8 +138,8 @@ index 17739fae0..c59858ab9 100644
 +    :cond_0
      iget-object v0, p0, Lcom/android/server/wm/WindowManagerService;->mGlobalLock:Lcom/android/server/wm/WindowManagerGlobalLock;
  
-     invoke-static {}, Lcom/android/server/wm/WindowManagerService;->boostPriorityForLockedSection()V
-@@ -22678,7 +22701,7 @@
+     invoke-static {}, Lcom/android/server/wm/WindowManagerService;->traceBeforeWmsLock()V
+@@ -28252,7 +28275,7 @@
  
      move-result-object p0
  
@@ -148,7 +148,7 @@ index 17739fae0..c59858ab9 100644
  
      new-instance p0, Ljava/util/ArrayList;
  
-@@ -22697,7 +22720,7 @@
+@@ -28273,7 +28296,7 @@
  
      goto :goto_0
  
@@ -157,16 +157,16 @@ index 17739fae0..c59858ab9 100644
      :try_start_1
      new-instance p1, Landroid/util/ArraySet;
  
-@@ -22733,7 +22756,7 @@
+@@ -28317,7 +28340,7 @@
  
      throw p0
  
 -    :cond_1
 +    :cond_2
-     new-instance p0, Ljava/lang/SecurityException;
+     const-string/jumbo p0, "Requires STATUS_BAR_SERVICE permission"
  
-     const-string/jumbo p1, "Requires STATUS_BAR_SERVICE permission"
-@@ -26262,6 +26285,23 @@
+     invoke-static {p0}, Lcom/android/server/wm/Task$$ExternalSyntheticBUOutline0;->m(Ljava/lang/String;)V
+@@ -32350,6 +32373,25 @@
  
      invoke-virtual {p0}, Landroid/view/IWindowManager$Stub;->registerScreenRecordingCallback_enforcePermission()V
  
@@ -177,6 +177,8 @@ index 17739fae0..c59858ab9 100644
 +    move-result-object v2
 +
 +    const-string v3, "unica_ss_detection"
++
++    const/4 v1, 0x0
 +
 +    invoke-static {v2, v3, v1}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 +
@@ -189,39 +191,39 @@ index 17739fae0..c59858ab9 100644
 +    :cond_0
      iget-object p0, p0, Lcom/android/server/wm/WindowManagerService;->mScreenRecordingCallbackController:Lcom/android/server/wm/ScreenRecordingCallbackController;
  
-     iget-object v2, p0, Lcom/android/server/wm/ScreenRecordingCallbackController;->mWms:Lcom/android/server/wm/WindowManagerService;
-@@ -26289,7 +26329,7 @@
+     iget-object v0, p0, Lcom/android/server/wm/ScreenRecordingCallbackController;->mWms:Lcom/android/server/wm/WindowManagerService;
+@@ -32381,7 +32423,7 @@
  
-     move-result v5
+     move-result v3
  
--    if-eqz v5, :cond_0
-+    if-eqz v5, :cond_1
+-    if-eqz v3, :cond_0
++    if-eqz v3, :cond_1
  
      iget-object p0, p0, Lcom/android/server/wm/ScreenRecordingCallbackController;->mLastInvokedStateByUid:Landroid/util/ArrayMap;
  
-@@ -26320,7 +26360,7 @@
+@@ -32414,7 +32456,7 @@
  
      goto :goto_1
  
 -    :cond_0
 +    :cond_1
      :try_start_1
-     new-instance v5, Lcom/android/server/wm/ScreenRecordingCallbackController$Callback;
+     new-instance v3, Lcom/android/server/wm/ScreenRecordingCallbackController$Callback;
  
-@@ -26337,11 +26377,11 @@
+@@ -32441,11 +32483,11 @@
      :try_start_3
-     iget-object p1, p0, Lcom/android/server/wm/ScreenRecordingCallbackController;->mRecordedWC:Lcom/android/server/wm/WindowContainer;
+     iget-object v4, p0, Lcom/android/server/wm/ScreenRecordingCallbackController;->mRecordedWC:Lcom/android/server/wm/WindowContainer;
  
--    if-nez p1, :cond_1
-+    if-nez p1, :cond_2
+-    if-nez v4, :cond_1
++    if-nez v4, :cond_2
  
      goto :goto_0
  
 -    :cond_1
 +    :cond_2
-     new-array v6, v0, [Z
+     const/4 v5, 0x1
  
-     aput-boolean v1, v6, v1
+     new-array v6, v5, [Z
 -- 
-2.51.1
+2.43.0
 

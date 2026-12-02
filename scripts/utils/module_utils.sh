@@ -43,8 +43,25 @@ APPLY_PATCH()
 
     DECODE_APK "$PARTITION" "$FILE" || return 1
 
+    # Classes can move to another dex (smali_classesN) between donor builds: apply a copy of
+    # the patch whose paths point at the dex folder each class is really in.
+    local PATCH_DIR="$APKTOOL_DIR/$PARTITION/${FILE//system\//}"
+    local REMAPPED
+    REMAPPED="$(mktemp)"
+    python3 "$SRC_DIR/scripts/internal/remap_patch_dex.py" "$PATCH" "$PATCH_DIR" > "$REMAPPED" 2> /dev/null || cp -f "$PATCH" "$REMAPPED"
+    grep -q "^Subject:" "$REMAPPED" || cp -f "$PATCH" "$REMAPPED"
+    PATCH="$REMAPPED"
+
+    # Already applied (e.g. when a build resumes inside a module): nothing to do.
+    if LC_ALL=C git apply --reverse --check --directory="$APKTOOL_DIR/$PARTITION/${FILE//system\//}" --unsafe-paths "$PATCH" &> /dev/null; then
+        LOG "- \"$(grep "^Subject:" "$PATCH" | sed "s/.*PATCH] //")\" is already applied to /$PARTITION/$FILE"
+        rm -f "$REMAPPED"
+        return 0
+    fi
+
     LOG "- Applying \"$(grep "^Subject:" "$PATCH" | sed "s/.*PATCH] //")\" to /$PARTITION/$FILE"
-    EVAL "LC_ALL=C git apply --directory=\"$APKTOOL_DIR/$PARTITION/${FILE//system\//}\" --verbose --unsafe-paths \"$PATCH\"" || return 1
+    EVAL "LC_ALL=C git apply --directory=\"$APKTOOL_DIR/$PARTITION/${FILE//system\//}\" --verbose --unsafe-paths \"$PATCH\"" || { rm -f "$REMAPPED"; return 1; }
+    rm -f "$REMAPPED"
 }
 
 # DECODE_APK <partition> <apk/jar>
@@ -254,4 +271,67 @@ SET_PROP_IF_DIFF()
     local CURRENT
     CURRENT="$(GET_PROP "$PARTITION" "$PROP")"
     [ -z "$CURRENT" ] || [ "$CURRENT" = "$EXPECTED" ] || SET_PROP "$PARTITION" "$PROP" "$EXPECTED"
+}
+
+# DEBUG_TRY <command...>
+# --debug builds only: a patch step that does not fit the donor warns and is listed in
+# $WORK_DIR/.deferred_patches instead of stopping the build (bring-up of a new donor).
+# Release builds run the command unchanged.
+DEBUG_TRY()
+{
+    if ! $DEBUG; then
+        "$@"
+        return
+    fi
+    "$@" && return 0
+    LOGW "Deferred (does not fit this donor): $1 ${3:-} ${4:-}"
+    echo "${MODPATH#$SRC_DIR/}: $1 ${2:-} ${3:-} ${4:-}" >> "$WORK_DIR/.deferred_patches"
+    return 0
+}
+
+# SMALI_PATH <partition> <apk/jar> <smali/relative/path.smali>
+# (--eval: escape $ for use inside an EVAL string)
+# Prints the path of the smali in the decoded APK/JAR, looking in every dex folder
+# (smali, smali_classes2, ...) when the class moved to another dex.
+SMALI_PATH()
+{
+    local ESCAPE=false
+    [[ "$1" == "--eval" ]] && { ESCAPE=true; shift; }
+    local OUT
+    OUT="$(_SMALI_PATH "$@")"
+    local RC=$?
+    $ESCAPE && OUT="${OUT//\$/\\$}"
+    echo "$OUT"
+    return $RC
+}
+
+_SMALI_PATH()
+{
+    local DIR="$APKTOOL_DIR/$1/${2//system\//}"
+    local REL="$3"
+    if [ -f "$DIR/$REL" ]; then
+        echo "$DIR/$REL"
+        return 0
+    fi
+    local d
+    for d in "$DIR"/smali "$DIR"/smali_classes*; do
+        if [ -f "$d/${REL#*/}" ]; then
+            echo "$d/${REL#*/}"
+            return 0
+        fi
+    done
+    echo "$DIR/$REL"
+    return 1
+}
+
+# SMALI_SET_BOOL <partition> <apk/jar> <smali/relative/path.smali> <field> <true|false>
+# Sets a compiled-in static boolean (sput-boolean in <clinit>) independent of the registers
+# the build happens to use (scripts/internal/smali_set_bool.py).
+SMALI_SET_BOOL()
+{
+    DECODE_APK "$1" "$2" || return 1
+    local SMALI
+    SMALI="$(SMALI_PATH "$1" "$2" "$3")" || { LOGE "Smali not found: \"/$1/$2/$3\""; return 1; }
+    LOG "- Setting ${4##*->} to $5 in /$1/$2/${SMALI##*/}"
+    EVAL "python3 \"$SRC_DIR/scripts/internal/smali_set_bool.py\" \"$SMALI\" \"$4\" \"$5\"" || return 1
 }

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Iris</string>
+    <string name="my_irises">Eliminar datos de iris</string>
+    <string name="register_irises">Registrar los iris</string>
+    <string name="iris_unlock">Desbloqueo por iris</string>
+    <string name="iris_unlock_summary">Desbloquear el teléfono con los iris.</string>
+    <string name="use_iris_first_lock">Detección iris pantalla activa</string>
+    <string name="use_iris_first_lock_summary">Desbloquear el teléfono con los iris en cuanto se encienda la pantalla, sin tener que deslizar la pantalla primero.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Permanecer en pantalla Bloqueo</string>
+    <string name="iris_stay_on_lockscreen_summary">Al desbloquear con el reconocimiento de iris, permanecerás en la pantalla Bloqueo hasta que deslices el dedo.</string>
+    <string name="tips_for_iris">Consejos reconocimiento iris</string>
+    <string name="iris_delete_popup_title">¿Eliminar datos de iris?</string>
+    <string name="iris_delete_popup_message_with_related_func">Se desactivarán las funciones que usan los iris.</string>
+    <string name="iris_register_summary">Se han registrado tus iris.</string>
+    <string name="iris_add_summary">Registra tus iris.</string>
+    <string name="common_remove">Eliminar</string>
+    <string name="iris_failed_to_register">No se han podido registrar los iris</string>
+    <string name="iris_eye_safety_msg">No se han reconocido tus iris.</string>
+    <string name="iris_proximity_restriction_popop_message">Sujeta el teléfono más lejos de la cara e inténtalo de nuevo.</string>
+    <string name="iris_sensor_not_working_popup_title">El reconocimiento de iris no funciona</string>
+    <string name="iris_sensor_not_working_msg">El sensor de iris no responde. Inténtalo de nuevo más tarde.</string>
+    <string name="iris_hw_problem_msg">Si se sigue produciendo, reinicia el teléfono.</string>
+    <string name="lockpattern_retry_button_text">Reintentar</string>
+    <string name="bio_intelligentscan_title">Escaneo inteligente</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Usa el reconocimiento facial y de iris al mismo tiempo para mejorar la precisión y la seguridad.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Se han registrado tu cara y tus iris.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Registrar cara e iris</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Eliminar datos faciales/de iris</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">¿Eliminar datos faciales y de iris?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">Si usas la autenticación facial o de iris en aplicaciones, deberás registrar tu cara o tus iris de nuevo para iniciar sesión en dichas aplicaciones.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Usa el reconocimiento facial y de iris al mismo tiempo para desbloquear y verificar de forma segura y cómoda.</string>
+    <string name="sec_intelligentscan_unlock_title">Desbloqueo con Escaneo inteligente</string>
+    <string name="sec_intelligentscan_unlock_summary">Desbloquea el teléfono mediante el escaneo combinado de cara e iris.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Escaneo inteligente al encender</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">Desbloquea el teléfono con Escaneo inteligente en cuanto se enciende la pantalla sin necesidad de deslizar primero.</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">Al desbloquear con Escaneo inteligente, permanecerás en la pantalla Bloqueo hasta que deslices el dedo.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">Escaneo inteligente se desactiva automáticamente cuando se desactivan Cara e Iris.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">Cara e Iris se desactivan automáticamente cuando se desactiva Escaneo inteligente.</string>
+    <string name="iris_backup_lock_type_helptext_2">Establece un bloqueo de pantalla seguro (patrón, PIN o contraseña) para registrar tus iris.</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Establece un bloqueo de pantalla seguro (patrón, PIN o contraseña) para registrar tu cara y tus iris.</string>
+    <string name="un1ca_iris_preview_title">Mostrar vista previa de la cámara</string>
+    <string name="un1ca_iris_preview_summary">Mostrar la vista previa de la cámara en la parte superior de la pantalla mientras se escanean tus iris.</string>
+</resources>

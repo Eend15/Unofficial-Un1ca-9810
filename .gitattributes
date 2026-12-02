@@ -32,3 +32,10 @@ target/o1s/patches/variants/vendor/** binary
 target/p3s/patches/variants/vendor/** binary
 target/r9s/patches/vendor/vendor/** binary
 target/t2s/patches/variants/vendor/** binary
+
+# Exynos9810 binaries
+*.dex binary
+*.img binary
+*-dtb binary
+platform/exynos9810/installer/update-binary binary
+platform/exynos9810/installer/repartition/sgdisk binary

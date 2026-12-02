@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Көз қабықтары</string>
+    <string name="my_irises">Көз қабығының деректерін жою</string>
+    <string name="register_irises">Көздің қабықтарын тіркеу</string>
+    <string name="iris_unlock">Көз қабығымен құлыпты ашу</string>
+    <string name="iris_unlock_summary">Телефоныңыздың құлпын көзіңіздің қабықтарымен ашыңыз.</string>
+    <string name="use_iris_first_lock">Қосулы экранда көз қабығын тану</string>
+    <string name="use_iris_first_lock_summary">Экран қосыла салысымен алдымен жүргізіп өтпей-ақ көзіңіздің қабықтарымен телефонның құлпын ашыңыз.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Құлыптау экранында қалу</string>
+    <string name="iris_stay_on_lockscreen_summary">Көз қабығын тану арқылы құлыптан ашқан кезде, жүргізіп өткенше Құлыптау экранында қалыңыз.</string>
+    <string name="tips_for_iris">Көз тануды пайдалану кеңестері</string>
+    <string name="iris_delete_popup_title">Көз қабығының деректерін жою керек пе?</string>
+    <string name="iris_delete_popup_message_with_related_func">Көздің қабықтарын пайдаланатын мүмкіндіктер өшіріледі.</string>
+    <string name="iris_register_summary">Көзіңіздің қабықтары тіркелді.</string>
+    <string name="iris_add_summary">Көзіңіздің қабықтарын тіркеңіз.</string>
+    <string name="common_remove">Жою</string>
+    <string name="iris_failed_to_register">Көздің қабықтарын тіркеу мүмкін болмады</string>
+    <string name="iris_eye_safety_msg">Көзіңіздің қабықтары танылмаған.</string>
+    <string name="iris_proximity_restriction_popop_message">Телефонды бетіңізден алысырақ ұстап тұрып, әрекетті қайталаңыз.</string>
+    <string name="iris_sensor_not_working_popup_title">Көздің қабығын тану істемей тұр</string>
+    <string name="iris_sensor_not_working_msg">Көздің мөлдір қабығы датчигі жауап бермеуде. Әрекетті кейінірек қайталаңыз.</string>
+    <string name="iris_hw_problem_msg">Егер бұл үнемі қайталанса, онда телефоныңызды өшіріп, қайта қосыңыз.</string>
+    <string name="lockpattern_retry_button_text">Қайталау</string>
+    <string name="bio_intelligentscan_title">Intelligent Scan</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Үздік дәлдік пен қауіпсіздікке қол жеткізу үшін бет пен көздің қабығын тануды бірге пайдаланыңыз.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Бетіңіз бен көзіңіздің қабықтары тіркелді.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Бет пен көз қабықтарын тіркеу</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Бет пен көз қабығы дерегін жою</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">Саусақ ізі мен көз қабығы дерегін жою ма?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">Егер қолданбаларда бетпен немесе көздің қабығымен аутентификациялауды пайдалансаңыз, онда сол қолданбаларға кіру үшін сізге бетіңізді немесе көзіңіздің қабықтарын қайтадан тіркеу қажет болады.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Көз қабықтары және бетті тану функцияларын құлыпты қауіпсіз әрі қолайлы ашу және тексеру үшін бірге пайдаланыңыз.</string>
+    <string name="sec_intelligentscan_unlock_title">Intelligent Scan құлпын ашу</string>
+    <string name="sec_intelligentscan_unlock_summary">Біріктірілген бет пен көздің қабығын сканерлеу мүмкіндігін пайдалану арқылы телефоныңыздың құлпын ашыңыз.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Экран қосулы Intelligent Scan</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">Экран қосыла салысымен, алдымен жүргізіп өтпей-ақ Intelligent Scan көмегімен телефоныңыздың құлпын ашыңыз.</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">Intelligent Scan арқылы құлыптан ашқан кезде, жүргізіп өткенше Құлыптау экранында қалыңыз.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">Бет және Көздің қабығы функцияларының екеуі де өшірілген кезде Intelligent Scan автоматты түрде өшіріледі.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">Intelligent Scan өшірілген кезде “Бет және көздің қабығы” функциясы да автоматты түрде өшіріледі.</string>
+    <string name="iris_backup_lock_type_helptext_2">Көзіңіздің қабықтарын тіркемес бұрын, қауіпсіз экран құлпын (үлгі, PIN код немесе құпиясөз) орнатуыңыз қажет.</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Бетіңіз бен көзіңіздің қабықтарын тіркемес бұрын, қауіпсіз экран құлпын (үлгі, PIN код немесе құпиясөз) орнатуыңыз қажет.</string>
+    <string name="un1ca_iris_preview_title">Камераны алдын ала қарауды көрсету</string>
+    <string name="un1ca_iris_preview_summary">Көздің нұрлы қабығы сканерленіп жатқанда экранның жоғарғы жағында камераны алдын ала қарауды көрсету.</string>
+</resources>

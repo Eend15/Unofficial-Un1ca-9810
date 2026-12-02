@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Каректер</string>
+    <string name="my_irises">Карек маалыматын өчүрүү</string>
+    <string name="register_irises">Көз челдерин каттоо</string>
+    <string name="iris_unlock">Карек кулпу ачуусу</string>
+    <string name="iris_unlock_summary">Телефонуңуздун кулпусун карегиңиз менен ачыңыз.</string>
+    <string name="use_iris_first_lock">Экран карек аныктоо режиминде</string>
+    <string name="use_iris_first_lock_summary">Телефонуңузду каректериңиз менен экран күйгөн учурда биринчи сүрбөстөн, кулпусун ачыңыз.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Кулпу экранында калыңыз</string>
+    <string name="iris_stay_on_lockscreen_summary">Сиз карек аныктоосу менен кулпуну ачканда, жылдырганга чейин Кулпу экранда күтүңүз.</string>
+    <string name="tips_for_iris">Карек таануусун колд. жардамдар</string>
+    <string name="iris_delete_popup_title">Карек маалыматын өчүрүүбү?</string>
+    <string name="iris_delete_popup_message_with_related_func">Карек колдонулган өзгөчөлүктөр өчүрүлөт.</string>
+    <string name="iris_register_summary">Карегиниз катталды.</string>
+    <string name="iris_add_summary">Карегиңизди каттаңыз.</string>
+    <string name="common_remove">Өчүр</string>
+    <string name="iris_failed_to_register">Каректерди каттоо ишке ашкан жок</string>
+    <string name="iris_eye_safety_msg">Каректериңиз таанылган жок.</string>
+    <string name="iris_proximity_restriction_popop_message">Телефонуңузду бетиңизден алысыраак аралыкта кармап, дагы аракеттениңиз.</string>
+    <string name="iris_sensor_not_working_popup_title">Карек аныктоо иштебейт</string>
+    <string name="iris_sensor_not_working_msg">Көздүн кареги сенсору жооп кайтарбай жатат. Кийинирээк дагы аракеттениңиз.</string>
+    <string name="iris_hw_problem_msg">Эгерде бул кайталана бере турган болсо, телефонуңузду кайра иштетиңиз.</string>
+    <string name="lockpattern_retry_button_text">Дагы аракет</string>
+    <string name="bio_intelligentscan_title">Intelligent Scan</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Тагыраак жана коопсуздураак болушу үчүн жүз жана карек аныктоосун бирге колдонуңуз.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Жүзүңүз менен каректериңиз катталды.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Жүзүңүздү ж-а карек-ди каттаңыз</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Жүз жана карек маалымат. өчүрүү</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">Жуз жана карек маалыматтары өчүрүлсүнбү?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">Эгер сиз колдонмолордо жүз же каректин накталыгын аныктоосун пайдаланып жатсаңыз, анда сиз жүзүңүздү же каректериңизди ошол колдонмолорго кирүү үчүн пайдалана аласыз.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Каректер жана жүз таануусун бирге, коопсуз, ыңгайлуу кулпуну ачып жана ырастоо үчүн колдонуңуз.</string>
+    <string name="sec_intelligentscan_unlock_title">"Intelligent Scan'дын кулп. ачуу"</string>
+    <string name="sec_intelligentscan_unlock_summary">Бириккен жүз жана карек издөөнү колдонуп телефонуңуздун кулпусун ачыңыз.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Экрандагы Intelligent Scan</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">Экраныңыз күйөөр замат, биринчи жылдырбастан Intelligent Scan менен телефонуңуздун кулпусун ачыңыз.</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">Сиз Intelligent Scan менен кулпуну ачканда, жылдырганга чейин Кулпу экранда күтүңүз.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">Жүз жана Карек өчүрүлгөндө Intelligent Scan автоматтуу түрдө өчүрүлөт.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">Intelligent Scan өчүрүлгөндө Жүз жана Карек автоматтуу түрдө өчүрүлөт.</string>
+    <string name="iris_backup_lock_type_helptext_2">Каректериңизди каттаганга чейин, сиз коопсуз экранынын кулпулоо түрүн (сүрөт, ПИН код же сырсөз) орнотушуңуз керек.</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Жүзүңүздү жана каректериңизди каттаганга чейин, сиз коопсуз экранынын кулпулоо түрүн (сүрөт, ПИН код же сырсөз) орнотушуңуз керек.</string>
+    <string name="un1ca_iris_preview_title">Камеранын алдын ала көрүнүшүн көрсөтүү</string>
+    <string name="un1ca_iris_preview_summary">Көздүн илгичи скандалып жатканда экрандын жогору жагында камеранын алдын ала көрүнүшүн көрсөтүү.</string>
+</resources>

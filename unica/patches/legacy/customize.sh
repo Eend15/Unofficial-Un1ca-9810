@@ -117,6 +117,33 @@ PATCHED=false
 # - Place ro.surface_flinger.use_content_detection_for_refresh_rate correctly
 # - Add debug.sf.show_refresh_rate_overlay_render_rate if missing
 # - Add ro.surface_flinger.game_default_frame_rate_override if missing
+# Face HIDL 2.0 fallback: in --debug builds skip the whole block when the services.jar
+# patch does not fit the donor (the steps after it depend on it).
+FACE_HIDL_FALLBACK_FITS()
+{
+    $DEBUG || return 0
+    DECODE_APK "system" "system/framework/services.jar" || return 1
+    if LC_ALL=C git apply --check --directory="$APKTOOL_DIR/system/framework/services.jar" --unsafe-paths \
+            "$MODPATH/face/services.jar/0001-Fallback-to-Face-HIDL-2.0.patch" &> /dev/null || \
+        LC_ALL=C git apply --reverse --check --directory="$APKTOOL_DIR/system/framework/services.jar" --unsafe-paths \
+            "$MODPATH/face/services.jar/0001-Fallback-to-Face-HIDL-2.0.patch" &> /dev/null; then
+        return 0
+    fi
+    LOGW "Face HIDL 2.0 fallback does not apply to this services.jar, skipping it"
+    return 1
+}
+
+# Camera app backports: in --debug builds a patch that no longer fits the donor's
+# SamsungCamera.apk only warns (git apply is atomic, nothing is half-applied).
+APPLY_CAMERA_APP_PATCH()
+{
+    if $DEBUG; then
+        DEBUG_TRY APPLY_PATCH "$@" || LOGW "Camera app patch does not apply to this SamsungCamera.apk: ${3##*/}"
+    else
+        DEBUG_TRY APPLY_PATCH "$@"
+    fi
+}
+
 BACKPORT_SF_PROPS
 
 # Pre-API 34
@@ -128,65 +155,71 @@ BACKPORT_SF_PROPS
 # - Add back SECOND_PICTURE_CONFIG camera feature support
 if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "34" ]; then
     PATCHED=true
-    APPLY_PATCH "system" "system/framework/framework.jar" \
+    DEBUG_TRY APPLY_PATCH "system" "system/framework/framework.jar" \
         "$MODPATH/camera/framework.jar/0001-Backport-legacy-CameraMetadataNative-code.patch"
-    if $TARGET_CAMERA_SUPPORT_MASS_APP_FLAVOR; then
-        APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
-            "$MODPATH/camera_mass/SamsungCamera.apk/0001-Backport-legacy-Scene-detection-code.patch"
-    else
-        APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
-            "$MODPATH/camera/SamsungCamera.apk/0001-Backport-legacy-Scene-detection-code.patch"
+    # The Android 17 donor camera already has the newer scene-detection
+    # callbacks. This legacy remapping patch targets older Samsung Camera APKs.
+    if [ "$SOURCE_PLATFORM_SDK_VERSION" -lt "34" ]; then
+        if $TARGET_CAMERA_SUPPORT_MASS_APP_FLAVOR; then
+            APPLY_CAMERA_APP_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
+                "$MODPATH/camera_mass/SamsungCamera.apk/0001-Backport-legacy-Scene-detection-code.patch"
+        else
+            APPLY_CAMERA_APP_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
+                "$MODPATH/camera/SamsungCamera.apk/0001-Backport-legacy-Scene-detection-code.patch"
+        fi
     fi
 fi
-if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
+if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ] && [ "$SOURCE_PLATFORM_SDK_VERSION" -lt "35" ]; then
     PATCHED=true
     if $TARGET_CAMERA_SUPPORT_MASS_APP_FLAVOR; then
-        APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
+        APPLY_CAMERA_APP_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
             "$MODPATH/camera_mass/SamsungCamera.apk/0001-Backport-CONTROL_AVAILABLE_FEATURE_SECOND_PICTURE_CO.patch"
     else
-        APPLY_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
+        APPLY_CAMERA_APP_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
             "$MODPATH/camera/SamsungCamera.apk/0001-Backport-CONTROL_AVAILABLE_FEATURE_SECOND_PICTURE_CO.patch"
     fi
 fi
 
 # Support legacy Face HAL (pre-API 34)
-if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "34" ]; then
-    if [ ! -f "$WORK_DIR/vendor/bin/hw/vendor.samsung.hardware.biometrics.face@3.0-service" ]; then
+# The newer donor services.jar already implements the Android 17 face stack.
+if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "34" ] && [ "$SOURCE_PLATFORM_SDK_VERSION" -lt "34" ]; then
+    if [ ! -f "$WORK_DIR/vendor/bin/hw/vendor.samsung.hardware.biometrics.face@3.0-service" ] && FACE_HIDL_FALLBACK_FITS; then
         PATCHED=true
-        APPLY_PATCH "system" "system/framework/services.jar" \
+        DEBUG_TRY APPLY_PATCH "system" "system/framework/services.jar" \
             "$MODPATH/face/services.jar/0001-Fallback-to-Face-HIDL-2.0.patch"
-        SMALI_PATCH "system" "system/framework/services.jar" \
+        DEBUG_TRY SMALI_PATCH "system" "system/framework/services.jar" \
             "smali/com/android/server/biometrics/sensors/face/hidl/HidlToAidlCallbackConverter.smali" "replaceall" \
             "V3_0" \
             "V2_0" \
             > /dev/null
-        SMALI_PATCH "system" "system/framework/services.jar" \
+        DEBUG_TRY SMALI_PATCH "system" "system/framework/services.jar" \
             "smali/com/android/server/biometrics/sensors/face/hidl/TestHal.smali" "replaceall" \
             "V3_0" \
             "V2_0" \
             > /dev/null
-        SMALI_PATCH "system" "system/framework/services.jar" \
+        DEBUG_TRY SMALI_PATCH "system" "system/framework/services.jar" \
             "smali/com/android/server/biometrics/sensors/face/aidl/SemFaceServiceExImpl\$\$ExternalSyntheticLambda6.smali" "remove"
         LOG "- Removing \"smali_classes2/vendor/samsung/hardware/biometrics/face/V3_0/ISehBiometricsFace.smali\" from /system/system/framework/services.jar"
-        EVAL "rm \"$APKTOOL_DIR/system/framework/services.jar/smali_classes2/vendor/samsung/hardware/biometrics/face/V3_0/ISehBiometricsFace.smali\""
+        EVAL "rm \"$(SMALI_PATH --eval "system" "framework/services.jar" "smali_classes2/vendor/samsung/hardware/biometrics/face/V3_0/ISehBiometricsFace.smali")\""
         LOG "- Removing \"smali_classes2/vendor/samsung/hardware/biometrics/face/V3_0/ISehBiometricsFace\$Proxy.smali\" from /system/system/framework/services.jar"
-        EVAL "rm \"$APKTOOL_DIR/system/framework/services.jar/smali_classes2/vendor/samsung/hardware/biometrics/face/V3_0/ISehBiometricsFace\\\$Proxy.smali\""
-        SMALI_PATCH "system" "system/framework/services.jar" \
+        EVAL "rm \"$(SMALI_PATH --eval "system" "framework/services.jar" "smali_classes2/vendor/samsung/hardware/biometrics/face/V3_0/ISehBiometricsFace\$Proxy.smali")\""
+        DEBUG_TRY SMALI_PATCH "system" "system/framework/services.jar" \
             "smali_classes2/vendor/samsung/hardware/biometrics/face/V3_0/ISehBiometricsFace\$Stub\$1.smali" "remove"
-        SMALI_PATCH "system" "system/framework/services.jar" \
+        DEBUG_TRY SMALI_PATCH "system" "system/framework/services.jar" \
             "smali_classes2/vendor/samsung/hardware/biometrics/face/V3_0/ISehBiometricsFaceClientCallback\$Proxy.smali" "remove"
-        SMALI_PATCH "system" "system/framework/services.jar" \
+        DEBUG_TRY SMALI_PATCH "system" "system/framework/services.jar" \
             "smali_classes2/vendor/samsung/hardware/biometrics/face/V3_0/ISehBiometricsFaceClientCallback.smali" "remove"
     fi
 fi
 
 # Support legacy SehLights HAL (pre-API 35)
 # - Check for [lsr wD, wS, #0x18] to determine if the newer HAL is already in place
-if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
+# This implementation rewrites Android 14/15 LightsService internals; the Android 17 donor layout differs.
+if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ] && [ "$SOURCE_PLATFORM_SDK_VERSION" -lt "35" ]; then
     if [ -f "$WORK_DIR/vendor/bin/hw/vendor.samsung.hardware.light-service" ] && \
             ! xxd -p -c 4 "$WORK_DIR/vendor/bin/hw/vendor.samsung.hardware.light-service" | grep -q "1853$"; then
         PATCHED=true
-        APPLY_PATCH "system" "system/framework/services.jar" \
+        DEBUG_TRY APPLY_PATCH "system" "system/framework/services.jar" \
             "$MODPATH/lights/services.jar/0001-Backport-legacy-SehLights-HAL-code.patch"
     fi
 fi
@@ -198,7 +231,7 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "36" ]; then
             ! grep -q "ro.telephony.sim_slots.count" "$WORK_DIR/vendor/bin/secril_config_svc" && \
             ! grep -q -r "config_num_physical_slots" "$WORK_DIR/vendor/overlay"; then
         PATCHED=true
-        APPLY_PATCH "system" "system/framework/telephony-common.jar" \
+        DEBUG_TRY APPLY_PATCH "system" "system/framework/telephony-common.jar" \
             "$MODPATH/ril/telephony-common.jar/0001-Backport-legacy-UiccController-code.patch"
     fi
 fi
@@ -275,7 +308,7 @@ if [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/priv-app/CameraLightSensor/
     elif [ ! -f "$FW_DIR/$TARGET_FIRMWARE_PATH/vendor/etc/ev_lux_map_config.xml" ]; then
         DECODE_APK "system" "system/framework/motionrecognitionservice.jar"
         LOG "- Replacing Build.MODEL with \"$(GET_PROP "vendor" "ro.product.vendor.model")\" in /system/system/framework/motionrecognitionservice.jar/smali/com/samsung/android/gesture/ExposureToLuxMapping.smali"
-        SMALI_PATCH "system" "system/framework/motionrecognitionservice.jar" \
+        DEBUG_TRY SMALI_PATCH "system" "system/framework/motionrecognitionservice.jar" \
             "smali/com/samsung/android/gesture/ExposureToLuxMapping.smali" "replaceall" \
             "sget-object v0, Landroid/os/Build;->MODEL:Ljava/lang/String;" \
             "const-string v0, \\\"$(GET_PROP "vendor" "ro.product.vendor.model")\\\"" \
@@ -453,7 +486,7 @@ fi
 if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
     if ! grep -q "sec_pass_data_file" "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts"; then
         PATCHED=true
-        SMALI_PATCH "system" "system/framework/services.jar" \
+        DEBUG_TRY SMALI_PATCH "system" "system/framework/services.jar" \
             "smali/com/android/server/StorageManagerService.smali" "return" \
             'isPassSupport()Z' 'false'
     fi
@@ -463,21 +496,24 @@ fi
 # - Replace COLOR_FormatYUV420Flexible with COLOR_FormatSurface/OMX_COLOR_FormatAndroidOpaque
 #   (https://android.googlesource.com/platform/frameworks/av/+/android-16.0.0_r2/media/libstagefright/omx/OMXNodeInstance.cpp#1687)
 # - Disable ACodec HEVC limitation for RECORDING_MODE_HDR10_PLUS/RECORDING_MODE_PRO_HDR10_PLUS
-if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
+# The donor MotionPhoto APK has a newer encoder API; use its native Android 17 path.
+if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ] && [ "$SOURCE_PLATFORM_SDK_VERSION" -lt "35" ]; then
     if ! find "$WORK_DIR/vendor/etc" -maxdepth 1 -type f -name "media_codecs*.xml" ! -name "*performance*" -exec cat {} + | \
             grep -q -P -z '<MediaCodec\s[^>]*name="c2\.(?!android\.|sec\.)[^"]*"(?:(?!</?MediaCodec[\s>])[\s\S])*?="video/'; then
         PATCHED=true
-        SMALI_PATCH "system" "system/app/MotionPhoto/MotionPhoto.apk" \
+        DEBUG_TRY SMALI_PATCH "system" "system/app/MotionPhoto/MotionPhoto.apk" \
             "smali/com/samsung/android/motionphoto/utils/v2/video/VideoTranscoder.smali" "replace" \
             'configVideoEncoderParameters(Landroid/media/MediaFormat;Lcom/samsung/android/motionphoto/utils/v2/video/VideoTranscodingTask;)V' \
             'const p2, 0x7f420888' \
             'const p2, 0x7f000789'
-        SMALI_PATCH "system" "system/app/MotionPhoto/MotionPhoto.apk" \
+        DEBUG_TRY SMALI_PATCH "system" "system/app/MotionPhoto/MotionPhoto.apk" \
             "smali/com/samsung/android/sum/core/filter/EncoderFilter.smali" "replace" \
             'configCodec(Lcom/samsung/android/sum/core/message/Message;)V' \
             'const v4, 0x7f420888' \
             'const v4, 0x7f000789'
-        if xxd -p -c 0 "$WORK_DIR/system/system/lib/libstagefright.so" | grep -q "ceec002848d1724c0620"; then
+        if [ ! -f "$WORK_DIR/system/system/lib/libstagefright.so" ]; then
+            :  # 64-bit-only donor
+        elif xxd -p -c 0 "$WORK_DIR/system/system/lib/libstagefright.so" | grep -q "ceec002848d1724c0620"; then
             HEX_PATCH "$WORK_DIR/system/system/lib/libstagefright.so" \
                 "ceec002848d1724c0620" "ceec002848e0724c0620"
         elif xxd -p -c 0 "$WORK_DIR/system/system/lib/libstagefright.so" | grep -q "aaea002879d1264c0620"; then
@@ -492,22 +528,28 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "35" ]; then
         elif xxd -p -c 0 "$WORK_DIR/system/system/lib64/libstagefright.so" | grep -q "864d0594604d00347a9a40f9"; then
             HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
                 "864d0594604d00347a9a40f9" "864d05941f2003d57a9a40f9"
+        elif $DEBUG; then
+            # Android 17 (S721BXXSGEZK1) candidate, not yet verified on a device:
+            # ACodec::setupVideoEncoder 0xec1c0 [cbz w0, +0x8e0] after strcasecmp -> nop
+            # (59f5059400470034 -> 59f505941f2003d5). See docs/DEFERRED.md.
+            LOGW "Deferred (does not fit this donor): lib64/libstagefright.so ACodec HEVC patch"
+            echo "unica/patches/legacy: HEX_PATCH lib64/libstagefright.so (ACodec HEVC)" >> "$WORK_DIR/.deferred_patches"
         else
             ABORT "No known patch available for the supplied libstagefright.so"
         fi
         if [ -f "$WORK_DIR/system/system/priv-app/GlobalPostProcMgr/GlobalPostProcMgr.apk" ]; then
-            SMALI_PATCH "system" "system/priv-app/GlobalPostProcMgr/GlobalPostProcMgr.apk" \
+            DEBUG_TRY SMALI_PATCH "system" "system/priv-app/GlobalPostProcMgr/GlobalPostProcMgr.apk" \
                 "smali/com/samsung/android/sum/core/filter/EncoderFilter.smali" "replace" \
                 'configCodec(Lcom/samsung/android/sum/core/message/Message;)V' \
                 'const v3, 0x7f420888' \
                 'const v3, 0x7f000789'
         fi
-        SMALI_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
+        DEBUG_TRY SMALI_PATCH "system" "system/priv-app/SamsungCamera/SamsungCamera.apk" \
             "smali_classes3/com/samsung/android/sum/core/filter/EncoderFilter.smali" "replace" \
             'configCodec(Lcom/samsung/android/sum/core/message/Message;)V' \
             'const v4, 0x7f420888' \
             'const v4, 0x7f000789'
-        SMALI_PATCH "system" "system/priv-app/vexfwk_service/vexfwk_service.apk" \
+        DEBUG_TRY SMALI_PATCH "system" "system/priv-app/vexfwk_service/vexfwk_service.apk" \
             "smali/com/samsung/android/sum/core/filter/EncoderFilter.smali" "replace" \
             'configCodec(Lcom/samsung/android/sum/core/message/Message;)V' \
             'const v3, 0x7f420888' \
@@ -538,7 +580,7 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "34" ]; then
     if $VBOOT_MISSING && $KERNEL_MISSING; then
         PATCHED=true
         SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_BATTERY_DISABLE_ECO_BATTERY" "TRUE"
-        SMALI_PATCH "system" "system/framework/services.jar" \
+        DEBUG_TRY SMALI_PATCH "system" "system/framework/services.jar" \
             "smali/com/android/server/battery/BattFeatures.smali" "replace" \
             "<clinit>()V" \
             "SEC_FLOATING_FEATURE_BATTERY_DISABLE_ECO_BATTERY_FEATURE" \
@@ -551,7 +593,8 @@ fi
 # Support legacy usb_notify kernel drivers (pre-API 36)
 # https://github.com/salvogiangri/UN1CA/discussions/519
 # - Check for 'SKY_DEFAULT' to determine if newer usb_notify drivers are in place
-if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "36" ]; then
+# Android 17 uses a newer USB host restriction implementation than this legacy patch.
+if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "36" ] && [ "$SOURCE_PLATFORM_SDK_VERSION" -lt "36" ]; then
     VBOOT_MISSING=true
     KERNEL_MISSING=true
 
@@ -571,37 +614,37 @@ if [ "$TARGET_PLATFORM_SDK_VERSION" -lt "36" ]; then
 
     if $VBOOT_MISSING && $KERNEL_MISSING; then
         PATCHED=true
-        SMALI_PATCH "system" "system/framework/services.jar" \
+        DEBUG_TRY SMALI_PATCH "system" "system/framework/services.jar" \
             "smali_classes2/com/android/server/usb/UsbHostRestrictor.smali" "replace" \
             "isFinishLockTimer()Z" \
             "RAINY_RESTRICT_MODE" \
             "2"
-        SMALI_PATCH "system" "system/framework/services.jar" \
+        DEBUG_TRY SMALI_PATCH "system" "system/framework/services.jar" \
             "smali_classes2/com/android/server/usb/UsbHostRestrictor.smali" "replace" \
             "onKeyguardStateChanged(Z)V" \
             "CLOUDY_WORK_MODE" \
             "1"
-        SMALI_PATCH "system" "system/framework/services.jar" \
+        DEBUG_TRY SMALI_PATCH "system" "system/framework/services.jar" \
             "smali_classes2/com/android/server/usb/UsbHostRestrictor\$1.smali" "replace" \
             "onChange(Z)V" \
             "CLOUDY_WORK_MODE" \
             "1"
-        SMALI_PATCH "system" "system/framework/services.jar" \
+        DEBUG_TRY SMALI_PATCH "system" "system/framework/services.jar" \
             "smali_classes2/com/android/server/usb/UsbHostRestrictor\$8.smali" "replace" \
             "handleMessage(Landroid/os/Message;)V" \
             "SUNNY_WORK_MODE" \
             "0"
-        SMALI_PATCH "system" "system/framework/services.jar" \
+        DEBUG_TRY SMALI_PATCH "system" "system/framework/services.jar" \
             "smali_classes2/com/android/server/usb/UsbHostRestrictor\$8.smali" "replace" \
             "handleMessage(Landroid/os/Message;)V" \
             "RAINY_RESTRICT_MODE" \
             "2"
-        SMALI_PATCH "system" "system/framework/services.jar" \
+        DEBUG_TRY SMALI_PATCH "system" "system/framework/services.jar" \
             "smali_classes2/com/android/server/usb/UsbService\$Lifecycle.smali" "replace" \
             "onBootPhase(I)V" \
             "RAINY_RESTRICT_MODE" \
             "2"
-        SMALI_PATCH "system" "system/framework/services.jar" \
+        DEBUG_TRY SMALI_PATCH "system" "system/framework/services.jar" \
             "smali_classes2/com/android/server/usb/UsbService\$Lifecycle.smali" "replace" \
             "onBootPhase(I)V" \
             "CLOUDY_WORK_MODE" \
@@ -617,7 +660,7 @@ if [ -f "$WORK_DIR/system/system/priv-app/LedCoverService/LedCoverService.apk" ]
     if [ "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_FRAMEWORK_CONFIG_NFC_LED_COVER_LEVEL")" -ge "30" ] && \
             [ "$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_FRAMEWORK_CONFIG_NFC_LED_COVER_LEVEL")" -lt "100" ]; then
         PATCHED=true
-        APPLY_PATCH "system" "system/priv-app/LedCoverService/LedCoverService.apk" \
+        DEBUG_TRY APPLY_PATCH "system" "system/priv-app/LedCoverService/LedCoverService.apk" \
             "$MODPATH/ledcover/LedCoverService.apk/0001-Switch-to-ISamsungNfcAdapter-interface.patch"
     fi
 fi
@@ -680,4 +723,4 @@ if [ -d "$TMP_DIR" ]; then
 fi
 
 unset PATCHED TARGET_FIRMWARE_PATH
-unset -f BACKPORT_SF_PROPS EXTRACT_KERNEL_IMAGE EXTRACT_KERNEL_MODULES
+unset -f APPLY_CAMERA_APP_PATCH FACE_HIDL_FALLBACK_FITS BACKPORT_SF_PROPS EXTRACT_KERNEL_IMAGE EXTRACT_KERNEL_MODULES

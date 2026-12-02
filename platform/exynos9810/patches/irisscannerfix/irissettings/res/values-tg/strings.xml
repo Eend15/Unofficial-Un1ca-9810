@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Инабияҳо</string>
+    <string name="my_irises">Нест кардани иттилооти инабияҳо</string>
+    <string name="register_irises">Қайд кардани инабияҳо</string>
+    <string name="iris_unlock">Озодкунӣ бо инабия</string>
+    <string name="iris_unlock_summary">Телефонро бо инабияҳои худ озод кунед.</string>
+    <string name="use_iris_first_lock">Шнхтгрии инабияҳо бо экр фрзн</string>
+    <string name="use_iris_first_lock_summary">Телефонро дарҳол баъди фурӯзон шудани экран бидуни пешакӣ молидан бо инабияҳо озод кунед.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Дар экрани Бандкунӣ мондан</string>
+    <string name="iris_stay_on_lockscreen_summary">Вақте ки дастгоҳро бо шинохтагирии инабияҳо озод мекунед, то экранро молидан дар экрани Бандкунӣ мемонед.</string>
+    <string name="tips_for_iris">Маслиҳатҳои ташхиси пардаи чашм</string>
+    <string name="iris_delete_popup_title">Иттилооти инабияҳоро нест кунем?</string>
+    <string name="iris_delete_popup_message_with_related_func">Хусусиятҳое, ки инабияҳоро истифода мебаранд, хомӯш карда мешаванд.</string>
+    <string name="iris_register_summary">Инабияҳои шумо қайд карда шуданд.</string>
+    <string name="iris_add_summary">Инабияҳои худро қайд кунед.</string>
+    <string name="common_remove">Нест к-н</string>
+    <string name="iris_failed_to_register">Қайд кардани инабияҳо барор наёфт</string>
+    <string name="iris_eye_safety_msg">Инабияҳои шумо шинохта нашуданд.</string>
+    <string name="iris_proximity_restriction_popop_message">Телефонро аз рӯятон дуртар нигоҳ дошта, кӯшишро такрор кунед.</string>
+    <string name="iris_sensor_not_working_popup_title">Шинохтагирии инабияҳо кор намекунад</string>
+    <string name="iris_sensor_not_working_msg">Сенсори инабия посух намедиҳад. Кӯшишро дертар такрор кунед.</string>
+    <string name="iris_hw_problem_msg">Агар ин такрор шудан гирад, телефонро аз нав ба кор дароред.</string>
+    <string name="lockpattern_retry_button_text">Кӯшиши дубора</string>
+    <string name="bio_intelligentscan_title">Intelligent Scan</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Шинохтагирии чеҳра ва инабияро якҷоя истифода бурда, дақиқӣ ва амниятро беҳтар кунед.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Чеҳра ва инабияҳои шумо қайд карда шуданд.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Чеҳра ва инабия қайд кардан</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Итт-и чеҳра ва инабияҳоро нст к</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">Иттилооти чеҳра ва инабияҳоро нест кунем?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">Агар дар барномаҳо шинохтагирии чеҳра ё инабияро истифода баред, барои ба чунин барномаҳо ворид шудан, бояд чеҳра ё инабияҳои худро такроран қайд кунед.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Шинохтагирии инабияҳо ва чеҳраро истифода бурда, озодкунӣ ва тафтиши шахсиятро осонтар ва эминтар созед.</string>
+    <string name="sec_intelligentscan_unlock_title">Банд бо Intelligent Scan</string>
+    <string name="sec_intelligentscan_unlock_summary">Телефони худро бо истифодаи якҷояи шинохтагирии чеҳра ва инабияҳо озод кунед.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Intelligent Scan бо экрани фрзн</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">Телефонро дарҳол баъди фурӯзон шудани экран бидуни пешакӣ молидан бо Intelligent Scan озод кунед.</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">Вақте ки дастгоҳро бо Intelligent Scan озод мекунед, то экранро молидан дар экрани Бандкунӣ мемонед.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">Вақте ки ҳам Чеҳра ва ҳам Инабия хомӯш карда мешаванд, Intelligent Scan ба таври худкор хомӯш карда мешавад.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">Чеҳра ва Инабия ҳангоми хомӯш карда шудани Intelligent Scan ба таври худкор хомӯш карда шуданд.</string>
+    <string name="iris_backup_lock_type_helptext_2">Барои он, ки шумо инабияҳои худро қайд кунед, шумо бояд банди эмини экран (расм, PIN ё парол) танзим кунед.</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Барои он, ки шумо чеҳра ва инабияҳои худро қайд кунед, шумо бояд банди эмини экран (расм, PIN ё парол) танзим кунед.</string>
+    <string name="un1ca_iris_preview_title">Намоиши пешакии камера</string>
+    <string name="un1ca_iris_preview_summary">Ҳангоми скан шудани гавҳараки чашм дар болои экран намоиши пешакии камераро нишон диҳед.</string>
+</resources>

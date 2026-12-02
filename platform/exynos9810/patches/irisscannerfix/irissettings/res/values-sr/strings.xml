@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Dužice</string>
+    <string name="my_irises">Ukloni podatke o dužici</string>
+    <string name="register_irises">Registruj dužice</string>
+    <string name="iris_unlock">Otključavanje dužicom</string>
+    <string name="iris_unlock_summary">Otključajte telefon pomoću dužica.</string>
+    <string name="use_iris_first_lock">Prep. dužice na uključenom ekranu</string>
+    <string name="use_iris_first_lock_summary">Otključavanje telefona pomoću dužica čim se ekran uključi, bez prethodnog prevlačenja prstom.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Ostani na zaključanom ekranu</string>
+    <string name="iris_stay_on_lockscreen_summary">Kada otključate pomoću prepoznavanja dužica, ostaje na zaključanom ekranu dok ne prevučete.</string>
+    <string name="tips_for_iris">Saveti za upotrebu prep. dužice</string>
+    <string name="iris_delete_popup_title">Ukloniti podatke o dužici?</string>
+    <string name="iris_delete_popup_message_with_related_func">Funkcije koje koriste dužice će biti isključene.</string>
+    <string name="iris_register_summary">Dužice su registrovane.</string>
+    <string name="iris_add_summary">Registrujte dužice.</string>
+    <string name="common_remove">Ukloni</string>
+    <string name="iris_failed_to_register">Dužice nisu registrovane</string>
+    <string name="iris_eye_safety_msg">Dužice nisu prepoznate.</string>
+    <string name="iris_proximity_restriction_popop_message">Držite telefon dalje od lica i pokušajte ponovo.</string>
+    <string name="iris_sensor_not_working_popup_title">Funkcija Prepoznavanje dužice ne radi</string>
+    <string name="iris_sensor_not_working_msg">Senzor za dužicu ne reaguje. Pokušaj ponovo kasnije.</string>
+    <string name="iris_hw_problem_msg">Ukoliko se ovo stalno ponavlja, restartujte telefon.</string>
+    <string name="lockpattern_retry_button_text">Pokušaj ponovo</string>
+    <string name="bio_intelligentscan_title">Inteligentno skeniranje</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Koristi zajedno prepoznavanje lica i dužice za bolju preciznost i zaštitu.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Lice i dužice su registrovani.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Registrujte lice i dužice</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Uklonite podatke o licu i dužicama</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">Ukloniti podatke o licu i dužicama?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">Ako u aplikacijama koristite prepoznavanje lica ili dužice, moraćete ponovo da registrujete lice ili dužice da biste se prijavili na te aplikacije.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Koristite zajedno prepoznavanje dužica i lica radi bezbednog i zgodnog otključavanja i verifikacije.</string>
+    <string name="sec_intelligentscan_unlock_title">Otključ. Inteligentnim skeniranjem</string>
+    <string name="sec_intelligentscan_unlock_summary">Otključajte telefon koristeći kombinaciju skeniranja lica i dužice.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Intel. skeniranje po uklj. ekrana</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">Otključajte telefon koristeći Inteligentno skeniranje čim se ekran uključi, bez prethodnog prevlačenja prstom.</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">Kada otključate pomoću Inteligentnog skeniranja, ostaje na zaključanom ekranu dok ne prevučete.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">Inteligentno skeniranje se automatski isključuje kada se opcije Lice i Dužica (obe) isključe.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">Opcije Lice i Dužica se automatski isključuju kada se funkcija Inteligentno skeniranje isključi.</string>
+    <string name="iris_backup_lock_type_helptext_2">Da biste mogli da registrujete dužice, prvo morate da podesite bezbedno zaključavanje ekrana (obrazac, PIN kod ili lozinku).</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Da biste mogli da registrujete lice i dužice, prvo morate da podesite bezbedno zaključavanje ekrana (obrazac, PIN kod ili lozinku).</string>
+    <string name="un1ca_iris_preview_title">Прикажи преглед камере</string>
+    <string name="un1ca_iris_preview_summary">Прикажи преглед камере на врху екрана док се скенирају ваше шаренице.</string>
+</resources>

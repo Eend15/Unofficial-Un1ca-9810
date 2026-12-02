@@ -1,0 +1,4 @@
+id=exynos9810_kernelsu_manager
+name=Exynos9810 KernelSU Next manager
+author=UN1CA Exynos9810
+description=Preloads the KernelSU Next manager matching the KernelSU Next 9810 kernel.

@@ -1,0 +1,4 @@
+id=exynos9810_bringup_fixes
+name=Exynos9810 One UI 9.0 Bring-Up, SDHMS & SwCodec Fixes
+author=UN1CA
+description=Fixes libmeminfo GPU BPF on kernel 4.9, SDHMS DEX crash-loop, SystemUI corner round, stale NFC JNI, and media.swcodec Gralloc2 overlay.

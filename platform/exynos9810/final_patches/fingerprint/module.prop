@@ -1,0 +1,4 @@
+id=exynos9810_fingerprint
+name=Exynos9810 Rear Fingerprint Enrollment UI
+author=UN1CA
+description=Restores the One UI 8 Exynos9810 BiometricSetting app with rear sensor registration animations and swipe enrollment support for One UI 9.

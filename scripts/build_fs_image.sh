@@ -31,6 +31,14 @@ BUILD_IMAGE_MKFS()
         MANUAL_SPARSE=true
     fi
 
+    # e2fsdroid runs out of memory (segfault) on WSL1 when it fills a large
+    # tree (9810 system ~9 GB) straight into an Android sparse image. Build a
+    # raw ext4 image first and convert it to sparse afterwards.
+    if $SPARSE && [[ "$FS_TYPE" == "ext4" ]]; then
+        SPARSE=false
+        MANUAL_SPARSE=true
+    fi
+
     local BUILD_CMD
 
     case "$FS_TYPE" in

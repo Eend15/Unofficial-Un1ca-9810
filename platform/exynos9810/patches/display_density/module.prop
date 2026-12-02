@@ -1,0 +1,4 @@
+id=display_density
+name=Exynos9810 dynamic resolution density
+author=UN1CA Exynos9810
+description=Keeps the WQHD->FHD default density at 420 dpi instead of shrinking it by 0.75 on every boot.

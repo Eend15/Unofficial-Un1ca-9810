@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Райдужки</string>
+    <string name="my_irises">Видалити дані райдужки</string>
+    <string name="register_irises">Реєстрація райдужок</string>
+    <string name="iris_unlock">Розблокування райдужками</string>
+    <string name="iris_unlock_summary">Розблокування телефону за допомогою райдужок.</string>
+    <string name="use_iris_first_lock">Розпізн. райдужок після ввімк. екрана</string>
+    <string name="use_iris_first_lock_summary">Розблокування телефону за допомогою райдужок одразу після ввімкнення екрана, без попереднього проведення.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Залишати екран блокування</string>
+    <string name="iris_stay_on_lockscreen_summary">Після розблокування за допомогою розпізнавання райдужки буде відкрито екран блокування. Для переходу на інший екран вам потрібно буде провести пальцем.</string>
+    <string name="tips_for_iris">Поради з розпізнавання райдужок</string>
+    <string name="iris_delete_popup_title">Видалити дані райдужки?</string>
+    <string name="iris_delete_popup_message_with_related_func">Функції, що використовують райдужки, буде відключено.</string>
+    <string name="iris_register_summary">Ваші райдужки зареєстровано.</string>
+    <string name="iris_add_summary">Реєстрація райдужок.</string>
+    <string name="common_remove">Видалити</string>
+    <string name="iris_failed_to_register">Не вдалося зареєструвати райдужки</string>
+    <string name="iris_eye_safety_msg">Райдужки не розпізнано.</string>
+    <string name="iris_proximity_restriction_popop_message">Тримайте телефон подалі від обличчя та спробуйте ще раз.</string>
+    <string name="iris_sensor_not_working_popup_title">Розпізнавання райдужки не працює</string>
+    <string name="iris_sensor_not_working_msg">Датчик райдужок не відповідає. Спробуйте ще раз пізніше.</string>
+    <string name="iris_hw_problem_msg">Якщо проблема не зникне, перезапустіть телефон.</string>
+    <string name="lockpattern_retry_button_text">Повторити</string>
+    <string name="bio_intelligentscan_title">Інтелектуальне сканування</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Для підвищення рівня точності та безпеки використовуйте розпізнавання обличчя та райдужок разом.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Ваше обличчя та райдужки зареєстровано.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Реєстрація обличчя та райдужок</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Видал. дані обличчя та райдужок</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">Видалити дані обличчя й райдужки?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">Якщо розпізнавання обличчя або райдужок використовується для автентифікації в програмах, для входу до таких програм знадобиться повторно зареєструвати обличчя або райдужки.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Безпечний, зручний спосіб розблокування та перевірки особи за допомогою розпізнавання райдужок та обличчя.</string>
+    <string name="sec_intelligentscan_unlock_title">Розбл. інтелект. сканування</string>
+    <string name="sec_intelligentscan_unlock_summary">Розблокуйте телефон, використовуючи одночасне розпізнавання обличчя та райдужки.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Інтел.скан.після ввімк. екрана</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">Телефон можна розблокувати за допомогою інтелектуального сканування одразу після ввімкнення екрана (не потрібно проводити по екрану пальцем).</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">Після розблокування за допомогою смарт-сканування буде відкрито екран блокування, доки ви не проведете по ньому пальцем.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">Інтелектуальне сканування вимкнено, тому що ви вимкнули розпізнавання обличчя та райдужок.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">Розпізнавання обличчя та райдужок автоматично вимикається після вимкнення інтелектуального сканування.</string>
+    <string name="iris_backup_lock_type_helptext_2">Перш ніж зареєструвати райдужки, потрібно встановити захищений тип блокування екрана (ключ розблокування, PIN-код чи пароль).</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Перш ніж зареєструвати обличчя й райдужки, потрібно встановити захищений тип блокування екрана (ключ розблокування, PIN-код чи пароль).</string>
+    <string name="un1ca_iris_preview_title">Показувати попередній перегляд камери</string>
+    <string name="un1ca_iris_preview_summary">Показувати попередній перегляд камери вгорі екрана під час сканування райдужних оболонок.</string>
+</resources>

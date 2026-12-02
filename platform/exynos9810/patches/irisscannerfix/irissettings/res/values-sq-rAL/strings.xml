@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Iriset</string>
+    <string name="my_irises">Hiqi të dhënat e iriseve</string>
+    <string name="register_irises">Regjistro iriset</string>
+    <string name="iris_unlock">Zhbllokim me iris</string>
+    <string name="iris_unlock_summary">Zhbllokoje telefonin me anë të iriseve.</string>
+    <string name="use_iris_first_lock">Njohja iris në ekran të ndezur</string>
+    <string name="use_iris_first_lock_summary">Zhbllokoje telefonin me iriset sapo të ndizet ekrani, pa rrëshqitur më parë.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Rri në Ekranin e bllokimit</string>
+    <string name="iris_stay_on_lockscreen_summary">Kur të zhbllokosh përmes njohjes me irise, rri në Ekranin e bllokimit derisa të rrëshqasësh.</string>
+    <string name="tips_for_iris">Këshilla për njohjen me iris</string>
+    <string name="iris_delete_popup_title">T’i heq të dhënat e iriseve?</string>
+    <string name="iris_delete_popup_message_with_related_func">Funksionalitetet që përdorin irise do të fiken.</string>
+    <string name="iris_register_summary">Iriset e tua u regjistruan.</string>
+    <string name="iris_add_summary">Regjistro iriset.</string>
+    <string name="common_remove">Largo</string>
+    <string name="iris_failed_to_register">S’i regjistrova dot iriset</string>
+    <string name="iris_eye_safety_msg">Iriset e tua nuk u njohën.</string>
+    <string name="iris_proximity_restriction_popop_message">Mbaje telefonin më larg nga fytyra dhe provo sërish.</string>
+    <string name="iris_sensor_not_working_popup_title">Njohja me iris nuk po punon</string>
+    <string name="iris_sensor_not_working_msg">Sensori i irisit nuk po përgjigjet. Provo sërish më vonë.</string>
+    <string name="iris_hw_problem_msg">Nëse kjo përsëritet, rinise telefonin.</string>
+    <string name="lockpattern_retry_button_text">Provo përsëri</string>
+    <string name="bio_intelligentscan_title">Skanimi inteligjent</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Përdor njohjen me fytyrë dhe me iris së bashku, për saktësi dhe siguri më të madhe.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Fytyra dhe iriset e tua u regjistruan.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Regjistro fytyrën dhe iriset</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Hiq të dhënat fytyrë dhe irise</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">T’i heq të dhënat e fytyrës dhe iriseve?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">Nëse po përdor autentifikimin me fytyrë ose me iris në app-et, duhet ta regjistrosh fytyrën ose iriset sërish, për të hyrë me sign-in në ato app-e.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Përdor iriset dhe njohjen me fytyrë së bashku, për zhbllokim dhe verifikim të sigurt dhe të volitshëm.</string>
+    <string name="sec_intelligentscan_unlock_title">Zhbllokim me Skanim inteligjent</string>
+    <string name="sec_intelligentscan_unlock_summary">Zhbllokoje telefonin duke përdorur skanim të kombinuar të fytyrës dhe të iriseve.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Skanimi inteligjent në ekran</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">Zhbllokoje telefonin me Skanim inteligjent sapo të ndizet ekrani, pa rrëshqitur më parë.</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">Kur të zhbllokosh përmes Skanimit inteligjent, rri në Ekranin e bllokimit derisa të rrëshqasësh.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">Skanimi inteligjent fiket automatikisht kur fiken edhe Fytyra edhe Irisi.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">Fytyra dhe Irisi u fikën automatikisht, kur u fik Skanimi inteligjent.</string>
+    <string name="iris_backup_lock_type_helptext_2">Para se të mund të regjistrosh iriset, duhet të cilësosh një bllokim ekrani të sigurt (motiv, PIN ose fjalëkalim).</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Para se të mund të regjistrosh fytyrën dhe iriset, duhet të cilësosh një bllokim ekrani të sigurt (motiv, PIN ose fjalëkalim).</string>
+    <string name="un1ca_iris_preview_title">Shfaq pamjen paraprake të kamerës</string>
+    <string name="un1ca_iris_preview_summary">Shfaq pamjen paraprake të kamerës në krye të ekranit ndërsa skanohen irisët e tu.</string>
+</resources>

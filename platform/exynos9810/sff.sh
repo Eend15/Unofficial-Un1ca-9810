@@ -1,0 +1,8 @@
+# Copyright (c) 2026 Eend15
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# SEC Floating Feature configuration file for Exynos9810 devices
+
+# One UI 9 only takes the Power + Volume down screenshot chord on side-key devices
+SEC_FLOATING_FEATURE_SETTINGS_SUPPORT_FUNCTION_KEY_MENU=TRUE
+SEC_FLOATING_FEATURE_BIXBY_SUPPORT_LONG_KEY_SERVICE=FALSE

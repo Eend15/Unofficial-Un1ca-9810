@@ -18,6 +18,24 @@ APPLY_MODULE()
         return 1
     fi
 
+    # Resume support (make_rom --resume): modules that already succeeded are skipped.
+    local MARKER="$WORK_DIR/.applied/$(sed "s|^$SRC_DIR/||; s|/|_|g" <<< "$MODPATH")"
+    if [ -f "$MARKER" ]; then
+        return 0
+    fi
+
+    # Platforms/targets can list modules they do not use (one path per line, e.g. unica/patches/fs).
+    local SKIP_LIST
+    for SKIP_LIST in "$SRC_DIR/platform/$TARGET_PLATFORM/skip_modules" "$SRC_DIR/target/$TARGET_CODENAME/skip_modules"; do
+        if [ -f "$SKIP_LIST" ] && grep -qxF "${MODPATH#$SRC_DIR/}" <(sed "s/[[:space:]]*#.*//; /^$/d" "$SKIP_LIST"); then
+            LOG "- Skipping \"${MODPATH#$SRC_DIR/}\" (listed in ${SKIP_LIST#$SRC_DIR/})"
+            return 0
+        fi
+    done
+
+    # Forget deferrals from an earlier attempt of this module (resumed builds)
+    [ -f "$WORK_DIR/.deferred_patches" ] && sed -i "\|^${MODPATH#$SRC_DIR/}:|d" "$WORK_DIR/.deferred_patches"
+
     if [ -d "$MODPATH/$TARGET_OS_SINGLE_SYSTEM_IMAGE" ]; then
         MODPATH="$MODPATH/$TARGET_OS_SINGLE_SYSTEM_IMAGE"
     fi
@@ -65,6 +83,9 @@ APPLY_MODULE()
     fi
 
     LOG_STEP_OUT
+
+    mkdir -p "$WORK_DIR/.applied"
+    touch "$MARKER"
 
     return 0
 }

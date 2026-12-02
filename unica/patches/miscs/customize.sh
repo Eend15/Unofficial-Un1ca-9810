@@ -13,11 +13,17 @@ SMALI_PATCH "system" "system/framework/framework.jar" \
     'ro.product.vendor.device'
 
 # shellcheck disable=SC2016
-# Disable RescueParty
-SMALI_PATCH "system" "system/framework/services.jar" \
-    "smali/com/android/server/RescueParty.smali" "return" \
-    '-$$Nest$smisDisabled()Z' \
-    'true'
+# Disable RescueParty (moved into the CrashRecovery apex on Android 17: use its disable prop)
+if [ -f "$APKTOOL_DIR/system/framework/services.jar/smali/com/android/server/RescueParty.smali" ] || \
+        { DECODE_APK "system" "system/framework/services.jar" && \
+          [ -f "$APKTOOL_DIR/system/framework/services.jar/smali/com/android/server/RescueParty.smali" ]; }; then
+    SMALI_PATCH "system" "system/framework/services.jar" \
+        "smali/com/android/server/RescueParty.smali" "return" \
+        '-$$Nest$smisDisabled()Z' \
+        'true'
+else
+    SET_PROP "system" "persist.sys.disable_rescue" "true"
+fi
 
 # Better model detection in FreecessController
 SMALI_PATCH "system" "system/framework/services.jar" \

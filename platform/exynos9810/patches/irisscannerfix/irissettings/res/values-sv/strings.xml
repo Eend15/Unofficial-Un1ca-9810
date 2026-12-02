@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bio_iris_scanner_title">Irisar</string>
+    <string name="my_irises">Ta bort irisdata</string>
+    <string name="register_irises">Registrera irisar</string>
+    <string name="iris_unlock">Irisupplåsning</string>
+    <string name="iris_unlock_summary">Lås upp telefonen med dina irisar.</string>
+    <string name="use_iris_first_lock">Direkt irisidentifiering</string>
+    <string name="use_iris_first_lock_summary">Lås upp telefonen med dina irisar så fort skärmen slås på, utan att svepa först.</string>
+    <string name="sec_biometrics_common_option_title_stay_on_lock_screen">Stanna på låsskärmen</string>
+    <string name="iris_stay_on_lockscreen_summary">Stanna på låsskärmen tills du sveper när du låser upp med irisidentifiering.</string>
+    <string name="tips_for_iris">Tips på irisidentifiering</string>
+    <string name="iris_delete_popup_title">Ta bort irisuppgifter?</string>
+    <string name="iris_delete_popup_message_with_related_func">Funktioner där irisar används stängs av.</string>
+    <string name="iris_register_summary">Dina irisar har registrerats.</string>
+    <string name="iris_add_summary">Registrera dina irisar.</string>
+    <string name="common_remove">Ta bort</string>
+    <string name="iris_failed_to_register">Det går inte att registrera irisar</string>
+    <string name="iris_eye_safety_msg">Dina irisar gick inte att identifiera.</string>
+    <string name="iris_proximity_restriction_popop_message">Håll telefonen längre från ansiktet och försök igen.</string>
+    <string name="iris_sensor_not_working_popup_title">Irisidentifiering fungerar inte</string>
+    <string name="iris_sensor_not_working_msg">Irissensorn svarar inte. Försök igen senare.</string>
+    <string name="iris_hw_problem_msg">Om det händer igen startar du om telefonen.</string>
+    <string name="lockpattern_retry_button_text">Förs.igen</string>
+    <string name="bio_intelligentscan_title">Intelligent skanning</string>
+    <string name="sec_intelligentscan_choose_lock_summary">Använd ansiktsigenkänning och irisidentifiering tillsammans för bättre noggrannhet och säkerhet.</string>
+    <string name="sec_intelligentscan_lockscreen_biometric_registered_summary">Ditt ansikte och dina irisar har registrerats.</string>
+    <string name="sec_intelligentscan_register_face_and_iris">Registrera ansikte och irisar</string>
+    <string name="sec_intelligentscan_remove_face_and_iris">Ta bort ansikts- och irisinfo</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_title">Ta bort ansikts- och irisinformation?</string>
+    <string name="sec_intelligentscan_remove_intelligentscan_dialog_body_for_feature">Om du använder ansikts- eller irisautentisering i appar måste du registrera ditt ansikte eller dina irisar igen för att kunna logga in i apparna.</string>
+    <string name="sec_biometrics_disclaimer_main_guide_intelligentscan">Använd irisar och ansiktsigenkänning tillsammans för säker och bekväm upplåsning och verifiering.</string>
+    <string name="sec_intelligentscan_unlock_title">Lås upp med Intelligent skanning</string>
+    <string name="sec_intelligentscan_unlock_summary">Lås upp telefonen med en kombinationsskanning av både ansikte och iris.</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_title">Intelligent skanning vid start</string>
+    <string name="sec_intelligentscan_unlock_when_turns_on_summary">Lås upp telefonen med Intelligent skanning så fort skärmen slås på, utan att svepa först.</string>
+    <string name="sec_intelligentscan_stay_on_lock_screen_summary">Stanna på låsskärmen tills du sveper när du låser upp med Intelligent skanning.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message">Intelligent skanning stängs automatiskt av när både Ansikte och Iris stängs av.</string>
+    <string name="sec_intelligentscan_turn_off_toast_message_intelligentscan">Ansikte och Iris stängs automatiskt av när Intelligent skanning stängs av.</string>
+    <string name="iris_backup_lock_type_helptext_2">Innan du kan registrera dina irisar måste du ställa in ett säkert skärmlås (mönster, pinkod eller lösenord).</string>
+    <string name="sec_intelligentscan_chooselock_help_text_1">Innan du kan registrera ditt ansikte och dina irisar måste du ställa in ett säkert skärmlås (mönster, pinkod eller lösenord).</string>
+    <string name="un1ca_iris_preview_title">Visa kameraförhandsvisning</string>
+    <string name="un1ca_iris_preview_summary">Visa kamerans förhandsvisning högst upp på skärmen medan dina iris skannas.</string>
+</resources>

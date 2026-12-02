@@ -1,0 +1,4 @@
+id=faceunlockfix
+name=Exynos 9810 FaceunlockFix
+author=Eend15
+description=Genuine Samsung RGB Face Unlock V2 HIDL bridge and isolated faced runtime for Exynos 9810 (starlte/star2lte/crownlte)

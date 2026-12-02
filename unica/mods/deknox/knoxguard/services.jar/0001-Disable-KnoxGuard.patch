@@ -4,11 +4,11 @@ Date: Thu, 11 Sep 2025 19:30:48 +0200
 Subject: [PATCH] Disable KnoxGuard
 
 ---
- .../service/KnoxGuardSeService.smali          | 30 +++++--------------
+ .../knoxguard/service/KnoxGuardSeService.smali     | 30 +++++-----------------
  1 file changed, 7 insertions(+), 23 deletions(-)
 
 diff --git a/smali_classes2/com/samsung/android/knoxguard/service/KnoxGuardSeService.smali b/smali_classes2/com/samsung/android/knoxguard/service/KnoxGuardSeService.smali
-index 68727f0e8..e2813e8d6 100644
+index 4159191db..a15bde417 100644
 --- a/smali_classes2/com/samsung/android/knoxguard/service/KnoxGuardSeService.smali
 +++ b/smali_classes2/com/samsung/android/knoxguard/service/KnoxGuardSeService.smali
 @@ -147,37 +147,21 @@
@@ -57,5 +57,5 @@ index 68727f0e8..e2813e8d6 100644
  
  .method public static bindAndSetToLockScreen()V
 -- 
-2.51.1
+2.43.0
 

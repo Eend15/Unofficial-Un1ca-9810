@@ -1,0 +1,4 @@
+id=vendor
+name=Exynos9810 vendor
+author=UN1CA Exynos9810
+description=Installs the proven Exynos9810 vendor/odm (VNDK 33, Keymaster 3) and the per-device overlay.

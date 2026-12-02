@@ -1,0 +1,4 @@
+id=vendor_runtime32
+name=Exynos9810 32-bit runtime
+author=UN1CA Exynos9810
+description=Private 32-bit runtime for the legacy 32-bit vendor HALs on a 64-bit-only system.

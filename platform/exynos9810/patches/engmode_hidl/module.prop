@@ -1,0 +1,4 @@
+id=exynos9810_engmode_hidl
+name=Exynos9810 Engmode HIDL client
+author=UN1CA Exynos9810
+description=Uses the HIDL engmode client, as the 9810 vendor only ships engmode@1.0. The AIDL client waits 5 seconds for a missing HAL on every EngineeringMode call (lock screen settings, developer options).
