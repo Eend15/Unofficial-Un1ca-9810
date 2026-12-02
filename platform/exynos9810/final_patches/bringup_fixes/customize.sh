@@ -198,3 +198,11 @@ if [ -f "$BIXBY_CONTEXTS" ] && ! grep -q '^persist.sys.unica.bixby_action ' "$BI
     printf '%s\n' 'persist.sys.unica.bixby_action u:object_r:system_prop:s0 exact uint' >> "$BIXBY_CONTEXTS"
 fi
 unset BIXBY_CONTEXTS
+
+# Patch Android 17 libhwui.so F_ADD_SEALS (0x16 -> 0x06) for Linux 4.9 (no F_SEAL_FUTURE_WRITE),
+# fixing Bitmap.nativeWriteToParcel crashes in BiometricPrompt / Google & Samsung account sign-in
+if [ -f "$WORK_DIR/system/system/lib64/libhwui.so" ]; then
+    LOG_STEP_IN "- Patching libhwui.so memfd seal flags for Kernel 4.9"
+    python3 "$MODPATH/patch_libhwui_seal.py" "$WORK_DIR/system/system/lib64/libhwui.so"         || ABORT "Failed to patch libhwui.so F_SEAL_FUTURE_WRITE"
+    LOG_STEP_OUT
+fi
