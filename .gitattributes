@@ -39,3 +39,5 @@ target/t2s/patches/variants/vendor/** binary
 *-dtb binary
 platform/exynos9810/installer/update-binary binary
 platform/exynos9810/installer/repartition/sgdisk binary
+platform/exynos9810/blobs/** binary
+platform/exynos9810/prebuilt/*.zip binary

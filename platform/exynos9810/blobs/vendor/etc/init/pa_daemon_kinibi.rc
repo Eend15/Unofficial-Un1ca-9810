@@ -1,0 +1,17 @@
+# Process Authenticator startup
+service proca /vendor/bin/vendor.samsung.hardware.security.proca@2.0-service
+    class early_hal
+    user system
+    group system
+    disabled
+    # The 9810 Kinibi TEE has no PROCA session for this daemon ("Can't open
+    # session"); it exits right away and init restarted it every 5 s forever.
+    # Try once per boot instead.
+    oneshot
+
+on property:sys.mobicoredaemon.enable=true
+    start proca
+
+on late-fs
+    wait_for_prop vendor.sys.mobicoredaemon.enable true
+    start proca

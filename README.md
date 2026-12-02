@@ -24,7 +24,7 @@ The UN1CA build system downloads and extracts the Samsung firmware, applies the 
 This is an unofficial port. It is not affiliated with Samsung or with the upstream UN1CA maintainers.
 
 > [!WARNING]
-> **Work in progress.** One UI 9 on Exynos 9810 is still being brought up. Expect bugs and check [Status](#status) before flashing.
+> **Work in progress.** One UI 9 on Exynos 9810 is still being brought up. Expect bugs.
 
 # Supported devices
 | Device | Codename | Models |
@@ -61,24 +61,13 @@ This is an unofficial port. It is not affiliated with Samsung or with the upstre
 - **KernelSU Next** manager preinstalled
 - Rear fingerprint sensor with the S9 enrollment screens and swipe enrollment
 - Face unlock and iris scanner from the stock firmware, Intelligent Scan
+- Bluetooth, including audio
 - Power + Volume down screenshot, correct device names (Galaxy S9 / S9+ / Note9)
 - Camera with the S9 single and S9+/Note9 dual camera setups
 - Smooth app switching: fix for the One UI Home recents freeze on fast app switching
 - Fast lock screen and developer settings (no 5 second engineering-mode wait)
 - NFC and contactless payments settings
 - 60 Hz panel handled correctly (no broken 120 Hz option)
-
-# Status
-| Area | State |
-|---|---|
-| Boot, display, touch, Wi-Fi | ✅ Working |
-| Camera | ✅ Working |
-| Face unlock, iris scanner | ✅ Working |
-| Fingerprint | 🚧 Working, swipe enrollment being finished |
-| NFC | ✅ Service and settings working, tag/payment test pending |
-| Adaptive colour tone, outdoor mode | ✅ Working |
-| Bluetooth | ⚠️ Scan and pairing work, **audio (A2DP) is not working yet** |
-| Mobile data, calls | ❓ Not verified yet |
 
 Report bugs in the [Telegram group](https://t.me/+sE1dIX31j5w1OWRk) or as a [GitHub issue](https://github.com/Eend15/Unofficial-Un1ca-9810/issues), with a logcat if you can.
 
@@ -102,25 +91,16 @@ The first build also compiles the project's own tools (apktool, android-tools, e
 git clone --recurse-submodules -b Seventeen https://github.com/Eend15/Unofficial-Un1ca-9810.git
 cd Unofficial-Un1ca-9810
 ```
+Everything needed is in the clone, including the Exynos 9810 vendor blobs (`platform/exynos9810/blobs`) and the DS-ACK kernels (`platform/exynos9810/prebuilt`), so the download is a few GB.
 
-### 3. Add the device files that are not in git
-Two folders are too large for git and must be added by hand before building:
-
-| Path | Contents |
-|---|---|
-| `platform/exynos9810/blobs/` | Exynos 9810 vendor, device and runtime blobs (about 1.8 GB) |
-| `platform/exynos9810/prebuilt/` | DS-ACK V1.14 kernel zips, see [`prebuilt/README.md`](platform/exynos9810/prebuilt/README.md) for names and SHA-256 sums |
-
-Ask in the [Telegram group](https://t.me/+sE1dIX31j5w1OWRk) for the current blobs package. Both folders are ignored by git, so they stay in place when you pull updates.
-
-### 4. Firmware
+### 3. Firmware
 The build **downloads and extracts the firmware itself** from Samsung's servers:
 - Base: Galaxy S24 FE `SM-S721B/EUX` and Galaxy S24+ `SM-S926B/EUX`
 - Device: `SM-G960F`, `SM-G965F` or `SM-N960F` (`PHN`)
 
 To use your own copies instead, put the **extracted** firmware in `out/fw/` (for example `out/fw/SM-S721B_EUX`, `out/fw/SM-G965F_PHN`), each with an `.extracted` marker. A firmware zip alone is not enough.
 
-### 5. Build the ROM
+### 4. Build the ROM
 Choose your device, then build the flashable zip:
 ```bash
 # Galaxy S9

@@ -1,0 +1,37 @@
+####################################
+# from generate-common-build-props
+# These properties identify this partition image.
+####################################
+ro.odm.product.cpu.abilist=arm64-v8a
+ro.odm.product.cpu.abilist32=
+ro.odm.product.cpu.abilist64=arm64-v8a
+ro.odm.build.date=Tue Jan 30 16:58:21 +07 2024
+ro.odm.build.date.utc=1706608701
+ro.odm.build.id=TP1A.220624.014
+ro.odm.build.tags=release-keys
+ro.odm.build.type=user
+ro.odm.build.version.release=13
+ro.odm.build.version.release_or_codename=13
+ro.odm.build.version.sdk=33
+####################################
+# from variable ADDITIONAL_ODM_PROPERTIES
+####################################
+ro.vendor.qti.va_odm.support=1
+####################################
+# from variable PRODUCT_ODM_PROPERTIES
+####################################
+# Auto-added by post_process_props.py
+persist.sys.usb.config=mtp,adb
+# end of file
+
+ro.security.cass.feature=0
+ro.security.vaultkeeper.feature=0
+ro.security.vaultkeeper.native=0
+ro.config.tima=0
+ro.product.odm.brand=samsung
+ro.product.odm.manufacturer=samsung
+ro.product.odm.device=r0s
+ro.product.odm.model=SM-S901B
+ro.product.odm.name=r0sxxx
+ro.odm.build.fingerprint=samsung/r0sxxx/r0s:12/SP1A.210812.016/S901BXXSOGZH3:user/release-keys
+ro.odm.build.version.incremental=S901BXXSOGZH3

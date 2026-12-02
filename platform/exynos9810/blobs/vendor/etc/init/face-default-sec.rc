@@ -1,0 +1,8 @@
+service sec-biometrics-face-aidl /vendor/bin/hw/vendor.samsung.hardware.biometrics.face-service
+    class hal
+    user system
+    group system input uhid
+    # Exynos9810 uses the Samsung HIDL 2.0 face provider. Keep the modern
+    # daemon available for binary dependencies, but never auto-start it:
+    # both face daemons try to own the same camera and recognition engine.
+    disabled

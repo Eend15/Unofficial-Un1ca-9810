@@ -13,6 +13,8 @@ for p in vendor odm; do
     cp -a "$META/fs_config-$p" "$WORK_DIR/configs/fs_config-$p"
     cp -a "$META/file_context-$p" "$WORK_DIR/configs/file_context-$p"
 done
+# git does not keep empty directories
+mkdir -p "$WORK_DIR/vendor/etc/init/hw" "$WORK_DIR/odm/etc/selinux"
 LOG_STEP_OUT
 
 if [[ "$TARGET_CODENAME" != "star2lte" ]]; then
