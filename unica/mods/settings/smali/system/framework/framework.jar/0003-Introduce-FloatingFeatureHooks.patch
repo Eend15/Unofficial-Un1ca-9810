@@ -142,7 +142,7 @@ new file mode 100644
 index 000000000..c8afba570
 --- /dev/null
 +++ b/smali_classes6/io/mesalabs/unica/FloatingFeatureHooks.smali
-@@ -0,0 +1,394 @@
+@@ -0,0 +1,386 @@
 +.class public final Lio/mesalabs/unica/FloatingFeatureHooks;
 +.super Ljava/lang/Object;
 +.source "FloatingFeatureHooks.java"
@@ -286,14 +286,6 @@ index 000000000..c8afba570
 +    invoke-virtual {v1, v0, v3}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 +
 +    :cond_1
-+    const-string v0, "SEC_FLOATING_FEATURE_LCD_CONFIG_AOD_FULLSCREEN"
-+
-+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-+
-+    move-result-object v1
-+
-+    invoke-virtual {v2, v0, v1}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-+
 +    return-void
 +.end method
 +
