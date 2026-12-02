@@ -15,20 +15,21 @@ index c2934c1..9ef412c 100644
      const-string/jumbo v0, "ultrasonic"
  
 diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFingerprintEnrollClient.smali b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFingerprintEnrollClient.smali
-index 92e66dd..eec820c 100644
+index 92e66dd..c7e0076 100644
 --- a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFingerprintEnrollClient.smali
 +++ b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/SemFingerprintEnrollClient.smali
-@@ -1119,10 +1119,17 @@
+@@ -1119,16 +1119,23 @@
  
      const/4 v9, 0x0
  
 -    const/4 v11, 0x0
--
++    move/from16 v12, p1
+ 
      const/4 v13, 0x0
  
 +    const/16 v11, 0x12
 +
-+    if-ne p1, v11, :un1ca_not_swipe_enroll
++    if-ne v12, v11, :un1ca_not_swipe_enroll
 +
 +    const/4 v13, 0x1
 +
@@ -38,6 +39,12 @@ index 92e66dd..eec820c 100644
      const/4 v14, 0x0
  
      const/4 v15, 0x0
+ 
+-    move/from16 v12, p1
+-
+     invoke-direct/range {v2 .. v15}, Lcom/android/server/biometrics/sensors/fingerprint/SemFpBaseRequestClient;-><init>(Landroid/content/Context;Lcom/android/server/biometrics/log/BiometricContext;Ljava/util/function/Supplier;Landroid/os/IBinder;Lcom/android/server/biometrics/sensors/ClientMonitorCallbackConverter;IILjava/lang/String;ZII[B[B)V
+ 
+     invoke-virtual {v2}, Lcom/android/server/biometrics/sensors/fingerprint/SemFpBaseRequestClient;->startWithoutScheduler()I
 diff --git a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/Sensor.smali b/smali/com/android/server/biometrics/sensors/fingerprint/aidl/Sensor.smali
 index 759de7c..32e2e4f 100644
 --- a/smali/com/android/server/biometrics/sensors/fingerprint/aidl/Sensor.smali
