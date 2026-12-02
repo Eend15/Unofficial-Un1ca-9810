@@ -1,0 +1,55 @@
+diff --git a/smali/com/samsung/android/motionphoto/utils/v2/video/transcoding/VideoTrackTranscoder.smali b/smali/com/samsung/android/motionphoto/utils/v2/video/transcoding/VideoTrackTranscoder.smali
+index af200be..3cf04c0 100644
+--- a/smali/com/samsung/android/motionphoto/utils/v2/video/transcoding/VideoTrackTranscoder.smali
++++ b/smali/com/samsung/android/motionphoto/utils/v2/video/transcoding/VideoTrackTranscoder.smali
+@@ -2309,7 +2309,7 @@
+ 
+     const-string p1, "color-format"
+ 
+-    const v1, 0x7f420888
++    const v1, 0x7f000789
+ 
+     invoke-virtual {v0, p1, v1}, Landroid/media/MediaFormat;->setInteger(Ljava/lang/String;I)V
+ 
+diff --git a/smali/com/samsung/android/motionphoto/utils/v2/video/transition/renderer/TransitionEncoder.smali b/smali/com/samsung/android/motionphoto/utils/v2/video/transition/renderer/TransitionEncoder.smali
+index eeadf0d..7f882cc 100644
+--- a/smali/com/samsung/android/motionphoto/utils/v2/video/transition/renderer/TransitionEncoder.smali
++++ b/smali/com/samsung/android/motionphoto/utils/v2/video/transition/renderer/TransitionEncoder.smali
+@@ -139,7 +139,7 @@
+ 
+     const-string v1, "color-format"
+ 
+-    const v2, 0x7f420888
++    const v2, 0x7f000789
+ 
+     invoke-virtual {v0, v1, v2}, Landroid/media/MediaFormat;->setInteger(Ljava/lang/String;I)V
+ 
+diff --git a/smali/com/samsung/android/sum/core/filter/EncoderFilter.smali b/smali/com/samsung/android/sum/core/filter/EncoderFilter.smali
+index e40afb8..da6665f 100644
+--- a/smali/com/samsung/android/sum/core/filter/EncoderFilter.smali
++++ b/smali/com/samsung/android/sum/core/filter/EncoderFilter.smali
+@@ -1935,7 +1935,7 @@
+     invoke-virtual {v2, v5, v4}, Landroid/media/MediaFormat;->setInteger(Ljava/lang/String;I)V
+ 
+     :cond_12
+-    const v4, 0x7f420888
++    const v4, 0x7f000789
+ 
+     invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+ 
+@@ -1953,6 +1953,15 @@
+ 
+     move-result v4
+ 
++    const v5, 0x7f420888
++
++    if-ne v4, v5, :cond_cf_keep
++
++    const v4, 0x7f000789
++
++    :cond_cf_keep
++    move-object/from16 v5, v24
++
+     invoke-virtual {v2, v5, v4}, Landroid/media/MediaFormat;->setInteger(Ljava/lang/String;I)V
+ 
+     invoke-virtual {v1, v9}, Lcom/samsung/android/sum/core/message/Message;->get(Ljava/lang/String;)Ljava/lang/Object;

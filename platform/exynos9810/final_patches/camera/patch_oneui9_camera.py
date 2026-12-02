@@ -463,8 +463,71 @@ def main(dec: Path) -> None:
         assert n3 == 1, "t8/k.d(Z) pattern not found"
         tk.write_text(s2, encoding="utf-8")
 
+    # 19. MotionPhoto SURFACE mode (since CamDeviceImpl.n0 skips preview-cb ImageReader)
+    mp_mgr = dec / "smali_classes2/o8/r.smali"
+    s_mp = mp_mgr.read_text(encoding="utf-8")
+    mp_pat = re.compile(
+        r"(?ms)(\.method public final w\(\)Lq8/a;.*?)"
+        r"sget-object p0, Lq8/a;->PREVIEW_CALLBACK:Lq8/a;"
+        r"(.*?^\.end method)"
+    )
+    if mp_pat.search(s_mp):
+        s_mp, n_mp = mp_pat.subn(
+            r"\1sget-object p0, Lq8/a;->SURFACE:Lq8/a;\2",
+            s_mp,
+            count=1,
+        )
+        assert n_mp == 1, "o8/r.w() PREVIEW_CALLBACK not found"
+        mp_mgr.write_text(s_mp, encoding="utf-8")
+
+    # 20. AutoBeautyPhotoMaker -> mPreviewUpdateByHal = TRUE so SECOND_EXTRA_PREVIEW_SURFACE (MotionPhoto) is fed by Camera HAL directly
+    abm_mp = dec / "smali_classes2/com/samsung/android/camera/core2/maker/AutoBeautyPhotoMaker.smali"
+    s_abm = abm_mp.read_text(encoding="utf-8")
+    old_abm = "    sget-object p1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;\n\n    iput-object p1, p0, Lcom/samsung/android/camera/core2/maker/MakerBase;->mPreviewUpdateByHal:Ljava/lang/Boolean;"
+    new_abm = "    sget-object p1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;\n\n    iput-object p1, p0, Lcom/samsung/android/camera/core2/maker/MakerBase;->mPreviewUpdateByHal:Ljava/lang/Boolean;"
+    if old_abm in s_abm:
+        assert s_abm.count(old_abm) == 1
+        abm_mp.write_text(s_abm.replace(old_abm, new_abm, 1), encoding="utf-8")
+
     print("PASS: All Exynos9810 One UI 9.0 SamsungCamera.apk patches applied")
 
+
+
+    # 21. ProcessingPhotoMakerBase.initializeMaker & releaseMaker -> always init/release PictureProcessorManager
+    #     Even when CamCapability.r() is false on Exynos9810, SingleBokehPhotoMaker uses SINGLE_PROCESS
+    #     (ImmediateProcessor + mImmediateProcessCallback); skipping init caused 10s timeout -> CameraError -10.
+    ppmb = dec / "smali_classes2/com/samsung/android/camera/core2/maker/ProcessingPhotoMakerBase.smali"
+    if ppmb.is_file():
+        t = ppmb.read_text()
+        old_init = """    invoke-virtual {p1}, Lcom/samsung/android/camera/core2/CamCapability;->r()Ljava/lang/Boolean;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    invoke-static {}, Lcom/samsung/android/camera/core2/processor/PictureProcessorManager;->getInstance()Lcom/samsung/android/camera/core2/processor/ProcessorManagerInterface;"""
+        new_init = """    invoke-static {}, Lcom/samsung/android/camera/core2/processor/PictureProcessorManager;->getInstance()Lcom/samsung/android/camera/core2/processor/ProcessorManagerInterface;"""
+        old_rel = """    invoke-virtual {p1}, Lcom/samsung/android/camera/core2/CamCapability;->r()Ljava/lang/Boolean;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    invoke-static {}, Lcom/samsung/android/camera/core2/processor/PictureProcessorManager;->getInstance()Lcom/samsung/android/camera/core2/processor/ProcessorManagerInterface;"""
+        new_rel = """    invoke-static {}, Lcom/samsung/android/camera/core2/processor/PictureProcessorManager;->getInstance()Lcom/samsung/android/camera/core2/processor/ProcessorManagerInterface;"""
+        assert old_init in t, "ProcessingPhotoMakerBase.initializeMaker pattern not found"
+        assert old_rel in t, "ProcessingPhotoMakerBase.releaseMaker pattern not found"
+        t = t.replace(old_init, new_init, 1).replace(old_rel, new_rel, 1)
+        ppmb.write_text(t)
+        print("  [21] ProcessingPhotoMakerBase -> always init/release PictureProcessorManager (fixes Portrait capture)")
 
 if __name__ == "__main__":
     main(Path(sys.argv[1]))
