@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">ಹೋಮ್ ಬಟನ್ ಮೂಲಕ ಅನ್‍ಲಾಕ್ ಮಾಡಿ</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">ನಿಮ್ಮ ಫೋನ್ ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಸ್ಕ್ರೀನ್ ಆಫ್ ಆಗಿರುವಾಗ ಹೋಮ್ ಬಟನ್ ಅನ್ನು ಬಲವಾಗಿ ಒತ್ತಿರಿ.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">ಹಾರ್ಡ್ ಪ್ರೆಸ್ ಹೋಮ್ ಬಟನ್ ಆಫ್ ಆಗಿರುವಾಗ ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="navigationbar_pressure_test_in_smart_view">ಸ್ಕ್ರೀನ್ ಮಿರರಿಂಗ್ ಬಳಸುತ್ತಿರುವಾಗ ಒತ್ತಡವನ್ನು ಪರೀಕ್ಷಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">ಒಂದು ಕೈ ಮೋಡ್‌ನಲ್ಲಿ ಒತ್ತಡ ಪರೀಕ್ಷೆ ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">ಮಲ್ಟಿ ವಿಂಡೋ ವೀಕ್ಷಣೆಯಲ್ಲಿ ಒತ್ತಡ ಪರೀಕ್ಷೆ ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI ಸಂಪರ್ಕಗೊಂಡಿರುವಾಗ ಒತ್ತಡ ಪರೀಕ್ಷಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="navigationbar_pressure_test_guide">ಒತ್ತಡ ಸಂವೇದನೆಯನ್ನು ಪರೀಕ್ಷಿಸಲು ಹೋಮ್ ಬಟನ್ ಬಲವಾಗಿ ಒತ್ತಿರಿ.</string>
+    <string name="navigationbar_pressure_test">ಒತ್ತಡ ಪರೀಕ್ಷೆ</string>
+    <string name="navigationbar_pressure_sensitivity_title">ಹೋಮ್ ಬಟನ್ ಅನ್ನು ಬಲವಾಗಿ ಒತ್ತಿ</string>
+    <string name="navigationbar_pressure_sensitivity_summary">ಹೋಮ್ ಬಟನ್ ಬಲವಾಗಿ ಒತ್ತಲು ಅಗತ್ಯವಿರುವ ಒತ್ತಡದ ಮೊತ್ತವನ್ನು ಸರಿಹೊಂದಿಸಿ.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">ಒತ್ತಡ ಹಂತ: %2$d ರಲ್ಲಿ %1$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">ಸಾಮಾನ್ಯಕ್ಕಿಂತ ಹೆಚ್ಚು ಬಲವಾಗಿ ಒತ್ತುವ ಮೂಲಕ ಅದು ಅಡಗಿಕೊಂಡಿರುವಾಗ ಹೋಮ್ ಬಟನ್ ಬಳಸಿ.</string>
+    <string name="navigationbar_pressure_low">ಲೈಟರ್</string>
+    <string name="navigationbar_pressure_high">ಪ್ರಬಲ</string>
+    <string name="navigationbar_exit_pressure_test">ಪರಿಕ್ಷೆ ನಿರ್ಗಮಿಸಿ</string>
+</resources>

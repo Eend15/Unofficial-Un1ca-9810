@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Озодкунӣ бо тугмаи Асосӣ</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Барои телефонро озод кардан, ҳангоми хомӯш будани экран тугмаи Асосиро сахт пахш кунед.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Ҳангоми хомӯш будани Пахши сахти тугмаи Асосӣ дастнорас аст</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Чен кардани фишор ҳангоми истифода бурдани Инъикоси экран ғайриимкон аст.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Чен кардани фишор дар реҷаи Истифодаи якдаста ғайриимкон аст.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Чен кардани фишор дар намуди Серравзана ғайриимкон аст.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Чен кардани фишор ҳангоми пайваст бурдани HDMI ғайриимкон аст.</string>
+    <string name="navigationbar_pressure_test_guide">Барои ҳассосии фишорро тафтиш кардан, тугмаи Асосиро сахт пахш кунед.</string>
+    <string name="navigationbar_pressure_test">Санҷиши фишор</string>
+    <string name="navigationbar_pressure_sensitivity_title">Пахши сахти тугмаи Асосӣ</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Ҷӯр кардани миқдори фишори барои тугмаи Асосиро сахт пахш кардан лозим буда.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Сатҳи фишор: %1$d аз %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Ҳангоми пинҳон будани тугмаи Асосӣ, барои онро истифода бурдан, сахттар пахш кунед.</string>
+    <string name="navigationbar_pressure_low">Сусттар</string>
+    <string name="navigationbar_pressure_high">Сахттар</string>
+    <string name="navigationbar_exit_pressure_test">Баромад аз санҷиш</string>
+</resources>

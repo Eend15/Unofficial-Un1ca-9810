@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">මුල් බොත්තම සමග අගුළු හරින්න</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">ඔබේ දුරකථනය අගුළු හැරීමට තිරය ක්‍රියා විරහිත අතරේ මුල් බොත්තම තදින් ඔබන්න.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">මුල් බොත්තම තදින් එබීම ක්‍රියා විරහිත අතරේ නොමැත</string>
+    <string name="navigationbar_pressure_test_in_smart_view">තිරය දර්පණය භාවිතා කරන අතරේ පීඩනය පරීක්ෂා කළ නොහැක.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">තනි-අත් ප්‍රකාරයේ පීඩනය පරීක්ෂා කළ නොහැක.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">බහු කවුළු දසුනෙහි පීඩනය පරීක්ෂා කළ නොහැක.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI සම්බන්ධිත අතරේ පීඩනය පරීක්ෂා කළ නොහැක.</string>
+    <string name="navigationbar_pressure_test_guide">පීඩන සංවේදීතාව පරීක්ෂා කිරීමට මුල් බොත්තම දැඩිව ඔබන්න.</string>
+    <string name="navigationbar_pressure_test">පීඩන පරීක්ෂාව</string>
+    <string name="navigationbar_pressure_sensitivity_title">මුල් බොත්තම තදට ඔබන්න</string>
+    <string name="navigationbar_pressure_sensitivity_summary">මුල් බොත්තම දැඩිව එබීමට අවශ්‍ය පීඩන ප්‍රමාණය සීරුමාරු කරන්න.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">පීඩන මට්ටම: %2$dන් %1$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">සාමාන්‍ය ප්‍රමාණයට වඩා තදින් ඔබා සඟවා ඇති අතරේ මුල් බොත්තම භාවිතා කරන්න.</string>
+    <string name="navigationbar_pressure_low">සැහැල්ලුම</string>
+    <string name="navigationbar_pressure_high">ශක්තිමත්</string>
+    <string name="navigationbar_exit_pressure_test">පරීක්ෂණයෙන් පිට වන්න</string>
+</resources>

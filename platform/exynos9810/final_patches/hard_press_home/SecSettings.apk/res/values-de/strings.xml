@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Mit Home-Taste entsperren</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Home-Taste bei ausgeschaltetem Bildschirm stark drücken, um Ihr Telefon zu entsperren.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Nicht verfügbar, wenn „Home-Taste stark drücken“ ausgeschaltet ist</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Druck kann während der Verwendung der Bildschirmspiegelung nicht getestet werden.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Druck kann im einhändigen Modus nicht getestet werden.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Druck kann in der Multi Window-Ansicht nicht getestet werden.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Druck kann bei einer HDMI-Verbindung nicht getestet werden.</string>
+    <string name="navigationbar_pressure_test_guide">Drücken Sie die Home-Taste stark, um die Druckempfindlichkeit zu testen.</string>
+    <string name="navigationbar_pressure_test">Drucktest</string>
+    <string name="navigationbar_pressure_sensitivity_title">Home-Taste stark drücken</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Die Druckempfindlichkeit der Home-Taste anpassen.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Druckstufe: %1$d von %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Verwenden Sie die Home-Taste, während sie ausgeblendet ist, indem Sie sie stärker als normal drücken.</string>
+    <string name="navigationbar_pressure_low">Leichter</string>
+    <string name="navigationbar_pressure_high">Stärker</string>
+    <string name="navigationbar_exit_pressure_test">Test beenden</string>
+</resources>

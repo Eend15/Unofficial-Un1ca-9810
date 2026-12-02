@@ -1,0 +1,83 @@
+diff --git a/smali/com/android/server/am/ActiveServices.smali b/smali/com/android/server/am/ActiveServices.smali
+index a75023f..295b15e 100644
+--- a/smali/com/android/server/am/ActiveServices.smali
++++ b/smali/com/android/server/am/ActiveServices.smali
+@@ -16174,6 +16174,10 @@
+ 
+     iget-object v3, v2, Lcom/android/server/am/ServiceRecord;->serviceInfo:Landroid/content/pm/ServiceInfo;
+ 
++    invoke-static {v3}, Lcom/android/server/am/UnicaSandboxFix;->fix(Landroid/content/pm/ServiceInfo;)Landroid/content/pm/ServiceInfo;
++
++    move-result-object v3
++
+     iget v4, v7, Lcom/android/server/am/psc/ProcessRecordInternal;->mRepProcState:I
+ 
+     invoke-interface {v0, v2, v3, v14, v4}, Landroid/app/IApplicationThread;->scheduleCreateService(Landroid/os/IBinder;Landroid/content/pm/ServiceInfo;Landroid/content/res/CompatibilityInfo;I)V
+diff --git a/smali/com/android/server/am/ProcessList.smali b/smali/com/android/server/am/ProcessList.smali
+index c0329a5..dfcfad5 100644
+--- a/smali/com/android/server/am/ProcessList.smali
++++ b/smali/com/android/server/am/ProcessList.smali
+@@ -14488,7 +14488,7 @@
+     move/from16 v18, v1
+ 
+     :goto_19
+-    if-eqz v18, :cond_1f
++    goto :cond_1f
+ 
+     move-object v4, v3
+ 
+@@ -14666,6 +14666,8 @@
+ 
+     move/from16 v17, p6
+ 
++    and-int/lit8 v17, v17, -0x9
++
+     move-object/from16 v11, p8
+ 
+     move-object/from16 v12, p9
+diff --git a/smali/com/android/server/am/UnicaSandboxFix.smali b/smali/com/android/server/am/UnicaSandboxFix.smali
+new file mode 100644
+index 0000000..486c3b0
+--- /dev/null
++++ b/smali/com/android/server/am/UnicaSandboxFix.smali
+@@ -0,0 +1,40 @@
++.class public final Lcom/android/server/am/UnicaSandboxFix;
++.super Ljava/lang/Object;
++.source "UnicaSandboxFix.java"
++
++
++# direct methods
++.method public static fix(Landroid/content/pm/ServiceInfo;)Landroid/content/pm/ServiceInfo;
++    .locals 4
++
++    if-eqz p0, :cond_0
++
++    iget-object v0, p0, Landroid/content/pm/ServiceInfo;->name:Ljava/lang/String;
++
++    if-eqz v0, :cond_0
++
++    const-string v1, "NativeOnlySandboxedProcessService"
++
++    invoke-virtual {v0, v1}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_0
++
++    new-instance v3, Landroid/content/pm/ServiceInfo;
++
++    invoke-direct {v3, p0}, Landroid/content/pm/ServiceInfo;-><init>(Landroid/content/pm/ServiceInfo;)V
++
++    const-string v2, "SandboxedProcessService"
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
++
++    move-result-object v0
++
++    iput-object v0, v3, Landroid/content/pm/ServiceInfo;->name:Ljava/lang/String;
++
++    return-object v3
++
++    :cond_0
++    return-object p0
++.end method

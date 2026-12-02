@@ -1,0 +1,28 @@
+# Hard press Home button: apply the Settings choices to the sec_ts touch IC.
+# Settings mirrors Settings.Global navigationbar_force_touch_enable / navigationbar_pressure_user_level
+# into these props; the pressure test screen toggles sys.unica.pressure_test.
+# pressure_enable caller IDs: 3 = Settings on, 2 = Settings off.
+
+on property:persist.sys.unica.pressure_level=*
+    write /sys/class/sec/tsp/cmd set_pressure_user_level,${persist.sys.unica.pressure_level}
+
+on property:persist.sys.unica.pressure_enable=1
+    write /sys/class/sec/tsp/pressure_enable 3
+
+on property:persist.sys.unica.pressure_enable=0
+    write /sys/class/sec/tsp/pressure_enable 2
+
+on property:sys.unica.pressure_test=1
+    write /sys/class/sec/tsp/cmd set_pressure_setting_mode_enable,1
+
+on property:sys.unica.pressure_test=0
+    write /sys/class/sec/tsp/cmd set_pressure_setting_mode_enable,0
+
+# The vendor boot defaults (level 3, enabled) run after persistent props are loaded,
+# so re-apply the saved choice once boot completes.
+on property:sys.boot_completed=1 && property:persist.sys.unica.pressure_enable=1
+    write /sys/class/sec/tsp/cmd set_pressure_user_level,${persist.sys.unica.pressure_level}
+    write /sys/class/sec/tsp/pressure_enable 3
+
+on property:sys.boot_completed=1 && property:persist.sys.unica.pressure_enable=0
+    write /sys/class/sec/tsp/pressure_enable 2

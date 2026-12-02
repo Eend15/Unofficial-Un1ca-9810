@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Opna með heimahnappi</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Ýta skal á heimatakkann þegar slökkt er á skjánum til að taka símann úr lás.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Ekki í boði þegar heimahnappur er óvirkur</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Ekki er hægt að prófa þrýsting þegar skjáspeglun er í notkun.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Ekki er hægt að prófa þrýsting í stillingu með annarri hendi.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Ekki er hægt að prófa þrýsting í mörgum gluggum.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Ekki er hægt að prófa þrýsting þegar HDMI er tengt.</string>
+    <string name="navigationbar_pressure_test_guide">Ýttu á heimahnappinn til að prófa þrýstinæmið.</string>
+    <string name="navigationbar_pressure_test">Þrýstingsprófun</string>
+    <string name="navigationbar_pressure_sensitivity_title">Ýttu á heimahnappinn</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Stilla þrýstinginn sem þarf til að ýta á heimahnappinn.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Þrýstingsstig: %1$d af %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Notaðu heimahnappinn þegar hann er falinn með því að ýta á hann fastar en venjulega.</string>
+    <string name="navigationbar_pressure_low">Minni</string>
+    <string name="navigationbar_pressure_high">Meiri</string>
+    <string name="navigationbar_exit_pressure_test">Hætta í prófun</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">ഹോം ബട്ടൺ ഉപയോഗിച്ച് അൺലോക്ക് ചെയ്യുക</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">നിങ്ങളുടെ ഫോൺ അൺലോക്ക് ചെയ്യുന്നതിന് സ്ക്രീൻ ഓഫ് ചെയ്തിരിക്കുന്ന സമയത്ത് ഹോം ബട്ടൺ ദൃഢമായി അമർത്തുക.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">ഹോം ബട്ടൺ ദൃഢമായി അമർത്തുക എന്നത് ഓഫ് ചെയ്തിരിക്കുമ്പോൾ ലഭ്യമല്ല</string>
+    <string name="navigationbar_pressure_test_in_smart_view">സ്ക്രീൻ മിററിംഗ് ഉപയോഗിക്കുന്ന സമയത്ത് മർദ്ദം പരിശോധിക്കാനാവില്ല.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">ഒറ്റക്കൈ മോഡിൽ മർദ്ദം പരിശോധിക്കാനാവില്ല.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">മൾട്ടി വിൻഡോ കാഴ്ചയിൽ മർദ്ദം പരിശോധിക്കാനാവില്ല.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI ബന്ധിപ്പിച്ചിരിക്കുന്ന സമയത്ത് മർദ്ദം പരിശോധിക്കാനാവില്ല.</string>
+    <string name="navigationbar_pressure_test_guide">മർദ്ദ സെൻസിറ്റീവിറ്റി പരിശോധിക്കുന്നതിന് ഹോം ബട്ടണിൽ ദൃഢമായി അമർത്തുക.</string>
+    <string name="navigationbar_pressure_test">മർദ്ദ പരിശോധന</string>
+    <string name="navigationbar_pressure_sensitivity_title">ഹോം ബട്ടൺ ദൃഢമായി അമർത്തുക</string>
+    <string name="navigationbar_pressure_sensitivity_summary">ഹോം ബട്ടൺ ദൃഢമായി അമർത്താൻ ആവശ്യമായ മർദ്ദത്തിന്‍റെ തോത് ക്രമപ്പെടുത്തുക.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">മർദ്ദ നില: %2$d-ൽ %1$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">ഹോം ബട്ടൺ മറയ്ക്കപ്പെട്ടിരിക്കുന്ന സമയത്ത് പതിവിലും ദൃഢമായി അമർത്തി അത് ഉപയോഗിക്കുക.</string>
+    <string name="navigationbar_pressure_low">മൃദുവായി</string>
+    <string name="navigationbar_pressure_high">ശക്തമായി</string>
+    <string name="navigationbar_exit_pressure_test">ടെസ്റ്റ് നിർത്തുക</string>
+</resources>

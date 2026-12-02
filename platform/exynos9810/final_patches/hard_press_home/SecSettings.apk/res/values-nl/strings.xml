@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Ontgrendelen met knop Start</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Druk hard op de Starttoets om uw telefoon te ontgrendelen terwijl het scherm is uitgeschakeld.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Niet beschikbaar als Druk hard op Startknop is uitgeschakeld</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Kan druk niet testen als Scherm spiegelen wordt gebruikt.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Kan druk niet testen in Bediening met één hand.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Kan druk niet testen in Multi window-weergave.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Kan druk niet testen als HDMI is aangesloten.</string>
+    <string name="navigationbar_pressure_test_guide">Druk hard op de knop Start om drukgevoeligheid te testen.</string>
+    <string name="navigationbar_pressure_test">Druktest</string>
+    <string name="navigationbar_pressure_sensitivity_title">Druk hard op Startknop</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Pas de hoeveelheid druk aan die nodig is om hard op de knop Start te drukken.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Drukniveau: %1$d van %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Gebruik de knop Start terwijl deze is verborgen door harder te drukken dan gebruikelijk.</string>
+    <string name="navigationbar_pressure_low">Lichter</string>
+    <string name="navigationbar_pressure_high">Sterker</string>
+    <string name="navigationbar_exit_pressure_test">Test afsluiten</string>
+</resources>

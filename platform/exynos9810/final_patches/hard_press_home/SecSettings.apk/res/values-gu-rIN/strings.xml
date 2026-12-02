@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">હોમ બટન સાથે અનલૉક કરો</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">સ્ક્રીન બંધ હોય ત્યારે તમારા ફોનને અનલૉક કરવા માટે, હોમ બટનને સખત દબાવો.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">જ્યારે હોમ બટનને સખત રીતે દબાવો બંધ કરેલ હોય ત્યારે ઉપલબ્ધ નથી</string>
+    <string name="navigationbar_pressure_test_in_smart_view">સ્ક્રીન મિરરિંગનો ઉપયોગ કરતી વખતે દબાણનું પરીક્ષણ કરી શકાતું નથી.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">એક-હાથે મોડમાં દબાણનું પરીક્ષણ કરી શકાતું નથી.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">મલ્ટિ વિન્ડો વ્યૂમાં દબાણનું પરીક્ષણ કરી શકાતું નથી.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">જ્યારે HDMI જોડાયેલ હોય ત્યારે દબાણનું પરીક્ષણ કરી શકતા નથી.</string>
+    <string name="navigationbar_pressure_test_guide">દબાણ સંવેદનશીલતાનું પરીક્ષણ કરવા માટે હોમ બટન સખત દબાવો.</string>
+    <string name="navigationbar_pressure_test">દબાણ પરીક્ષણ</string>
+    <string name="navigationbar_pressure_sensitivity_title">હોમ બટનને સખત દબાવો</string>
+    <string name="navigationbar_pressure_sensitivity_summary">હોમ બટનને સખત દબાવવા માટે જરૂરી દબાણની માત્રા સંતુલિત કરો.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">દબાણ સ્તર: %2$d માંથી %1$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">હોમ બટન છુપાયેલ હોય ત્યારે તેનો કાયમ કરતા સખત દબાવીને ઉપયોગ કરો.</string>
+    <string name="navigationbar_pressure_low">લાઇટર</string>
+    <string name="navigationbar_pressure_high">મજબૂત</string>
+    <string name="navigationbar_exit_pressure_test">પરીક્ષણથી બહાર નીકળો</string>
+</resources>

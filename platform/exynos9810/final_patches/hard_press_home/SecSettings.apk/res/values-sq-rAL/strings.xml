@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Zhblloko me butonin Bazë</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Shtyp direkt Butonin Bazë kur ekrani është i fikur, për ta zhbllokuar telefonin.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Nuk mund të përdoret, kur është fikur Shtypja mbi Butonin Bazë</string>
+    <string name="navigationbar_pressure_test_in_smart_view">S’mund ta testosh shtypjen kur po përdoret Pasqyrimi i ekranit.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">S’mund ta testosh shtypjen në Regjimin me një dorë.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">S’mund ta testosh shtypjen në pamjen Multi-window.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">S’mund ta testosh shtypjen kur është lidhur HDMI.</string>
+    <string name="navigationbar_pressure_test_guide">Shtyp mbi Butonin Bazë për të testuar ndjeshmërinë e shtypjes.</string>
+    <string name="navigationbar_pressure_test">Testi i trysnisë</string>
+    <string name="navigationbar_pressure_sensitivity_title">Shtyp mbi Butonin Bazë</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Përshtat forcën e shtypjes që dëshiron të aplikosh mbi Butonin Bazë.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Niveli i trysnisë: %1$d nga %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Përdor Butonin bazë kur është fshehur, duke shtypur më fort se zakonisht.</string>
+    <string name="navigationbar_pressure_low">Më lehtë</string>
+    <string name="navigationbar_pressure_high">Më fort</string>
+    <string name="navigationbar_exit_pressure_test">Dil nga testi</string>
+</resources>

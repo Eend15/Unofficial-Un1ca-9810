@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">ปลดล็อกด้วยปุ่มหน้าหลัก</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">กดหนักที่ปุ่มหน้าหลักขณะหน้าจอปิดอยู่เพื่อปลดล็อกโทรศัพท์</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">ไม่พร้อมใช้งานขณะที่ปิด กดหนักที่ปุ่มหน้าหลัก อยู่</string>
+    <string name="navigationbar_pressure_test_in_smart_view">ไม่สามารถทดสอบแรงกดขณะใช้งานการฉายภาพบนจอทีวี</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">ไม่สามารถทดสอบแรงกดในโหมดมือเดียว</string>
+    <string name="navigationbar_pressure_test_in_multi_window">ไม่สามารถทดสอบแรงกดในมุมมองมัลติวินโดว์</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">ไม่สามารถทดสอบความดันขณะเชื่อมต่อ HDMI ได้</string>
+    <string name="navigationbar_pressure_test_guide">กดหนักที่ปุ่มหน้าหลักเพื่อทดสอบความไวต่อแรงกด</string>
+    <string name="navigationbar_pressure_test">การทดสอบการกด</string>
+    <string name="navigationbar_pressure_sensitivity_title">กดหนักที่ปุ่มหน้าหลัก</string>
+    <string name="navigationbar_pressure_sensitivity_summary">ปรับแรงกดที่ต้องใช้สำหรับการกดแบบหนักที่ปุ่มหน้าหลัก</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">ระดับการกด: %1$d จาก %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">ใช้ปุ่มหน้าหลักขณะซ่อนอยู่ โดยการกดหนักกว่าปกติ</string>
+    <string name="navigationbar_pressure_low">กดเบาลง</string>
+    <string name="navigationbar_pressure_high">กดแรงขึ้น</string>
+    <string name="navigationbar_exit_pressure_test">ออกจากการทดสอบ</string>
+</resources>

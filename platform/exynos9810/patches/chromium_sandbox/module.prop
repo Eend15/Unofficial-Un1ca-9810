@@ -1,0 +1,4 @@
+id=chromium_sandbox
+name=Exynos 9810 Chromium Sandbox Fix
+author=Eend15
+description=Disable AppZygote and native zygote routing, map NativeOnlySandboxedProcessService to SandboxedProcessService so Chrome renderers start on kernel 4.9

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Башкы баскыч м-н кулпудан ачуу</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Телефонуңуздун кулпусу ачуу үчүн экран өчүк турганда Башкы баскычты басып кармап туруңуз.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Башкы баскычты катуу басуу өчүк турганда байкалбайт</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Экран чагылдыруусун колдонуп жатканда басымды текшерүүгө болбойт.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Бир колдуу режимде басымды сыноо мүмкүн эмес.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Көп терезелүү көрүнүшүндөгү басымды сыноо мүмкүн эмес.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI туташтырылган убакта басымды сыноо болбойт.</string>
+    <string name="navigationbar_pressure_test_guide">Сезгичтиктин басымын текшерүү үчүн Башкы баскычты катуу басыңыз.</string>
+    <string name="navigationbar_pressure_test">Басым тести</string>
+    <string name="navigationbar_pressure_sensitivity_title">Башкы баскычты катуу басуу</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Башкы баскычты катуу басууга керек болгон басымдын көлөмүн жөндөңүз.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Басым деңгээли: %2$d ичинен %1$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Башкы баскычты ал жашырылып турганда кадимкиден катуураак басуу менен колдонуңуз.</string>
+    <string name="navigationbar_pressure_low">Ачыгыраак</string>
+    <string name="navigationbar_pressure_high">Күчтүүрөөк</string>
+    <string name="navigationbar_exit_pressure_test">Тесттен чыгуу</string>
+</resources>

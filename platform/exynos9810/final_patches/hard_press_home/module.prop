@@ -1,0 +1,4 @@
+id=exynos9810_hard_press_home
+name=Hard press Home button
+author=Eend15
+description=Ports the S9 Hard press Home button and Unlock with Home button settings to One UI 9 and applies them to the touch IC.

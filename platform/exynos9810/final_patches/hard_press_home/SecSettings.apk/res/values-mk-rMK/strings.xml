@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Отклучете со копчето Дома</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Цврсто притиснете на копчето Дома додека екранот е исклучен за да го отклучите телефонот.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Не е достапно додека Цврстото притискање на копчето Дома е исклучено</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Не може да се испита притисокот додека се користи Одразување екран.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Не може да се испита притисокот во Еднорачен режим.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Не може да се испита притисокот во Прегледот за повеќе прозорци.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Не може да се испита притисокот додека е поврзан HDMI.</string>
+    <string name="navigationbar_pressure_test_guide">Цврсто притиснете го копчето Дома за да ја тестирате чувствителноста на притисокот.</string>
+    <string name="navigationbar_pressure_test">Тестирање на притисок</string>
+    <string name="navigationbar_pressure_sensitivity_title">Цврсто притис. го копчето Дома</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Прилагодете ја количината на притисок потребен за цврсто притискање на копчето Дома.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Ниво на притисок: %1$d од %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Користете го копчето Дома додека е скриено, притискајќи поцврсто од обично.</string>
+    <string name="navigationbar_pressure_low">Послабо</string>
+    <string name="navigationbar_pressure_high">Поголема</string>
+    <string name="navigationbar_exit_pressure_test">Излези од тест</string>
+</resources>

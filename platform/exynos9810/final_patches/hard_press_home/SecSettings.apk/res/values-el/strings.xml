@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Ξεκλείδωμα με κεντρικό κουμπί</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Πιέστε δυνατά το κεντρικό κουμπί ενώ η οθόνη είναι σβηστή για να ξεκλειδώσετε το τηλέφωνό σας.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Δεν είναι διαθέσιμο όσο είναι απενεργοποιημένη η λειτουργία «Δυνατό πάτημα κεντρικού κουμπιού»</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Δεν είναι δυνατή η δοκιμή πίεσης κατά τη χρήση του κατοπτρισμού οθόνης.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Δεν είναι δυνατή η δοκιμή πίεσης στη Λειτουργία με ένα χέρι.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Δεν είναι δυνατή η δοκιμή πίεσης στην προβολή Πολλών παραθύρων.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Δεν είναι δυνατή η δοκιμή πίεσης όσο είναι συνδεδεμένο το καλώδιο HDMI.</string>
+    <string name="navigationbar_pressure_test_guide">Πιέστε δυνατά το κεντρικό κουμπί για να δοκιμάσετε την ευαισθησία πίεσης.</string>
+    <string name="navigationbar_pressure_test">Δοκιμή πίεσης</string>
+    <string name="navigationbar_pressure_sensitivity_title">Δυνατό πάτημα κεντρικ. κουμπιού</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Προσαρμόστε την πίεση που απαιτείται για το δυνατό πάτημα του κεντρικού κουμπιού.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Επίπεδο πίεσης: %1$d από %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Χρησιμοποιήστε το κρυφό πλήκτρο όταν έχει γίνει απόκρυψη, πιέζοντας πιο δυνατά από ότι συνήθως.</string>
+    <string name="navigationbar_pressure_low">Πιο ελαφριά</string>
+    <string name="navigationbar_pressure_high">Πιο ισχυρή</string>
+    <string name="navigationbar_exit_pressure_test">Έξοδος από τη δοκιμή</string>
+</resources>

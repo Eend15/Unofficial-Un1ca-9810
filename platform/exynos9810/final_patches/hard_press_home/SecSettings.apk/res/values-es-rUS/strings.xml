@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Desbloquear con el botón Inicio</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Presione fuerte el botón Inicio cuando la pantalla esté apagada para desbloquear su teléfono.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">No disponible cuando está desactivada la función Presionado fuerte del botón Inicio</string>
+    <string name="navigationbar_pressure_test_in_smart_view">No es posible medir la presión mientras se usa Reproducir pantalla.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">No es posible medir la presión en el modo Operación con una mano.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">No es posible medir la presión en la vista Ventana múltiple.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">No es posible probar la presión con HDMI conectado.</string>
+    <string name="navigationbar_pressure_test_guide">Presione fuerte el botón Inicio para probar la sensibilidad de presión.</string>
+    <string name="navigationbar_pressure_test">Prueba de presión</string>
+    <string name="navigationbar_pressure_sensitivity_title">Presione fuerte el botón inicio</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Ajustar la presión necesaria para presionar fuerte el botón Inicio.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Nivel de presión: %1$d de %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Use el botón Inicio mientras esté oculto al presionar un poco más fuente que lo usual.</string>
+    <string name="navigationbar_pressure_low">Más suave</string>
+    <string name="navigationbar_pressure_high">Más fuerte</string>
+    <string name="navigationbar_exit_pressure_test">Salir de la prueba</string>
+</resources>

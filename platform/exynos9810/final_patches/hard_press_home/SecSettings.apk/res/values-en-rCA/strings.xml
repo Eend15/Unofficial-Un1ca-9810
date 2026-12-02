@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Unlock with Home button</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Hard press the Home button while the screen is off to unlock your phone.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Not available while Hard press Home button is off</string>
+    <string name="navigationbar_pressure_test_in_smart_view">"Can't test pressure while using Screen mirroring."</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">"Can't test pressure in One-handed mode."</string>
+    <string name="navigationbar_pressure_test_in_multi_window">"Can't test pressure in Multi window view."</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">"Can't test pressure while HDMI is connected."</string>
+    <string name="navigationbar_pressure_test_guide">Hard press the Home button to test pressure sensitivity.</string>
+    <string name="navigationbar_pressure_test">Pressure test</string>
+    <string name="navigationbar_pressure_sensitivity_title">Hard press the Home button</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Adjust the amount of pressure needed to hard press the Home button.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Pressure level: %1$d of %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">"Use the Home button while it's hidden by pressing harder than usual."</string>
+    <string name="navigationbar_pressure_low">Lighter</string>
+    <string name="navigationbar_pressure_high">Stronger</string>
+    <string name="navigationbar_exit_pressure_test">Exit test</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Разблак. кнопкай гал. экрана</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Каб разблакіраваць тэлефон, моцна націсніце кнопку галоўнага экрана пры выключаным экране.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Недаступна, калі выключаны моцны націск кнопкі галоўнага экрана</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Немагчыма праверыць ціск падчас выкарыстання дублявання экрана.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Немагчыма праверыць ціск у рэжыме работы адной рукой.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Немагчыма праверыць ціск у рэжыме некалькіх вокнаў.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Немагчыма праверыць ціск пры падлучаным HDMI.</string>
+    <string name="navigationbar_pressure_test_guide">Моцна націсніце кнопку галоўнага экрана, каб праверыць адчувальнасць да націскання.</string>
+    <string name="navigationbar_pressure_test">Праверка ціску</string>
+    <string name="navigationbar_pressure_sensitivity_title">Моцны націск кнопкі гал. экрана</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Наладзіць сілу ціску, якая патрабуецца для моцна націскання кнопкі галоўнага экрана.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Узровень ціску: %1$d з %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Каб выкарыстаць кнопку галоўнага экрана, калі яна схавана, націсніце мацней, чым звычайна.</string>
+    <string name="navigationbar_pressure_low">Больш светла</string>
+    <string name="navigationbar_pressure_high">Мацнейшы</string>
+    <string name="navigationbar_exit_pressure_test">Выйсці з тэставага рэжыму</string>
+</resources>

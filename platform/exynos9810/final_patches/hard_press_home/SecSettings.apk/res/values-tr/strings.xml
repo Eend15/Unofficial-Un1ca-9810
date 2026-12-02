@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Ana ekran tuşuyla kilidi aç</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Telefonunuzun kilidini açmak için ekran kapalıyken Ana ekran tuşuna sertçe basın.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Ana ekran tuşuna Sert basma seçeneği kapalıyken kullanılamaz</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Ekran yansıtma kullanılırken basınç test edilemez.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Tek el modunda basınç test edilemez.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Çoklu pencere görünümünde basınç test edilemez.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI bağlıyken basınç test edilemez.</string>
+    <string name="navigationbar_pressure_test_guide">Basma hassasiyetini test etmek için Ana ekran tuşuna sertçe basın.</string>
+    <string name="navigationbar_pressure_test">Basınç testi</string>
+    <string name="navigationbar_pressure_sensitivity_title">Ana sayfa tuşuna sert basın</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Ana sayfa tuşuna sert basmak için gereken baskı miktarını ayarlayın.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Basınç seviyesi: %1$d / %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Normalden daha sert basarak gizliyken Ana sayfa tuşunu kullanın.</string>
+    <string name="navigationbar_pressure_low">Daha hafif</string>
+    <string name="navigationbar_pressure_high">Daha güçlü</string>
+    <string name="navigationbar_exit_pressure_test">Testten çık</string>
+</resources>

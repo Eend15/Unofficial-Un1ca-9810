@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sec_widget_gray_round_button_bg_color">#0f000000</color>
+    <color name="sec_widget_round_button_bg_color">#0074d4</color>
+    <color name="sec_widget_round_button_text_color">#fafafa</color>
+</resources>

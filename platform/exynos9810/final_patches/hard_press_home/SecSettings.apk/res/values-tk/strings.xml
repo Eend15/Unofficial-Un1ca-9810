@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Öý düwme bilen gulp aç</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Ekran ýapyk wagty, telefonyňyzyň gulpuny açmak üçin, Öý düwmesini gaty basyň.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Öý düwmä gaty bas ýapyk wagty elýeterli däl</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Ekran dublirleme ulanylan mahalynda basyş synap bolmaýar.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Ýeke elli tertipde basyş synap bolmaýar.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Köp-penjireli görnüşde basyş synap bolmaýar.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI birigen wagty, basyş synap bolmaýar.</string>
+    <string name="navigationbar_pressure_test_guide">Basyş duýgurlygyny synamak üçin, Öý düwmesini gaty basyň.</string>
+    <string name="navigationbar_pressure_test">Basyş synagy</string>
+    <string name="navigationbar_pressure_sensitivity_title">Öý düwmä gaty bas</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Öý düwmäni gaty basmak üçin gerekli basyş möçberini sazlaň.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Basyş derejesi: %1$d / %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Gizlenilgi wagty, hemişekiden gaty basyp, Öý düwmäni ulanyň.</string>
+    <string name="navigationbar_pressure_low">Has ýeňil</string>
+    <string name="navigationbar_pressure_high">Has güýçli</string>
+    <string name="navigationbar_exit_pressure_test">Synagdan çyk</string>
+</resources>

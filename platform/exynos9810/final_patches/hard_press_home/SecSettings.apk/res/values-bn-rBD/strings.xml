@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">হোম বাটন দিয়ে আনলক করুন</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">আপনার ফোন আনলক করতে স্ক্রিন বন্ধ থাকাকালীন ‘হোম’ বাটনটি জোরে চাপুন৷</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">‘হোম বাটন জোরে চাপুন’ অপশনটি বন্ধ থাকাকালীন এটি পাওয়া যায় না</string>
+    <string name="navigationbar_pressure_test_in_smart_view">স্ক্রিন মিররিং ব্যবহারের সময় চাপ পরীক্ষা করা যাবে না৷</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">এক-হাতের মোডে চাপ পরীক্ষা করা যাবে না৷</string>
+    <string name="navigationbar_pressure_test_in_multi_window">মাল্টি উইন্ডো ভিউতে চাপ পরীক্ষা করা যাবে না৷</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI সংযুক্ত থাকা অবস্থায় রক্তচাপ মাপা যাবে না।</string>
+    <string name="navigationbar_pressure_test_guide">চাপের সংবেদনশীলতা পরীক্ষা করতে হোম বাটনটি জোরে চাপুন।</string>
+    <string name="navigationbar_pressure_test">চাপ পরীক্ষা</string>
+    <string name="navigationbar_pressure_sensitivity_title">‘হোম’ বাটন জোরে চাপুন</string>
+    <string name="navigationbar_pressure_sensitivity_summary">হোম বাটন জোরে চাপ দিতে যে পরিমাণ চাপ প্রয়োজন তা সমন্বয় করুন৷</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">চাপের মাত্রা: %2$d-এর মধ্যে %1$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">লুকানো থাকা অবস্থায় স্বাভাবিকের চেয়ে বেশি জোরে চাপ দিয়ে হোম বাটন ব্যবহার করুন৷</string>
+    <string name="navigationbar_pressure_low">আরো হালকা</string>
+    <string name="navigationbar_pressure_high">আরো শক্তিশালী</string>
+    <string name="navigationbar_exit_pressure_test">পরীক্ষা থেকে বেরিয়ে যান</string>
+</resources>

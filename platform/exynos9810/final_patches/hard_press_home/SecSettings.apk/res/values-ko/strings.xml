@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">홈 버튼으로 잠금해제</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">화면이 꺼져 있을 때 홈 버튼을 세게 누르면 휴대전화 잠금을 바로 해제할 수 있어요.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">홈 버튼 세게 누르기 기능이 해제된 상태에서는 이 기능을 사용할 수 없음</string>
+    <string name="navigationbar_pressure_test_in_smart_view">스크린 미러링 중에는 입력 세기를 테스트할 수 없어요.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">한 손 조작 모드에서는 입력 세기를 테스트할 수 없어요.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">멀티윈도우에서는 입력 세기를 테스트할 수 없어요.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI가 연결된 상태에서는 입력 세기를 테스트할 수 없어요.</string>
+    <string name="navigationbar_pressure_test_guide">민감도를 테스트하려면 홈 버튼을 세게 누르세요.</string>
+    <string name="navigationbar_pressure_test">누르기 테스트</string>
+    <string name="navigationbar_pressure_sensitivity_title">홈 버튼 세게 누르기</string>
+    <string name="navigationbar_pressure_sensitivity_summary">홈 버튼을 세게 누를 때 어떤 강도로 누를 것인지 설정할 수 있어요.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">누르기 강도: %1$d/%2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">홈 버튼이 화면에 표시되지 않아도 해당 위치를 세게 눌러 홈 버튼을 사용할 수 있어요.</string>
+    <string name="navigationbar_pressure_low">약하게 누르기</string>
+    <string name="navigationbar_pressure_high">강하게 누르기</string>
+    <string name="navigationbar_exit_pressure_test">테스트 나가기</string>
+</resources>

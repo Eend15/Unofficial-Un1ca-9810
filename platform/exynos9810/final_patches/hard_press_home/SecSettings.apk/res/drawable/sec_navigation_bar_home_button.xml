@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<bitmap android:src="@drawable/sec_ic_sysbar_home" android:tint="#fafafa"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

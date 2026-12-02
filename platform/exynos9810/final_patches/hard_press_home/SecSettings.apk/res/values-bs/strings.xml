@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Otključaj dugmetom Početak</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Snažno pritisnite dugme Početak dok je ekran isključen da otključate telefon.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Nedostupno kada je snažno pritiskanje dugmeta Početak isključeno</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Ne može se testirati pritisak kada se koristi Preslikavanje ekrana.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Ne može se testirati pritisak u Režimu za rad jednom rukom.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Ne može se testirati pritisak u prikazu Više prozora.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Ne može se testirati pritisak dok je povezan HDMI.</string>
+    <string name="navigationbar_pressure_test_guide">Snažno pritisnite dugme Početak da testirate osjetljivost pritiska.</string>
+    <string name="navigationbar_pressure_test">Test pritiska</string>
+    <string name="navigationbar_pressure_sensitivity_title">Snažno pritisnite dugme Početak</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Prilagodite jačinu pritiska potrebnu da snažno pritisnite dugme Početak.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Nivo pritiska: %1$d od %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Koristite dugme Početak dok je skriveno tako što ćete ga pritisnuti jače nego inače.</string>
+    <string name="navigationbar_pressure_low">Lakše</string>
+    <string name="navigationbar_pressure_high">Snažnije</string>
+    <string name="navigationbar_exit_pressure_test">Napusti test</string>
+</resources>

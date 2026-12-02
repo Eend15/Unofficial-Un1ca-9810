@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Otklj. s pomoću početnog gumba</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Snažno pritisnite početni gumb dok je zaslon isključen da biste otključali telefon.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Nije dostupno dok je Snažni pritisak početnog gumba isključen</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Nije moguće ispitati pritisak prilikom upotrebe Zrcaljenja zaslona.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Nije moguće ispitati pritisak u Načinu rada jednom rukom.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Nije moguće ispitati pritisak u prikazu Više prozora.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Nije moguće ispitati pritisak dok je HDMI kabel spojen.</string>
+    <string name="navigationbar_pressure_test_guide">Za testiranje osjetljivosti pritiska snažno pritisnite početni gumb.</string>
+    <string name="navigationbar_pressure_test">Testiranje pritiska</string>
+    <string name="navigationbar_pressure_sensitivity_title">Snažno pritisni početni gumb</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Prilagodite koliko snažno treba pritisnuti za snažno pritiskanje početnog gumba.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Razina pritiska: %1$d od %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Upotrebljavajte početni gumb kada je skriven tako da pritisnite jače nego inače.</string>
+    <string name="navigationbar_pressure_low">Lakše</string>
+    <string name="navigationbar_pressure_high">Jače</string>
+    <string name="navigationbar_exit_pressure_test">Izađi iz testa</string>
+</resources>

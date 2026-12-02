@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="?android:listPreferredItemHeightSmall"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:id="@id/seekbar_container" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="horizontal" android:id="@id/label_pressure" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/sec_widget_list_item_padding_top">
+            <TextView android:id="@id/pressure_low" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/navigationbar_pressure_low" android:layout_weight="1.0" android:textAlignment="viewStart" android:layout_marginStart="@dimen/screen_resolotion_seekbar_preference_side_padding" style="@style/seekbar_preference_seekbar_label_text_style" />
+            <TextView android:id="@id/pressure_high" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/navigationbar_pressure_high" android:layout_weight="1.0" android:textAlignment="viewEnd" android:layout_marginEnd="@dimen/screen_resolotion_seekbar_preference_side_padding" android:layout_alignParentEnd="true" style="@style/seekbar_preference_seekbar_label_text_style" />
+        </LinearLayout>
+        <androidx.appcompat.widget.SeslSeekBar android:id="@id/pressure_seekbar" android:layout_width="match_parent" android:layout_height="@dimen/navigationbar_pressure_test_seekbar_height" android:layout_marginBottom="@dimen/sec_seekbar_preference_item_bottom_padding" android:max="4" android:layout_below="@id/label_pressure" android:paddingStart="@dimen/screen_resolotion_seekbar_preference_side_padding" android:paddingEnd="@dimen/screen_resolotion_seekbar_preference_side_padding" android:layout_alignParentEnd="true" />
+    </LinearLayout>
+</LinearLayout>

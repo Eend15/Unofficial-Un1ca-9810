@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Lås op med startknap</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Tryk hårdt på startknappen, mens skærmen er slukket, for at låse din telefon op.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Ikke tilgængelig, når Tryk hårdt på startknappen er deaktiveret</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Det er ikke muligt at teste trykfølsomhed, mens du bruger Skærmspejling.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Det er ikke muligt at teste trykfølsomhed i Enkelthåndstilstand.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Det er ikke muligt at teste trykfølsomhed i Multi-vinduesvisning.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Det er ikke muligt at teste trykfølsomhed, mens HDMI er tilsluttet.</string>
+    <string name="navigationbar_pressure_test_guide">Tryk hårdt på startknappen for at teste trykfølsomheden.</string>
+    <string name="navigationbar_pressure_test">Tryktest</string>
+    <string name="navigationbar_pressure_sensitivity_title">Tryk hårdt på startknappen</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Juster den mængde tryk, der skal bruges for at trykke hårdt på startknappen.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Trykniveau: %1$d af %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Brug startknappen, når den er skjult, ved at trykke hårdere end normalt.</string>
+    <string name="navigationbar_pressure_low">Lettere</string>
+    <string name="navigationbar_pressure_high">Stærkere</string>
+    <string name="navigationbar_exit_pressure_test">Afslut prøve</string>
+</resources>

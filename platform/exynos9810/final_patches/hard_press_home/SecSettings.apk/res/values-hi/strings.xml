@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">होम बटन से अनलॉक करें</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">स्क्रीन बंद होने के दौरान अपने फोन को अनलॉक करने के लिए होम बटन को जोर से दबाएँ।</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">होम बटन जोर से दबाएँ बंद होने पर उपलब्ध नहीं</string>
+    <string name="navigationbar_pressure_test_in_smart_view">स्क्रीन मिररिंग का उपयोग करने के दौरान दबाव का परीक्षण नहीं किया जा सकता है।</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">एकल हस्त मोड में दबाव का परीक्षण नहीं किया जा सकता है।</string>
+    <string name="navigationbar_pressure_test_in_multi_window">मल्टी विंडो दृश्य में दबाव का परीक्षण नहीं किया जा सकता।</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI कनेक्टेड होने पर दबाव का परीक्षण नहीं किया जा सकता है।</string>
+    <string name="navigationbar_pressure_test_guide">दबाव संवेदनशीलता का परीक्षण करने के लिए होम बटन को जोर से दबाएँ।</string>
+    <string name="navigationbar_pressure_test">दबाव परीक्षण</string>
+    <string name="navigationbar_pressure_sensitivity_title">होम बटन को जोर से दबाएँ</string>
+    <string name="navigationbar_pressure_sensitivity_summary">होम बटन को जोर से दबाने के लिए कितना दबाने की जरूरत है, उसे समायोजित करें।</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">दबाव स्तर: %2$d का %1$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">होम बटन छिपा होने पर सामान्य की तुलना में अधिक जोर से दबाकर इसका उपयोग करें।</string>
+    <string name="navigationbar_pressure_low">धीरे से</string>
+    <string name="navigationbar_pressure_high">जोर से</string>
+    <string name="navigationbar_exit_pressure_test">परीक्षण से बाहर निकलें</string>
+</resources>

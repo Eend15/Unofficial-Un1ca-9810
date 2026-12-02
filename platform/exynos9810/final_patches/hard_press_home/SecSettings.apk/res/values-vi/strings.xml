@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Mở khóa bằng phím Trang chính</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Nhấn mạnh phím Trang chính trong khi màn hình tắt để mở khóa điện thoại.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Không khả dụng khi tắt Nhấn mạnh phím Trang chính</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Không thể thử cảm ứng lực khi đang dùng Phản chiếu màn hình.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Không thể thử cảm ứng lực ở chế độ Một tay.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Không thể thử cảm ứng lực ở dạng xem Đa cửa sổ.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Không thể kiểm tra cảm ứng lực khi kết nối HDMI.</string>
+    <string name="navigationbar_pressure_test_guide">Nhấn mạnh phím Trang chính để kiểm tra độ nhạy áp lực.</string>
+    <string name="navigationbar_pressure_test">Thử lực nhấn</string>
+    <string name="navigationbar_pressure_sensitivity_title">Nhấn mạnh phím Trang chính</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Điều chỉnh cường độ áp lực cần thiết để nhấn mạnh phím Trang chính.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Độ mạnh lực nhấn: %1$d trên %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Sử dụng phím Trang chính khi phím này đang ẩn bằng cách nhấn mạnh hơn bình thường.</string>
+    <string name="navigationbar_pressure_low">Nhẹ hơn</string>
+    <string name="navigationbar_pressure_high">Mạnh hơn</string>
+    <string name="navigationbar_exit_pressure_test">Thoát bài kiểm tra</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Desbloquear com o Botão Início</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Pressione firmemente o Botão Início enquanto a tela estiver desligada para desbloquear seu telefone.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Indisponível quando o Pressionamento forte do Botão Início estiver desativado</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Não é possível testar a pressão durante o uso do Espelhamento de tela.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Não é possível testar a pressão no Modo operação com uma mão.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Não é possível testar a pressão na exibição de Múltiplas janelas.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Não é possível testar a pressão quando HDMI está conectado.</string>
+    <string name="navigationbar_pressure_test_guide">Pressione o Botão Início por alguns segundos para testar a sensibilidade da pressão.</string>
+    <string name="navigationbar_pressure_test">Teste de pressão</string>
+    <string name="navigationbar_pressure_sensitivity_title">Manter pression. o Botão Início</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Ajuste a pressão necessária a ser aplicada por alguns segundos ao Botão Início.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Nível de pressão: %1$d de %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Use o Botão Início quando ele estiver oculto pressionando por mais tempo do que o normal.</string>
+    <string name="navigationbar_pressure_low">Menos pressão</string>
+    <string name="navigationbar_pressure_high">Mais forte</string>
+    <string name="navigationbar_exit_pressure_test">Sair do teste</string>
+</resources>

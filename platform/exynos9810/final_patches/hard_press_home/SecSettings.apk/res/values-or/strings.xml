@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">ହୋମ୍ ବଟନ୍ ସହ ଅନଲକ୍</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">ଆପଣଙ୍କ ଫୋନ୍ ଅନଲକ୍ କରିବାକୁ ସ୍କ୍ରିନ୍ ଅଫ୍ ଥିବା ସମୟରେ ହୋମ୍ ବଟନ୍ ଜୋରରେ ଦବାନ୍ତୁ।</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">ହାର୍ଡ ପ୍ରେସ୍ ବଟନ୍ ଅଫ୍ ଥିବା ସମୟରେ ହୋମ୍ ବଟନ୍ ଉପଲବ୍ଧ ହେବ ନାହିଁ</string>
+    <string name="navigationbar_pressure_test_in_smart_view">ସ୍କ୍ରିନ୍ ମିରରିଂ ବ୍ୟବହାର କରିବା ସମୟରେ ଚାପ ପରୀକ୍ଷା କରିପାରିବେ ନାହିଁ।</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">ଏକ-ହସ୍ତ ମୋଡରେ ଚାପ ପରୀକ୍ଷା କରିପାରିବେ ନାହିଁ।</string>
+    <string name="navigationbar_pressure_test_in_multi_window">ମଲ୍ଟି ୱିଣ୍ଡୋ ଦର୍ଶନରେ ଚାପ ପରୀକ୍ଷା କରିପାରିବେ ନାହିଁ।</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI ସଂଯୋଜିତ ହୋଇଥିବା ସମୟରେ ଚାପ ପରୀକ୍ଷା କରିପାରିବେ ନାହିଁ।</string>
+    <string name="navigationbar_pressure_test_guide">ଚାପ ସମ୍ବେଦନଶୀଳତା ପରୀକ୍ଷା କରିବାକୁ ହୋମ୍ ବଟନ୍ ଜୋରରେ ଦବାନ୍ତୁ।</string>
+    <string name="navigationbar_pressure_test">ଚାପ ପରୀକ୍ଷା</string>
+    <string name="navigationbar_pressure_sensitivity_title">ହୋମ୍ ବଟନ୍ ଜୋରରେ ଦବାନ୍ତୁ</string>
+    <string name="navigationbar_pressure_sensitivity_summary">ହୋମ୍ ବଟନକୁ ଜୋରରେ ଦବାଇବାକୁ ଆବଶ୍ୟକ ହେଉଥିବା ଚାପର ପରିମାଣ ନିୟନ୍ତ୍ରଣ କରନ୍ତୁ।</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">ଚାପ ସ୍ତର:%2$dର %1$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">ହୋମ୍ ବଟନ୍ ଲୁକ୍କାୟିତ ଥିବା ସମୟରେ ସାମାନ୍ୟରୁ ଅଧିକ ଜୋରରେ ଦବାଇ ଏହାର ବ୍ୟବହାର କରନ୍ତୁ।</string>
+    <string name="navigationbar_pressure_low">ଧୀରେ</string>
+    <string name="navigationbar_pressure_high">ଦୃଢ</string>
+    <string name="navigationbar_exit_pressure_test">ପରୀକ୍ଷାରୁ ପ୍ରସ୍ଥାନ</string>
+</resources>

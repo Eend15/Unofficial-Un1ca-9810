@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">ホームボタンでロック解除</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">画面OFF時にホームボタンを押し込むと端末のロックが解除されます。</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">[ホームボタンの押し込み]がOFFの間は使用できません。</string>
+    <string name="navigationbar_pressure_test_in_smart_view">画面共有を使用中は、圧力をテストすることはできません。</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">片手モードでは、圧力をテストすることはできません。</string>
+    <string name="navigationbar_pressure_test_in_multi_window">マルチウィンドウ表示では、圧力をテストすることはできません。</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMIを接続中は、圧力をテストすることはできません。</string>
+    <string name="navigationbar_pressure_test_guide">圧力感度をテストするには、ホームボタンを押し込んでください。</string>
+    <string name="navigationbar_pressure_test">圧力テスト</string>
+    <string name="navigationbar_pressure_sensitivity_title">ホームボタンの押し込み</string>
+    <string name="navigationbar_pressure_sensitivity_summary">ホームボタンの押し込みに必要な圧力を調整します。</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">圧力レベル: %1$d/%2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">ホームボタンが表示されていないときでも、ホームボタンの部分を強く押し込むと使用できるようになります。</string>
+    <string name="navigationbar_pressure_low">より軽い</string>
+    <string name="navigationbar_pressure_high">より強い</string>
+    <string name="navigationbar_exit_pressure_test">テストを終了</string>
+</resources>

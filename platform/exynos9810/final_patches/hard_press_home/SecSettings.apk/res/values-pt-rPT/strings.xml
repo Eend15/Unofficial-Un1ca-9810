@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Desbloquear com Botão principal</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Prima no Botão principal quando o ecrã está desligado para desbloquear o telefone.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Não disponível quando Premir Botão principal está desligado</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Impossível testar pressão durante a utilização do Screen mirroring.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Impossível testar pressão no Modo de uma mão.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Impossível testar pressão na Vista multi-janela.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Impossível testar pressão quando o HDMI está ligado.</string>
+    <string name="navigationbar_pressure_test_guide">Prima o Botão principal para testar a sensibilidade da pressão.</string>
+    <string name="navigationbar_pressure_test">Teste de pressão</string>
+    <string name="navigationbar_pressure_sensitivity_title">Premir Botão principal</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Ajustar a pressão necessária para premir o Botão principal.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Nível de pressão: %1$d de %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Utilize o Botão principal quando estiver oculto, premindo com mais força do que o habitual.</string>
+    <string name="navigationbar_pressure_low">Menos pressão</string>
+    <string name="navigationbar_pressure_high">Mais pressão</string>
+    <string name="navigationbar_exit_pressure_test">Sair do teste</string>
+</resources>

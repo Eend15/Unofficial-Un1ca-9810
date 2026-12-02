@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">განბლოკვა საწყისის ღილაკით</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">როცა ეკრანი გამორთულია, დააჭირეთ საწყისი გვერდზე გადასვლის ღილაკს, რომ განბლოკოთ ტელეფონი.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">არ არის ხელმისაწვდომი, როდესაც „დააჭირე საწყისი გვერდის კლავიშს“ გამორთულია</string>
+    <string name="navigationbar_pressure_test_in_smart_view">ეკრანის არეკვლის გამოყენების დროს წნევის შემოწმება შეუძლებელია.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">„ცალი ხელით მოქმედების რეჟიმში“ წნევის შემოწმება შეუძლებელია.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">„მრავალფანჯრიან ხედში“ წნევის შემოწმება შეუძლებელია.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">წნევის შემოწმება შეუძლებელია, როცა HDMI დაკავშირებულია.</string>
+    <string name="navigationbar_pressure_test_guide">დააჭირეთ „საწყისი გვერდზე გადასვლის“ ფიზიკურ ღილაკს, რომ შეამოწმოთ დაჭერის მგრძნობელობა.</string>
+    <string name="navigationbar_pressure_test">წნევის შემოწმება</string>
+    <string name="navigationbar_pressure_sensitivity_title">დააჭირე საწყისი გვერდის კლავიშს</string>
+    <string name="navigationbar_pressure_sensitivity_summary">შეარჩიეთ დაჭერის დონე, რომელიც საჭიროა „საწყის გვერდზე გადასვლის“ კლავიშზე დასაჭერად.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">წნევის დონე: %1$d/%2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">როცა „საწყის გვერდზე გადასვლის ღილაკი“ დამალულია, მისი გამოიყენება შეგიძლიათ ჩვეულებრივზე უფრო მაგრად დაჭერით.</string>
+    <string name="navigationbar_pressure_low">უფრო მსუბუქი</string>
+    <string name="navigationbar_pressure_high">უფრო ძლიერი</string>
+    <string name="navigationbar_exit_pressure_test">ტესტიდან გასვლა</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">ہوم بٹن کے ذریعے انلاک کریں</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">اسکرین کے آف ہونے پر اپنا فون انلاک کرنے کے لیے ہوم بٹن کو تھوڑا زور سے دبائيں۔</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">ہوم بٹن زور سے دبائيں آف ہونے پر دستیاب نہیں ہے</string>
+    <string name="navigationbar_pressure_test_in_smart_view">اسکرین آئینہ استعمال کرنے کے دوران دباؤ کی جانچ نہیں کی جاسکتی ہے۔</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">ایک ہاتھ موڈ میں پریشر چانج نہیں کیا جاسکتا ہے۔</string>
+    <string name="navigationbar_pressure_test_in_multi_window">ملٹی ونڈو منظر میں پریشر چانج نہیں کیا جاسکتا ہے۔</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">‏HDMI کے مربوط ہونے پر پریشر کی جانچ نہیں کرسکتے۔</string>
+    <string name="navigationbar_pressure_test_guide">حساسیت کی پریشر کو جانچنے کے لیے ہوم بٹن کو زور سے دبائیں۔</string>
+    <string name="navigationbar_pressure_test">پریشر کی جانچ</string>
+    <string name="navigationbar_pressure_sensitivity_title">ہوم بٹن کو زور سے دبائيں</string>
+    <string name="navigationbar_pressure_sensitivity_summary">پریشر کی مقدار کو مطابق کریں جو کہ ہوم بٹن کو زور سے دبانے کے لیے ضروری ہے۔</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">پریشر کی سطح: %2$d میں سے %1$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">ہوم بٹن کو چھپائے جانے پر عموما زور سے دباکر استعمال کریں۔</string>
+    <string name="navigationbar_pressure_low">لائٹر</string>
+    <string name="navigationbar_pressure_high">مضبوطی سے</string>
+    <string name="navigationbar_exit_pressure_test">جانچ سے خروج کریں</string>
+</resources>

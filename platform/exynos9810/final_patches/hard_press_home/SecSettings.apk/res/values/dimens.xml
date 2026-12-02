@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_resolotion_seekbar_preference_side_padding">24.0dp</dimen>
+    <dimen name="navigationbar_pressure_test_seekbar_height">32.0dp</dimen>
+    <dimen name="pressure_gauge_container_height">200.0dp</dimen>
+    <dimen name="pressure_gauge_description_margin">24.0dp</dimen>
+    <dimen name="round_button_bg_radius">22.0dp</dimen>
+</resources>

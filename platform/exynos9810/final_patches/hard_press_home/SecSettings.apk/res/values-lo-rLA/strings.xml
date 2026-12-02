@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">ປົດລັອກດ້ວຍປຸ່ມໂຮມ</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">ກົດປຸ່ມໂຮມເນັ້ນໄວ້ໃນຂະນະນີ້ໜ້າຈໍປິດເພື່ອປົດລັອກໂທລະສັບຂອງທ່ານ.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">ບໍ່ມີຢູ່ໃນຂະນະທີ່ກົດປຸ່ມໂຮມແຮງໆ ປິດຢູ່</string>
+    <string name="navigationbar_pressure_test_in_smart_view">ບໍ່ສາມາດທົດສອບຄວາມດັນ ໃນຂະນະທີ່ກຳລັງໃຊ້ການສາຍພາບໜ້າຈໍ.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">ບໍ່ສາມາດທົດສອບຄວາມດັນໃນໂໝດມືຂ້າງດຽວ.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">ບໍ່ສາມາດທົດສອບຄວາມດັນໃນມຸມມອງມັລຕິວິນໂດໄດ້.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">ບໍ່ສາມາດທົດສອບຄວາມດັນ ໃນຂະນະທີ່ HDMI ຖືກເຊື່ອມຕໍ່.</string>
+    <string name="navigationbar_pressure_test_guide">ກົດປຸ່ມໂຮມແຮງໆເພື່ອທົດສອບຄວາມໄວແຮງກົດ.</string>
+    <string name="navigationbar_pressure_test">ການທົດສອບຄວາມດັນ</string>
+    <string name="navigationbar_pressure_sensitivity_title">ກົດປຸ່ມໂຮມແຮງໆ</string>
+    <string name="navigationbar_pressure_sensitivity_summary">ປັບປ່ຽນປະລິມານຂອງຄວາມດັນຈຳເປັນຕ້ອງໄດ້ກົດທີ່ປຸ່ມໂຮມແຮງໆ.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">ລະດັບຄວາມດັນ: %1$d ໃນ %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">ໃຊ້ປຸ່ມໂຮມ ໃນຂະນະທີ່ມັນຖືກເຊື່ອງໂດຍການກົດແຮງຂຶ້ນກວ່າປົກກະຕິ.</string>
+    <string name="navigationbar_pressure_low">ເບົາ​ລົງ</string>
+    <string name="navigationbar_pressure_high">ແຮງຂື້ນ</string>
+    <string name="navigationbar_exit_pressure_test">ອອກການທົດສອບ</string>
+</resources>

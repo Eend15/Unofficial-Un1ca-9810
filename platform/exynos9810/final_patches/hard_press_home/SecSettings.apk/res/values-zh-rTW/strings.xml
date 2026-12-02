@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">以首頁按鈕解鎖</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">螢幕關閉時按下首頁按鈕即可將手機解鎖。</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">按下首頁按鈕功能關閉時無法使用</string>
+    <string name="navigationbar_pressure_test_in_smart_view">使用 Screen mirroring 時無法測試壓力。</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">無法在單手模式中測試壓力。</string>
+    <string name="navigationbar_pressure_test_in_multi_window">無法在多重視窗檢視中測試壓力。</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI 連接時無法測試壓力。</string>
+    <string name="navigationbar_pressure_test_guide">請按下首頁按鈕來測試壓力敏感度。</string>
+    <string name="navigationbar_pressure_test">壓力感應測試</string>
+    <string name="navigationbar_pressure_sensitivity_title">按下首頁按鈕</string>
+    <string name="navigationbar_pressure_sensitivity_summary">調整首頁鍵需按壓的力道。</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">壓力感應等級：%1$d，共 %2$d 級</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">強按首頁按鈕以於首頁按鈕隱藏時使用。</string>
+    <string name="navigationbar_pressure_low">輕一點</string>
+    <string name="navigationbar_pressure_high">用力一點</string>
+    <string name="navigationbar_exit_pressure_test">退出測試</string>
+</resources>

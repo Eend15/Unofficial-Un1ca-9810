@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">హోమ్ బటన్‌తో అన్‌లాక్ చేయి</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">మీ ఫోన్‌ని అన్‌లాక్ చేయడానికి స్క్రీన్ ఆఫ్ అయినప్పుడు హోమ్ బటన్‌ని గట్టిగా నొక్కండి.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">గట్టిగా నొక్కే హోమ్ బటన్ ఆఫ్‌లో ఉన్నప్పుడు అందుబాటులో లేదు</string>
+    <string name="navigationbar_pressure_test_in_smart_view">స్క్రీన్ మిర్రరింగ్‌ని ఉపయోగించేటప్పుడు ఒత్తిడిని పరీక్షించలేరు.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">ఒక-చేతి మోడ్‌లో ఒత్తిడిని పరీక్షించలేరు.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">బహుళ విండో వీక్షణలో ఒత్తిడిని పరీక్షించలేరు.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI కనెక్ట్ చేయబడినప్పుడు ఒత్తిడిని పరీక్షించలేరు.</string>
+    <string name="navigationbar_pressure_test_guide">ఒత్తిడి సున్నితత్వాన్ని పరీక్షించడానికి హోమ్ బటన్‌ని గట్టిగా నొక్కండి.</string>
+    <string name="navigationbar_pressure_test">ఒత్తిడి పరీక్ష</string>
+    <string name="navigationbar_pressure_sensitivity_title">హోమ్ బటన్‌ని గట్టిగా నొక్కండి</string>
+    <string name="navigationbar_pressure_sensitivity_summary">హోమ్ బటన్‌ని గట్టిగా నొక్కడానికి అవసరమైన మొత్తం ఒత్తిడిని సర్దుబాటు చేయండి.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">ఒత్తిడి స్థాయి: %1$d of %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">హోమ్ బటన్‌ని ఉపయోగించాలంటే సాధారణంగా నొక్కడం కంటే గట్టిగా నొక్కండి.</string>
+    <string name="navigationbar_pressure_low">తేలికైనది</string>
+    <string name="navigationbar_pressure_high">దృఢమైనది</string>
+    <string name="navigationbar_exit_pressure_test">పరీక్ష నుండి నిష్క్రమించు</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Buka kunci dengan butang Utama</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Tekan lama butang Utama semasa skrin dimatikan untuk membuka kunci telefon anda.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Tidak tersedia semasa Tekan kuat butang Utama dimatikan</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Tidak dapat menguji tekanan semasa menggunakan Pencerminan skrin.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Tidak dapat menguji tekanan dalam Mod sebelah tangan.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Tidak dapat menguji tekanan Pandangan berbilang tetingkap.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Tidak dapat menguji tekanan semasa HDMI disambungkan.</string>
+    <string name="navigationbar_pressure_test_guide">Tekan lama butang Utama untuk menguji kesensitifan tekanan.</string>
+    <string name="navigationbar_pressure_test">Ujian tekanan</string>
+    <string name="navigationbar_pressure_sensitivity_title">Tekan kuat butang Utama</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Laras jumlah tekanan yang diperlukan untuk tekan kuat pada butang Utama.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Tahap tekanan: %1$d daripada %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Guna butang Utama apabila ia tersembunyi dengan menekan lebih kuat daripada biasa.</string>
+    <string name="navigationbar_pressure_low">Lebih ringan</string>
+    <string name="navigationbar_pressure_high">Lebih kuat</string>
+    <string name="navigationbar_exit_pressure_test">Keluar dari ujian</string>
+</resources>

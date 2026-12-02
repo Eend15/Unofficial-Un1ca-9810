@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Déverrouillage bouton Accueil</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">"Pressez le bouton Accueil lorsque l'écran est éteint pour déverrouiller votre téléphone."</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Non disponible lorsque la fonction Presser le bouton Accueil est désactivée</string>
+    <string name="navigationbar_pressure_test_in_smart_view">"Impossible de tester la pression lors de l'utilisation de la fonction Réplication d'écran."</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Impossible de tester la pression en mode Utilisation à une main.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Impossible de tester la pression dans la fonction multifenêtre.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">"Impossible de tester la pression lorsqu'un câble HDMI est connecté."</string>
+    <string name="navigationbar_pressure_test_guide">Touchez le bouton Accueil pour tester la sensibilité de la pression.</string>
+    <string name="navigationbar_pressure_test">Test de pression</string>
+    <string name="navigationbar_pressure_sensitivity_title">Presser le bouton Accueil</string>
+    <string name="navigationbar_pressure_sensitivity_summary">"Réglez la force requise pour l'appui sur le bouton Accueil."</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Niveau de pression : %1$d sur %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">"Lorsque le bouton Accueil est masqué, utilisez-le en pressant plus fort que d'habitude."</string>
+    <string name="navigationbar_pressure_low">Plus légère</string>
+    <string name="navigationbar_pressure_high">Plus forte</string>
+    <string name="navigationbar_exit_pressure_test">Quitter le test</string>
+</resources>

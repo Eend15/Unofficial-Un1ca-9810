@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Odemknout tlačítkem Domů</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Stisknutím tlačítka Domů při vypnutém displeji odemknete telefon.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Když je Silné stisknutí tlačítka Domů vypnuté, není k dispozici</string>
+    <string name="navigationbar_pressure_test_in_smart_view">V režimu Zrcadlení obrazovky nelze testovat tlak.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">V režimu Jednou rukou nelze testovat tlak.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">V zobrazení Více oken nelze testovat tlak.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Když je připojené HDMI, nelze testovat tlak.</string>
+    <string name="navigationbar_pressure_test_guide">Silným stisknutím tlačítka Domů otestujete citlivost na tlak.</string>
+    <string name="navigationbar_pressure_test">Test tlaku</string>
+    <string name="navigationbar_pressure_sensitivity_title">Silné stisknutí tlačítka Domů</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Umožňuje nastavit tlak potřebný k silnému stisknutí tlačítka Domů.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Úroveň tlaku: %1$d z %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Když je tlačítko Domů skryté, můžete ho použít, když ho stisknete silněji než obvykle.</string>
+    <string name="navigationbar_pressure_low">Mírnější</string>
+    <string name="navigationbar_pressure_high">Silnější</string>
+    <string name="navigationbar_exit_pressure_test">Ukončit test</string>
+</resources>

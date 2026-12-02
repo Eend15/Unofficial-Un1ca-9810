@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">गृह बटन मार्फत अनलक गर्नुहोस्</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">स्क्रीन अफ भएको बेला आफ्नो फोन अनलक गर्न होम बटन अलि बेस्सरी थिच्नुहोस्।</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">होम बटन अलि बेस्सरी थिच्ने मोड अफ भएको बेला उपलब्ध हुँदैन</string>
+    <string name="navigationbar_pressure_test_in_smart_view">स्क्रीन मिररिङ प्रयोग गरिरहेको बेला दबाव जाँच्न सकिँदैन।</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">एक-हाते मोडमा चाप जाँच सकिँदैन।</string>
+    <string name="navigationbar_pressure_test_in_multi_window">मल्टी विंडो दृश्यमा चाप जाँच सकिँदैन।</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI जडान गरिएको बेला दबावको जाँच गर्न सकिँदैन।</string>
+    <string name="navigationbar_pressure_test_guide">दबावको संवेदनशीलता जाँच गर्न गृह बटनलाई अलि बेसरी थिच्नुहोस्।</string>
+    <string name="navigationbar_pressure_test">दबावको परीक्षण</string>
+    <string name="navigationbar_pressure_sensitivity_title">होम बटन अलि बेसरी थिच्नुहोस्</string>
+    <string name="navigationbar_pressure_sensitivity_summary">होम बटन अलि बेसरी थिच्न चाहिने दबावको मात्रा समायोजन गर्नुहोस्।</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">दबावको स्तर: %2$d मध्ये %1$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">होम बटन लुकाइएको बेला त्यसलाई सामान्य भन्दा अलि बेसरी थिची प्रयोग गर्नुहोस्।</string>
+    <string name="navigationbar_pressure_low">अझ हल्का</string>
+    <string name="navigationbar_pressure_high">अझ बलियो</string>
+    <string name="navigationbar_exit_pressure_test">परीक्षणबाट बाहिर निस्कनुहोस्</string>
+</resources>

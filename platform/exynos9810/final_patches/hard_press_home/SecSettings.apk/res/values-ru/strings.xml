@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Разблокирование кнопкой “Домой”</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Для разблокировки телефона сильно нажмите кнопку “Домой” при отключенном экране.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Недоступно, если функция сильного нажатия кнопки “Домой” отключена</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Невозможно выполнить проверку силы нажатия в режиме Screen Mirroring.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Невозможно выполнить проверку силы нажатия в режиме управления одной рукой.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Невозможно выполнить проверку силы нажатия в режиме нескольких окон.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Невозможно протестировать чувствительность к нажатию, пока подключен кабель HDMI.</string>
+    <string name="navigationbar_pressure_test_guide">Сильно нажмите на кнопку “Домой”, чтобы провести проверку чувствительности.</string>
+    <string name="navigationbar_pressure_test">Проверить степень нажатия</string>
+    <string name="navigationbar_pressure_sensitivity_title">Сильное нажатие на клав.“Домой”</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Настройте силу, с которой необходимо нажимать кнопку \"Домой\".</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Степень нажатия: %1$d–%2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Чтобы использовать клавишу “Домой”, пока она скрыта, нажмите на нее сильнее, чем обычно.</string>
+    <string name="navigationbar_pressure_low">Слабее</string>
+    <string name="navigationbar_pressure_high">Сильнее</string>
+    <string name="navigationbar_exit_pressure_test">Выйти из режима проверки</string>
+</resources>

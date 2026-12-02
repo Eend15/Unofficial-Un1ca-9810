@@ -132,7 +132,15 @@ def main():
         if not needed(path):
             continue
         rel = os.path.relpath(path, vendor)
-        runpath = OMX_RUNPATH if rel == OMX_SERVICE or rel.startswith(OMX_RUNTIME + os.sep) else RUNPATH
+        use_omx = (
+            rel == OMX_SERVICE
+            or rel.startswith(OMX_RUNTIME + os.sep)
+            or rel.startswith("lib/omx" + os.sep)
+            or rel == "lib/libexynosgraphicbuffer.so"
+            or rel.startswith("lib/libstagefright")
+            or rel.startswith(RUNTIME + "/libstagefright")
+        )
+        runpath = OMX_RUNPATH if use_omx else RUNPATH
         subprocess.run(["patchelf", "--set-rpath", runpath, path], check=True)
         if is_exec(path):
             subprocess.run(["patchelf", "--set-interpreter", INTERP, path], check=True)

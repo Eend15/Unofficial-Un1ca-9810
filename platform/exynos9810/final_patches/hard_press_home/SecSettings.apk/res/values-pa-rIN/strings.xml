@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">ਹੋਮ ਬਟਨ ਨਾਲ ਅਨਲੌਕ ਕਰੋ</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">ਆਪਣੇ ਫ਼ੋਨ ਨੂੰ ਅਨਲੌਕ ਕਰਨ ਲਈ ਸਕ੍ਰੀਨ ਦੇ ਬੰਦ ਹੋਣ ਦੌਰਾਨ ਹੋਮ ਬਟਨ ਨੂੰ ਜ਼ੋਰ ਨਾਲ ਦਬਾਉ।</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">ਹੋਮ ਬਟਨ ਨੂੰ ਜ਼ੋਰ ਨਾਲ ਦਬਾਉ ਵਿਸ਼ੇਸ਼ਤਾ ਦੇ ਬੰਦ ਹੋਣ ਦੌਰਾਨ ਉਪਲਬਧ ਨਹੀਂ ਹੁੰਦਾ</string>
+    <string name="navigationbar_pressure_test_in_smart_view">ਸਕ੍ਰੀਨ ਮਿਰੱਰਿੰਗ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਸਮੇਂ ਦਬਾਵ ਨੂੰ ਟੈਸਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">ਇੱਕ-ਹੱਥੀ ਮੋਡ ਵਿੱਚ ਦਬਾਵ ਨੂੰ ਟੈਸਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।</string>
+    <string name="navigationbar_pressure_test_in_multi_window">ਮਲਟੀ ਵਿੰਡੋ ਦ੍ਰਿਸ਼ ਵਿੱਚ ਦਬਾਵ ਨੂੰ ਟੈਸਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI ਦੇ ਕਨੈਕਟ ਹੋਣ ਦੌਰਾਨ ਦਬਾਅ ਨੂੰ ਟੈਸਟ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।</string>
+    <string name="navigationbar_pressure_test_guide">ਦਬਾਅ ਸੰਵੇਦਨਸ਼ੀਲਤਾ ਨੂੰ ਟੈਸਟ ਕਰਨ ਲਈ ਹੋਮ ਬਟਨ ਨੂੰ ਜ਼ੋਰ ਨਾਲ ਦਬਾਉ।</string>
+    <string name="navigationbar_pressure_test">ਦਬਾਅ ਦਾ ਟੈਸਟ</string>
+    <string name="navigationbar_pressure_sensitivity_title">ਹੋਮ ਬਟਨ ਨੂੰ ਜ਼ੋਰ ਨਾਲ ਦਬਾਉ</string>
+    <string name="navigationbar_pressure_sensitivity_summary">ਹੋਮ ਬਟਨ ਨੂੰ ਜ਼ੋਰ ਨਾਲ ਦਬਾਉਣ ਦੇ ਦਬਾਵ ਦੀ ਮਾਤਰਾ ਨੂੰ ਸਮਾਯੋਜਿਤ ਕਰੋ।</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">ਦਬਾਅ ਦਾ ਸਤਰ: %2$d ਵਿੱਚੋਂ %1$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">ਹੋਮ ਬਟਨ ਦੇ ਲੁਕੇ ਹੋਣ ਤੇ ਉਸ ਨੂੰ ਆਮ ਨਾਲੋ ਹੋਰ ਜ਼ੋਰ ਨਾਲ ਦਬਾ ਕੇ ਉਸ ਦੀ ਵਰਤੋਂ ਕਰੋ।</string>
+    <string name="navigationbar_pressure_low">ਹੋਰ ਹਲਕਾ</string>
+    <string name="navigationbar_pressure_high">ਹੋਰ ਮਜ਼ਬੂਤ</string>
+    <string name="navigationbar_exit_pressure_test">ਟੈਸਟ ਵਿੱਚੋਂ ਬਾਹਰ ਜਾਉ</string>
+</resources>

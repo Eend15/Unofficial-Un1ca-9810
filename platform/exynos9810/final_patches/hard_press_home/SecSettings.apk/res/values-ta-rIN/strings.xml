@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">முகப்புப் பொத்தான் மூலம் பூட்டு நீக்கவும்</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">திரை ஆஃப் செய்யப்பட்டுள்ள போது, ஃபோனைப் பூட்டுநீக்குவதற்கு முகப்பு விசையை வலிமையாக அழுத்தவும்.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">கடின அழுத்த முகப்புப் பொத்தான் அம்சம் அணைக்கப்பட்டிருக்கும் போது கிடைக்காது</string>
+    <string name="navigationbar_pressure_test_in_smart_view">திரைப் பிரதிபலிப்பைப் பயன்படுத்தும் போது அழுத்தத்தைச் சோதிக்க இயலாது.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">ஒரு-கை முறையில் அழுத்தத்தைச் சோதிக்க இயலாது.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">மல்டி விண்டோ காட்சியில் அழுத்தத்தைச் சோதிக்க இயலாது.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI இணைக்கப்பட்டுள்ள போது, அழுத்தத்தை சோதனை செய்ய இயலாது.</string>
+    <string name="navigationbar_pressure_test_guide">அழுத்த உணர்திறனைச் சோதனை செய்ய, முகப்புப் பொத்தானை உறுதியாக அழுத்தவும்.</string>
+    <string name="navigationbar_pressure_test">அழுத்தப் பரிசோதனை</string>
+    <string name="navigationbar_pressure_sensitivity_title">முகப்புப் பொத்தானை வலுவாக அழுத்தவும்</string>
+    <string name="navigationbar_pressure_sensitivity_summary">முகப்புப் பொத்தானை வலிமையாக அழுத்துவதற்குத் தேவையான அழுத்தத்தைச் சரிசெய்யவும்.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">அழுத்த நிலை: %2$d-இல் %1$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">முகப்புப் பொத்தான் மறைந்திருக்கும் போது வழக்கத்தைவிட வலுவாக அழுத்தி அதனைப் பயன்படுத்தவும்.</string>
+    <string name="navigationbar_pressure_low">லேசாக</string>
+    <string name="navigationbar_pressure_high">பலமான</string>
+    <string name="navigationbar_exit_pressure_test">சோதனையிலிருந்து வெளியேறு.</string>
+</resources>

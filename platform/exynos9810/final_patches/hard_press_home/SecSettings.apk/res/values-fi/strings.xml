@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Poista lukitus kotipainikkeella</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Voit poistaa puhelimen lukituksen painamalla kotipainiketta voimakkaasti, kun näyttö on sammutettu.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Ei ole käytettävissä, kun Paina kotipainiketta voimakkaasti -toiminto on poistettu käytöstä</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Painetta ei voi testata näytön peilauksen käytön aikana.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Painetta ei voi testata yksikätisessä tilassa.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Painetta ei voi testata moni-ikkunanäkymässä.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Painetta ei voi testata, kun HDMI-kaapeli on kytkettynä.</string>
+    <string name="navigationbar_pressure_test_guide">Testaa paineherkkyys painamalla kotipainiketta voimakkaasti.</string>
+    <string name="navigationbar_pressure_test">Painetesti</string>
+    <string name="navigationbar_pressure_sensitivity_title">Paina kotipainiketta voimakkaasti</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Säädä kotipainikkeen voimakkaaseen painamiseen tarvittavan paineen määrää.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Painetaso: %1$d/%2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Käytä kotipainiketta sen ollessa piilotettuna painamalla tavallista voimakkaammin.</string>
+    <string name="navigationbar_pressure_low">Kevyempi</string>
+    <string name="navigationbar_pressure_high">Voimakkaampi</string>
+    <string name="navigationbar_exit_pressure_test">Lopeta koe</string>
+</resources>

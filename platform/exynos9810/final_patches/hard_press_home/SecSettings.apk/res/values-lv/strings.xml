@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Atbloķēt ar sākuma pogu</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Lai atbloķētu tālruni, kad ekrāns ir izslēgts, turiet nospiestu sākuma pogu.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Nav pieejams, kad ir izslēgts sākuma pogas ilgs nospiediens</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Nevar testēt spiedienu, kad tiek lietota Screen mirroring.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Vienas rokas režīmā nevar testēt spiedienu.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Vairāklogu skatā nevar testēt spiedienu.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Nevar pārbaudīt spiedienu, kamēr ir pievienots HDMI.</string>
+    <string name="navigationbar_pressure_test_guide">Turiet nospiestu sākuma pogu, lai testētu spiediena jutīgumu.</string>
+    <string name="navigationbar_pressure_test">Spiediena tests</string>
+    <string name="navigationbar_pressure_sensitivity_title">Turiet nospiestu sākuma pogu</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Pielāgojiet to, cik stipri ir jānospiež sākuma poga.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Spiediena līmenis: %1$d no %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Izmantojiet sākuma pogu, kad tā ir paslēpta, nospiežot to ilgāk nekā parasti.</string>
+    <string name="navigationbar_pressure_low">Vieglāk</string>
+    <string name="navigationbar_pressure_high">Stiprāk</string>
+    <string name="navigationbar_exit_pressure_test">Iziet no testa</string>
+</resources>

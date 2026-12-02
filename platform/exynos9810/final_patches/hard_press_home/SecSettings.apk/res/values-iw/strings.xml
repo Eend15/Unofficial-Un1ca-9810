@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">בטל נעילה בעזרת לחצן הבית</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">כדי לבטל את נעילת הטלפון כאשר המסך כבוי, לחץ לחיצה ארוכה על לחצן הבית.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">"לא זמין כאשר לחצן 'לחיצה חזקה על מסך הבית' מושבת"</string>
+    <string name="navigationbar_pressure_test_in_smart_view">"לא ניתן לבדוק לחץ בזמן השימוש ב'תצוגה חכמה'."</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">"לא ניתן לבדוק לחץ במצב 'תפעול ביד אחת'."</string>
+    <string name="navigationbar_pressure_test_in_multi_window">"לא ניתן לבדוק לחץ בתצוגת 'חלונות מרובים'."</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">לא ניתן לבדוק לחץ כאשר HDMI מחובר.</string>
+    <string name="navigationbar_pressure_test_guide">לחץ לחיצה ארוכה על לחצן הבית כדי לבדוק את הרגישות ללחץ.</string>
+    <string name="navigationbar_pressure_test">בדיקת לחץ</string>
+    <string name="navigationbar_pressure_sensitivity_title">לחץ לחיצה חזקה על מקש הבית</string>
+    <string name="navigationbar_pressure_sensitivity_summary">התאם את מידת הלחץ שתידרש ללחיצה ארוכה על לחצן הבית.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">מידת הלחץ: %1$d מתוך %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">השתמש בלחצן הבית גם כשהוא מוסתר, באמצעות לחיצה חזקה מהרגיל.</string>
+    <string name="navigationbar_pressure_low">נמוכה יותר</string>
+    <string name="navigationbar_pressure_high">גבוהה</string>
+    <string name="navigationbar_exit_pressure_test">צא מהבדיקה</string>
+</resources>

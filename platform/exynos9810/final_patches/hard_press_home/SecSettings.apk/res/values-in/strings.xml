@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Buka kunci dengan Tombol depan</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Tekan kuat tombol Depan ketika layar mati untuk membuka kunci ponsel.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Tidak tersedia ketika Tekan keras Tombol depan nonaktif</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Tidak dapat menguji tekanan saat menggunakan Pencerminan layar.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Tidak dapat menguji tekanan dalam Mode satu tangan.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Tidak dapat menguji tekanan dalam tampilan Multi window.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Tidak dapat menguji tekanan saat HDMI tersambung.</string>
+    <string name="navigationbar_pressure_test_guide">Tekan keras Tombol depan untuk mengetes sensitivitas tekanan.</string>
+    <string name="navigationbar_pressure_test">Tes tekanan</string>
+    <string name="navigationbar_pressure_sensitivity_title">Tekan kuat Tombol depan</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Sesuaikan jumlah tekanan yang diperlukan untuk menekan keras Tombol depan.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Level tekanan: %1$d dari %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Gunakan Tombol depan saat disembunyikan dengan menekan lebih keras daripada biasanya.</string>
+    <string name="navigationbar_pressure_low">Lebih lembut</string>
+    <string name="navigationbar_pressure_high">Lebih kuat</string>
+    <string name="navigationbar_exit_pressure_test">Keluar dari tes</string>
+</resources>

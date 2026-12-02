@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Lås upp med hemknappen</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Tryck hårt på hemknappen när skärmen är av för att kunna låsa upp telefonen.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Inte tillgängligt när Tryck hårt på hemknappen är avstängt</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Det går inte att testa trycket när Skärmspegling används.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Det går inte att testa trycket i enhandsläge.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Det går inte att testa trycket i vyn Flera fönster.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Det går inte att testa trycket när HDMI är anslutet.</string>
+    <string name="navigationbar_pressure_test_guide">Tryck hårt på hemknappen för att testa tryckkänsligheten.</string>
+    <string name="navigationbar_pressure_test">Trycktest</string>
+    <string name="navigationbar_pressure_sensitivity_title">Tryck hårt på hemknappen</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Justera hur mycket tryck som behövs för att trycka hårt på hemknappen.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Trycknivå: %1$d av %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Använd hemknappen när den är dold genom att trycka hårdare än vanligt.</string>
+    <string name="navigationbar_pressure_low">Lättare</string>
+    <string name="navigationbar_pressure_high">Starkare</string>
+    <string name="navigationbar_exit_pressure_test">Avsluta testet</string>
+</resources>

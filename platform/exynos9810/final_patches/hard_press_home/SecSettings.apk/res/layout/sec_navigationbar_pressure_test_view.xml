@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center|bottom" android:orientation="vertical" android:id="@id/pressure_test_container" android:background="@color/sec_widget_round_and_bgcolor" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center|top" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="@dimen/sec_widget_body_text_size" android:textColor="@color/pressure_test_description_color" android:id="@id/description" android:layout_width="match_parent" android:layout_height="@dimen/sec_widget_hard_press_desc_height" android:layout_marginTop="@dimen/sec_widget_hard_press_desc_margin_top" android:text="@string/navigationbar_pressure_test_guide" android:lineSpacingExtra="@dimen/sec_widget_body_text_line_spacing_extra" android:layout_marginStart="@dimen/pressure_gauge_description_margin" android:layout_marginEnd="@dimen/pressure_gauge_description_margin" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center|bottom" android:orientation="vertical" android:id="@id/pressure_test_image_container" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="@dimen/pressure_gauge_container_height" android:importantForAccessibility="no">
+            <FrameLayout android:layout_gravity="center_horizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no">
+                <ImageView android:layout_gravity="center" android:id="@id/home_bg_circle" android:visibility="visible" android:layout_width="308.0dp" android:layout_height="308.0dp" android:layout_marginTop="80.0dp" android:src="@drawable/sec_navigationbar_pressure_test_circle" android:alpha="0.2" android:importantForAccessibility="no" />
+                <ImageView android:layout_gravity="center" android:id="@id/home_pressure_circle" android:visibility="visible" android:layout_width="308.0dp" android:layout_height="308.0dp" android:layout_marginTop="80.0dp" android:src="@drawable/sec_navigationbar_pressure_test_circle" android:alpha="0.4" android:importantForAccessibility="no" />
+                <ImageView android:layout_gravity="center" android:id="@id/home_button" android:visibility="visible" android:layout_width="58.0dp" android:layout_height="58.0dp" android:layout_marginTop="80.0dp" android:src="@drawable/sec_navigationbar_pressure_test_home_button" android:importantForAccessibility="no" />
+                <ImageView android:layout_gravity="center" android:id="@id/home_ripple_circle" android:visibility="visible" android:layout_width="308.0dp" android:layout_height="308.0dp" android:layout_marginTop="80.0dp" android:src="@drawable/sec_navigationbar_pressure_test_ripple_circle" android:importantForAccessibility="no" />
+            </FrameLayout>
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

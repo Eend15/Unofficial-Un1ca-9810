@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Deblocare cu butonul Acasă</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Pentru a vă debloca telefonul, apăsați puternic butonul Acasă atunci când ecranul este oprit.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Indisponibil atunci când opțiunea Apăsare puternică buton Acasă este oprită</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Nu se poate testa presiunea în timpul utilizării funcției Oglindire ecran.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Nu se poate testa presiunea în Modul Utilizare cu o singură mână.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Nu se poate testa presiunea în Vizualizare pentru Ferestre multiple.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Nu se poate testa presiunea atunci când este conectat cablul HDMI.</string>
+    <string name="navigationbar_pressure_test_guide">Apăsați puternic butonul Acasă pentru a testa sensibilitatea la presiune.</string>
+    <string name="navigationbar_pressure_test">Test presiune</string>
+    <string name="navigationbar_pressure_sensitivity_title">Apăsați puternic butonul Acasă</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Ajustați presiunea necesară pentru a apăsa puternic butonul Acasă.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Nivel presiune: %1$d din %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Utilizați butonul Acasă atunci când este ascuns apăsând mai puternic decât de obicei.</string>
+    <string name="navigationbar_pressure_low">Mai ușor</string>
+    <string name="navigationbar_pressure_high">Mai puternic</string>
+    <string name="navigationbar_exit_pressure_test">Ieșire din test</string>
+</resources>

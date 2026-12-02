@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">ដោះសោ​ជាមួយ​គេហប៊ូតុង</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">ចុច​ខ្លាំង​លើ​គេហប៊ូតុង ខណៈពេល​អេក្រង់​រលត់ ដើម្បី​ដោះសោ​ទូរសព្ទ​របស់​អ្នក។</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">មិន​អាច​ប្រើ​បាន ខណៈពេល​បាន​បិទ ចុច​ខ្លាំង​លើ​គេហប៊ូតុង</string>
+    <string name="navigationbar_pressure_test_in_smart_view">មិន​អាច​ធ្វើ​តេស្ត​សម្ពាធ ខណៈពេល​កំពុង​ប្រើ Screen Mirroring។</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">មិន​អាច​ធ្វើ​តេស្ត​សម្ពាធ​ក្នុង​ទម្រង់​ប្រើ​ដៃ​ម្ខាង។</string>
+    <string name="navigationbar_pressure_test_in_multi_window">មិន​អាច​ធ្វើ​តេស្ត​សម្ពាធ​ក្នុង​ទិដ្ឋភាព​ពហុវីនដូវ។</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">មិន​អាច​ធ្វើ​តេស្ត​សម្ពាធ ខណៈពេល​បាន​ភ្ជាប់ HDMI។</string>
+    <string name="navigationbar_pressure_test_guide">ចុច​ខ្លាំង​លើ​គេហប៊ូតុង ដើម្បី​ធ្វើ​តេស្ត​ភាពចាប់​សម្ពាធ។</string>
+    <string name="navigationbar_pressure_test">តេស្ត​សម្ពាធ</string>
+    <string name="navigationbar_pressure_sensitivity_title">ចុច​ខ្លាំង​លើ​គេហប៊ូតុង</string>
+    <string name="navigationbar_pressure_sensitivity_summary">លៃតម្រូវ​បរិមាណ​នៃ​សម្ពាធ​ដែល​ត្រូវការ​ដើម្បី​ចុច​ខ្លាំង​លើ​គេហប៊ូតុង។</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">កម្រិត​សម្ពាធ៖ %1$d នៃ %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">ប្រើ​គេហប៊ូតុង ខណៈពេល​វា​ត្រូវ​បាន​លាក់ ដោយ​ចុច​ឲ្យ​ខ្លាំង​ជាង​ធម្មតា។</string>
+    <string name="navigationbar_pressure_low">ស្រាល​ជាង</string>
+    <string name="navigationbar_pressure_high">ខ្លាំង​ជាង</string>
+    <string name="navigationbar_exit_pressure_test">ចាកចេញ​ពី​តេស្ត</string>
+</resources>

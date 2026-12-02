@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Desblokeatu Botoi nagusiarekin</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Pantaila itzalita dagoenean, sakatu luze Hasiera botoia telefonoa desblokeatzeko.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Ez dago erabilgarri Sakatu luze Botoi nagusia aukera desaktibatuta dagoenean</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Ezin da probatu presioa Pantaila islatzea abian denean.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Ezin da probatu presioa Esku bakarreko moduan.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Ezin da probatu presioa Multiwindow ikuspegian.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Ezin da probatu presioa HDMI konektatuta dagoela.</string>
+    <string name="navigationbar_pressure_test_guide">Presio sentikortasuna probatzeko, sakatu luze Botoi nagusia.</string>
+    <string name="navigationbar_pressure_test">Presio proba</string>
+    <string name="navigationbar_pressure_sensitivity_title">Sakatu luze Botoi nagusia</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Egokitu Botoi nagusia luze sakatzeko behar den presioa.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Presio maila: %1$d/%2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Botoi nagusia ezkutatuta dagoela hura erabiltzeko, saka ezazu ohi baino sakonago.</string>
+    <string name="navigationbar_pressure_low">Arinago</string>
+    <string name="navigationbar_pressure_high">Sendoago</string>
+    <string name="navigationbar_exit_pressure_test">Irten probatik</string>
+</resources>

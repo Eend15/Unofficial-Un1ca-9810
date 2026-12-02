@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Avaekraani nupuga avamine</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Vajutage tugevalt avaekraani nuppu, kui ekraan on välja lülitatud, et avada oma telefoni lukk.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Pole saadaval, kui tugeva vajutamise avaekraani nupp on välja lülitatud</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Ekraani peegeldamist kasutades ei saa vajutamisjõudu testida.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Ühe käega kasutamise režiimis ei saa vajutamisjõudu testida.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Mitmikakna vaates ei saa vajutamisjõudu testida.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Vajutamisjõudu ei saa testida, kui HDMI on ühendatud.</string>
+    <string name="navigationbar_pressure_test_guide">Vajutage tugevalt avaekraani nuppu, et testida puudutamise tundlikkust.</string>
+    <string name="navigationbar_pressure_test">Vajutamisjõu test</string>
+    <string name="navigationbar_pressure_sensitivity_title">Vajutage tugevalt avaekr. nuppu</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Saate reguleerida avaekraani nupu tugeva vajutuse jaoks vajalikku survet.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Vajutamisjõud: %1$d/%2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Kasutage peidetud avaekraani nuppu, vajutades tavalisest tugevamalt.</string>
+    <string name="navigationbar_pressure_low">Kergem</string>
+    <string name="navigationbar_pressure_high">Tugevam</string>
+    <string name="navigationbar_exit_pressure_test">Välju testimisest</string>
+</resources>

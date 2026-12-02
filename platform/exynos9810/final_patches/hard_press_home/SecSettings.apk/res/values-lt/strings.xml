@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Atrakinti pradžios mygtuku</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Paspauskite pražios mygtuką, kai ekranas išjungtas, kad telefoną atrakintumėte.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Neveikia, kai pradžios mygtuko paspaudimas išjungtas</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Negalima patikrinti spaudimo naudojant ekrano dubliavimą.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Negalima patikrinti spaudimo veikiant valdymo viena ranka režimui.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Negalima patikrinti spaudimo kelių langų rodinyje.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Negalima patikrinti slėgio, kai prijungtas HDMI.</string>
+    <string name="navigationbar_pressure_test_guide">Paspauskite pradžios mygtuką ir patikrinkite jautrumą spaudimui.</string>
+    <string name="navigationbar_pressure_test">Spaudimo bandymas</string>
+    <string name="navigationbar_pressure_sensitivity_title">Stipriai spausk. pradžios mygt.</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Reguliuokite spaudimo stiprumą, kurio reikia pradžios mygtukui paspausti.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Spaudimo lygis: %1$d/%2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Naudokitės pradžios mygtuku, kai jis slepiamas; tiesiog tada spustelėkite jį stipriau nei įprastai.</string>
+    <string name="navigationbar_pressure_low">Švelniau</string>
+    <string name="navigationbar_pressure_high">Stipriau</string>
+    <string name="navigationbar_exit_pressure_test">Išjungti bandymą</string>
+</resources>

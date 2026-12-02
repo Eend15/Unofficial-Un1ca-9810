@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">بازگشایی قفل با دکمه صفحه اصلی</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">در حالی که صفحه خاموش است، دکمه صفحه اصلی را طولانی فشار دهید تا قفل تلفن باز شود.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">هنگامی‌که فشار محکم روی دکمه صفحه اصلی خاموش است،‌ در دسترس نیست</string>
+    <string name="navigationbar_pressure_test_in_smart_view">تست کردن فشار در حین اشتراک‌گذاری صفحه نمایش ممکن نیست.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">تست کردن فشار در حالت تک‌دستی ممکن نیست.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">تست کردن فشار در نمای چند پنجره‌ای ممکن نیست.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">وقتی HDMI متصل است، تست فشار ممکن نیست.</string>
+    <string name="navigationbar_pressure_test_guide">برای تست حساسیت فشار، روی دکمه صفحه اصلی محکم فشار دهید.</string>
+    <string name="navigationbar_pressure_test">تست فشار</string>
+    <string name="navigationbar_pressure_sensitivity_title">فشار محکم روی دکمه صفحه اصلی</string>
+    <string name="navigationbar_pressure_sensitivity_summary">مقدار فشار مورد نیاز برای فشار فیزیکی دکمه صفحه اصلی را تنظیم کنید.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">سطح فشار: %1$d از %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">وقتی دکمه صفحه اصلی مخفی است با فشار سخت‌تر از حالت عادی، از آن استفاده کنید.</string>
+    <string name="navigationbar_pressure_low">ملایم‌تر</string>
+    <string name="navigationbar_pressure_high">قوی‌تر</string>
+    <string name="navigationbar_exit_pressure_test">خروج از تست</string>
+</resources>

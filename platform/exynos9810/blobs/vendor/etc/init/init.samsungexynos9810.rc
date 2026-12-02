@@ -1139,9 +1139,9 @@ on fs
     chown system system /sys/class/timed_output/vibrator/enable
     chown system system /sys/class/timed_output/vibrator/intensity
     chown system system /sys/class/timed_output/vibrator/force_touch_intensity
-    write /sys/class/timed_output/vibrator/force_touch_intensity 3dvibr
-	write /sys/class/sec/tsp/cmd set_pressure_user_level,3dpress
-    write /sys/devices/virtual/sec/tsp/pressure_enable 3donoff	
+    write /sys/class/timed_output/vibrator/force_touch_intensity 10000
+    write /sys/class/sec/tsp/cmd set_pressure_user_level,3
+    write /sys/devices/virtual/sec/tsp/pressure_enable 1
 
 #load ecd firmware
     write /proc/ecd/load_firmware 1

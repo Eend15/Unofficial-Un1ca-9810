@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">用主屏幕按钮解锁</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">在屏幕关闭时用力按主屏幕按钮来解锁手机</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">【用力按主屏幕按钮】关闭时不可用</string>
+    <string name="navigationbar_pressure_test_in_smart_view">无法在使用屏幕共享期间测试压力</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">无法在单手模式中测试压力</string>
+    <string name="navigationbar_pressure_test_in_multi_window">无法在多窗口视图中测试压力</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">连接 HDMI 时无法测试压力</string>
+    <string name="navigationbar_pressure_test_guide">用力按主屏幕按钮来测试压力灵敏度。</string>
+    <string name="navigationbar_pressure_test">压力测试</string>
+    <string name="navigationbar_pressure_sensitivity_title">用力按主屏幕按钮</string>
+    <string name="navigationbar_pressure_sensitivity_summary">调整用力按主屏幕按钮时所需的压力值</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">压力等级：%1$d 级 (最高 %2$d 级)</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">在主屏幕按钮隐藏时，按下按钮需比平时更用力。</string>
+    <string name="navigationbar_pressure_low">较轻</string>
+    <string name="navigationbar_pressure_high">较强</string>
+    <string name="navigationbar_exit_pressure_test">退出测试</string>
+</resources>

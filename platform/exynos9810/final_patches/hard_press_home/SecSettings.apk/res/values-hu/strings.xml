@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Feloldás Kezdőlap gombbal</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">A telefon feloldásához nyomja meg erősen a Kezdőlap gombot, amikor ki van kapcsolva a képernyő.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Nem használható, amikor a Kezdőlap gomb erős megnyomása ki van kapcsolva</string>
+    <string name="navigationbar_pressure_test_in_smart_view">A Képernyőtükrözés használata közben nem tesztelhető a nyomás.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Egykezes módban nem tesztelhető a nyomás.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Több ablak nézetben nem tesztelhető a nyomás.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Amikor HDMI-kábel van csatlakoztatva, nem tesztelhető a nyomás.</string>
+    <string name="navigationbar_pressure_test_guide">A nyomásérzékenység teszteléséhez nyomja meg erősen a Kezdőlap gombot.</string>
+    <string name="navigationbar_pressure_test">Nyomásteszt</string>
+    <string name="navigationbar_pressure_sensitivity_title">Kezdőlap gomb erős nyomása</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Beállíthatja a Kezdőlap gomb erős megnyomáshoz szükséges nyomáserőt.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Nyomásszint: %2$d/%1$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Az elrejtett Kezdőlap gombot a szokásosnál erősebben megnyomva használhatja.</string>
+    <string name="navigationbar_pressure_low">Érzékenyebb</string>
+    <string name="navigationbar_pressure_high">Kevésbé érzékeny</string>
+    <string name="navigationbar_exit_pressure_test">Kilépés a tesztből</string>
+</resources>

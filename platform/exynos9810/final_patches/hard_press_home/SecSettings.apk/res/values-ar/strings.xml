@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">إلغاء القفل بزر الشاشة الرئيسية</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">اضغط بقوة على زر الشاشة الرئيسية فيما تكون الشاشة متوقفة عن التشغيل لإلغاء قفل هاتفك.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">غير متوفر عندما يكون زر الشاشة الرئيسية الذي يتم الضغط عليه بقوة متوقفاً عن التشغيل</string>
+    <string name="navigationbar_pressure_test_in_smart_view">يتعذر اختبار الضغط أثناء استخدام وضع الشاشة المعكوسة.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">يتعذر اختبار الضغط في وضع اليد الواحدة.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">يتعذر اختبار الضغط في العرض متعدد الإطارات.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">يتعذر اختبار الضغط عندما يكون كابل HDMI متصلاً.</string>
+    <string name="navigationbar_pressure_test_guide">اضغط بقوة على زر الشاشة الرئيسية لاختبار حساسية الضغط.</string>
+    <string name="navigationbar_pressure_test">اختبار الضغط</string>
+    <string name="navigationbar_pressure_sensitivity_title">الضغط بشدة على زر الشاشة الرئيسية</string>
+    <string name="navigationbar_pressure_sensitivity_summary">يمكنك تعديل مقدار الضغط اللازم للضغط بقوة على مفتاح الشاشة الرئيسية.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">مستوى الضغط: %1$d من %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">استخدم زر الشاشة الرئيسية في حال إخفائه بالضغط بشدة أكثر من المعتاد.</string>
+    <string name="navigationbar_pressure_low">أخف</string>
+    <string name="navigationbar_pressure_high">أقوى</string>
+    <string name="navigationbar_exit_pressure_test">إنهاء الاختبار</string>
+</resources>

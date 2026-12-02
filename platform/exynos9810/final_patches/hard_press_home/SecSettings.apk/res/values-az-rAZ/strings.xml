@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Əsas ekran düym ilə kiliddən aç</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Ekran sönülü olduqda Əsas ekran düyməsinə sıxıb saxlayın və telefonu kiliddən açın.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Əsas ekrana vurub saxlamaq sönülü olan zaman mövcud olmur</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Ekran əksetdirməsindən istifadə edən zaman təzyiqi yoxlamaq olmur.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Bir əlli rejimdə təzyiqi yoxlamaq olmur.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Çoxsaylı pəncərə görünüşündə təzyiqi yoxlamaq olmur.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI qoşulan zaman təzyiqi yoxlamaq olmur.</string>
+    <string name="navigationbar_pressure_test_guide">Təzyiq həssaslığını yoxlamaq üçün Əsas ekran düyməsinə vurub saxlayın.</string>
+    <string name="navigationbar_pressure_test">Məxfilik testi</string>
+    <string name="navigationbar_pressure_sensitivity_title">Əsas ekran düyməs vurub saxla</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Əsas düyməsinin sıxılması üçün lazım olan təzyiqi tənzimləyin.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Təzyiq səviyyəsi: %1$d / %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Həmişəkindən daha sərt vurmaqla gizli olan Əsas ekran düyməsindən istifadə edin.</string>
+    <string name="navigationbar_pressure_low">Daha yüngül</string>
+    <string name="navigationbar_pressure_high">Daha güclü</string>
+    <string name="navigationbar_exit_pressure_test">Test-dən çıx</string>
+</resources>

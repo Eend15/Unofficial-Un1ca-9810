@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Отключване с бутона за начало</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Натиснете силно бутона за начало, докато екранът е изключен, за да отключите телефона.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Не е достъпно, докато „Силно натискане на бутона за начало“ е изключено</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Не може да се тества налягането, докато се използва „Дублиране на екрана“.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Не може да се тества налягането в Режим за една ръка.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Не може да се тества налягането в изглед на много прозорци.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Не може да се тества налягането, докато HDMI е свързано.</string>
+    <string name="navigationbar_pressure_test_guide">Натиснете силно бутона за начало, за да тествате чувствителността на натиск.</string>
+    <string name="navigationbar_pressure_test">Тест за натиск</string>
+    <string name="navigationbar_pressure_sensitivity_title">Силно натискане на бутон начало</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Регулирайте силата на натиска, необходим за силно натискане на началния бутон.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Ниво на натиск: %1$d от %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Използвайте бутона за начало, когато е скрит, като натиснете по-силно от обикновено.</string>
+    <string name="navigationbar_pressure_low">По-леко</string>
+    <string name="navigationbar_pressure_high">По-силно</string>
+    <string name="navigationbar_exit_pressure_test">Изход от теста</string>
+</resources>

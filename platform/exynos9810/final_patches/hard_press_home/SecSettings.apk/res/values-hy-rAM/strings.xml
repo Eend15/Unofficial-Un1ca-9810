@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Արգելաբացել Սկզբի կոճակով</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Էկրանի անջատված ժամանակ ուժեղ սեղմել Սկզբի կոճակը՝ հեռախոսն արգելաբացելու համար:</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Մատչելի չէ, քանի դեռ «Ուժեղ սեղմել Սկզբի կոճակը» անջատված է</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Հնարավոր չէ ճնշումը փորձարկել Էկրանի արտապատկերում օգտագործելու ընթացքում:</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Հնարավոր չէ ճնշումը փորձարկել Մեկ ձեռքով գործողության ռեժիմում:</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Հնարավոր չէ ճնշումը փորձարկել Բազմապատուհան դիտման մեջ:</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Հնարավոր չէ փորձարկել ճնշումը, քանի դեռ HDMI-ը կապակցված է:</string>
+    <string name="navigationbar_pressure_test_guide">Ճնշման զգայնությունը փորձարկելու համար ուժեղ սեղմեք Սկզբի կոճակը:</string>
+    <string name="navigationbar_pressure_test">Ճնշման փորձարկում</string>
+    <string name="navigationbar_pressure_sensitivity_title">Ուժեղ սեղմել Սկզբի կոճակը</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Կարգավորել Սկզբի կոճակն ուժեղ սեղմելու համար անհրաժեշտ ճնշումը:</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Ճնշման մակարդակը՝ %1$d՝ %2$d-ից</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Օգտագործել Սկզբի կոճակը, երբ այն թաքցված է՝ սովորականից ավելի ուժեղ սեղմելով:</string>
+    <string name="navigationbar_pressure_low">Ավելի թեթև</string>
+    <string name="navigationbar_pressure_high">Ավելի ուժեղ</string>
+    <string name="navigationbar_exit_pressure_test">Դուրս գալ փորձարկումից</string>
+</resources>

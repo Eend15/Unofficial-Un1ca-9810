@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">ပင္မခလုတ္သံုး၍ ေသာ့ဖြင့္ပါ</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">ဖန္သားျပင္ ပိတ္ထားစဥ္ သင့္ဖုန္းကုိ ေသာ့ဖြင့္ရန္ ပင္မခလုတ္ကုိ ခပ္ျပင္းျပင္းႏွိပ္ပါ။</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">ပင္မခလုတ္ကုိ ခပ္ျပင္းျပင္းႏွိပ္ပါ အား ပိတ္ထားစဥ္ အသံုးျပဳ၍ မရႏုိင္ပါ</string>
+    <string name="navigationbar_pressure_test_in_smart_view">စခရင္ကုိ တီဗြီေပၚတြင္ျပသျခင္း ကို သံုးေနစဥ္ ဖိအားကို စမ္းသပ္၍ မရႏုိင္ပါ။</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">ဖိအားကို လက္တစ္ဖက္တည္း အေနအထားျဖင့္ စမ္းသပ္၍ မရႏုိင္ပါ။</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Multi window တြင္ ဖိအားကို စမ္းသပ္၍ မရနိုင္ပါ။</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI ကုိ ခ်ိတ္ဆက္ထားစဥ္ ဖိအားကို စမ္းသပ္၍ မရႏုိင္ပါ။</string>
+    <string name="navigationbar_pressure_test_guide">ဖိအား ထိရွလြယ္မႈကုိ စစ္ေဆးရန္ ပင္မခလုတ္ကုိ ခပ္ျပင္းျပင္းႏွိပ္ပါ။</string>
+    <string name="navigationbar_pressure_test">ဖိအား စစ္ေဆးမႈ</string>
+    <string name="navigationbar_pressure_sensitivity_title">ပင္မခလုတ္ကုိ ခပ္ျပင္းျပင္း ႏွိပ္ပါ</string>
+    <string name="navigationbar_pressure_sensitivity_summary">ပင္မခလုတ္ကုိ ခပ္ျပင္းျပင္းဖိရန္ လုိအပ္သည့္ ဖိအားပမာဏကုိ ခ်ိန္ညႇိပါ။</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">ဖိအား အဆင့္ : %2$d ၏ %1$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">ပင္မခလုတ္အား ေဖ်ာက္ထားခ်ိန္တြင္ ပုံမွန္ထက္ ပိုျပင္းထန္စြာဖိႏွိပ္ထားျခင္းျဖင့္ အသုံးျပဳပါ။</string>
+    <string name="navigationbar_pressure_low">ပို၍ အေရာင္ေဖ်ာ့</string>
+    <string name="navigationbar_pressure_high">ပုိျပင္းထန္</string>
+    <string name="navigationbar_exit_pressure_test">စစ္ေဆးမႈမွ ထြက္ပါ</string>
+</resources>

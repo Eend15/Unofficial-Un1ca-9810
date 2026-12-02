@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Бастапқы түймесімен құлпын ашу</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Экран телефон құлпын ашу үшін өшірулі болған кезде Басты түймеге қатты басыңыз.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">“Бастапқы түймесін қатты басу” опциясы өшірулі кезде қолжетімді емес</string>
+    <string name="navigationbar_pressure_test_in_smart_view">\"Экранды қайталап көрсету\" режимін пайдалану кезінде қысымды тексеру мүмкін емес.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">“Бір қолмен” режимінде қысымды тексеру мүмкін емес.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">“Көп терезе” көрінісінде қысымды тексеру мүмкін емес.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI қосулы кезде қысымды тексеру мүмкін емес.</string>
+    <string name="navigationbar_pressure_test_guide">Басу сезгіштігін тексеру үшін “Бастапқы” түймесін қатты басыңыз.</string>
+    <string name="navigationbar_pressure_test">Қысымды тексеру</string>
+    <string name="navigationbar_pressure_sensitivity_title">“Бастапқы” түймесін қатты басу</string>
+    <string name="navigationbar_pressure_sensitivity_summary">“Бастапқы” түймесін қатты басу үшін қажетті қысым мөлшерін реттеу.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Қысым деңгейі: %2$d ішінен %1$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">“Бастапқы” түймесі жасырулы кезде оны әдеттегіден қаттырақ басу арқылы пайдаланыңыз.</string>
+    <string name="navigationbar_pressure_low">Жайырақ</string>
+    <string name="navigationbar_pressure_high">Қаттырақ</string>
+    <string name="navigationbar_exit_pressure_test">Тексеруден шығу</string>
+</resources>

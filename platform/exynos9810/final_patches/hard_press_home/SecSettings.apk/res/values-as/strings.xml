@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">গৃহ বুটামৰ সৈতে আনলক কৰক</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">আপোনাৰ ফোন আনলক কৰিবলৈ স্ক্ৰীণখন অফ থকাৰ সময়ত গৃহ বুটামটো জোৰকৈ দবাওক।</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">গৃহ বুটামটো জোৰকৈ দবাওক অফ হৈ থাকোতে উপলব্ধ নহয়</string>
+    <string name="navigationbar_pressure_test_in_smart_view">"স্ক্ৰীণ মিৰ'ৰিং ব্যৱহাৰ কৰি থাকোতে চাপ পৰীক্ষা কৰিব নোৱাৰে।"</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">"এহতীয়া ম'ডত চাপ পৰীক্ষা কৰিব নোৱাৰে।"</string>
+    <string name="navigationbar_pressure_test_in_multi_window">"মাল্টি উইণ্ড' দৰ্শনত চাপ পৰীক্ষা কৰিব নোৱাৰে।"</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI সংযোগ হৈ থাকোতে চাপ পৰীক্ষা কৰিব নোৱাৰে।</string>
+    <string name="navigationbar_pressure_test_guide">চাপৰ সংবেদনশীলতা পৰীক্ষা কৰিবলৈ গৃহ বুটামটো জোৰকৈ টিপক।</string>
+    <string name="navigationbar_pressure_test">চাপৰ পৰীক্ষা</string>
+    <string name="navigationbar_pressure_sensitivity_title">গৃহ বুটোমটো জোৰকৈ দবাওক</string>
+    <string name="navigationbar_pressure_sensitivity_summary">গৃহ বুটামটো জোৰকৈ দবাবলৈ প্ৰয়োজনীয় চাপৰ পৰিমাণ মলাওক।</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">চাপৰ স্তৰ: %2$d-ৰ %1$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">ইয়াক ব্যৱহাৰতকৈ জোৰকৈ দবাই লুকুৱাই থাকোতে গৃহ বুটামটো ব্যৱহাৰ কৰক।</string>
+    <string name="navigationbar_pressure_low">মসৃণকৈ</string>
+    <string name="navigationbar_pressure_high">শক্তিশালী</string>
+    <string name="navigationbar_exit_pressure_test">পৰীক্ষা প্ৰস্থান কৰক</string>
+</resources>

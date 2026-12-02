@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Asosiy tugma b-n blk. chiqar</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Telefonni blokdan chiqarish uchun ekran o‘chiqligida Asosiy tugmani qattiq bosing.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Asosiy tugmani qattiq bosish o‘chirilganda, foydalanib bo‘lmaydi</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Ekranni aks ettirish ishlatilayotganda, bosimni sinab bo‘lmaydi.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Bir qo‘lli rejimda bosimni sinab bo‘lmaydi.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Ko‘p oynali ko‘rinishda bosimni sinab bo‘lmaydi.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI ulangan vaqtda bosimni sinab bo‘lmaydi.</string>
+    <string name="navigationbar_pressure_test_guide">Bosim sezuvchanligini sinab ko‘rish uchun Asosiy tugmani qattiq bosing.</string>
+    <string name="navigationbar_pressure_test">Bosim sinovi</string>
+    <string name="navigationbar_pressure_sensitivity_title">Asosiy tugmani qattiq bosish</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Asosiy tugmani bosish uchun zarur bo‘lgan bosim miqdorini sozlang.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Bosim darajasi: %1$d/%2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Asosiy tugmani odatdagidan qattiqroq bosish orqali yashirilganda undan foydalaning.</string>
+    <string name="navigationbar_pressure_low">Yengilroq</string>
+    <string name="navigationbar_pressure_high">Kuchliroq</string>
+    <string name="navigationbar_exit_pressure_test">Sinovdan chiqish</string>
+</resources>

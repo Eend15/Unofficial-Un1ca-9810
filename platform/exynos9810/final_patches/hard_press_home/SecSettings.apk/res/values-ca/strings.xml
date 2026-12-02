@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Desbloquejar amb el botó Inici</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">"Prem el botó d'Inici durant una estona mentre la pantalla estigui apagada per desbloquejar el telèfon."</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">No està disponible mentre Prémer el botó Inici durant una estona estigui desactivat</string>
+    <string name="navigationbar_pressure_test_in_smart_view">"No es pot provar la pressió mentre s'utilitzi Screen Mirroring."</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">No es pot provar la pressió en el mode Amb una mà.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">No es pot provar la pressió en la vista Multiwindow.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">No es pot provar la pressió mentre el cable HDMI estigui connectat.</string>
+    <string name="navigationbar_pressure_test_guide">Premi el botó Inici durant una estona per provar la sensibilitat de la pressió.</string>
+    <string name="navigationbar_pressure_test">Prova de pressió</string>
+    <string name="navigationbar_pressure_sensitivity_title">Prémer botó Inici durant estona</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Ajusti la quantitat de pressió necessària per prémer el botó Inici durant una estona.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Nivell de pressió: %1$d de %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Utilitzi el botó Inici mentre estigui ocultat prement més estona que normalment.</string>
+    <string name="navigationbar_pressure_low">Més suau</string>
+    <string name="navigationbar_pressure_high">Més fort</string>
+    <string name="navigationbar_exit_pressure_test">Sortir de la prova</string>
+</resources>

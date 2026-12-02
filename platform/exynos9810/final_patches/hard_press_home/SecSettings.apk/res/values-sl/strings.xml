@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Odklepanje z gumbom Domov</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Močno pritisnite gumb Domov, medtem ko je zaslon izklopljen, da odklenete telefon.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Ni na voljo, ko je močno pritiskanje gumba Domov izklopljeno</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Pritiska ni mogoče preizkusiti med uporabo funkcije Zrcaljenje zaslona.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Pritiska ni mogoče preizkusiti v načinu enoročnega upravljanja.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Pritiska ni mogoče preizkusiti v pogledu Več oken.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Pritiska ni mogoče preizkusiti, medtem ko je HDMI priključen.</string>
+    <string name="navigationbar_pressure_test_guide">Za preskus občutljivosti pritiska močno pritisnite gumb Domov.</string>
+    <string name="navigationbar_pressure_test">Preskus tlaka</string>
+    <string name="navigationbar_pressure_sensitivity_title">Močno pritisnite gumb Domov</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Prilagodite moč pritiska, ki je potreben za močan pritisk gumba Domov.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Tlak: %1$d od %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Uporabite gumb Domov, ko je skrit, tako da pritisnete močneje kot običajno.</string>
+    <string name="navigationbar_pressure_low">Svetlejše</string>
+    <string name="navigationbar_pressure_high">Močneje</string>
+    <string name="navigationbar_exit_pressure_test">Zapusti preskus</string>
+</resources>

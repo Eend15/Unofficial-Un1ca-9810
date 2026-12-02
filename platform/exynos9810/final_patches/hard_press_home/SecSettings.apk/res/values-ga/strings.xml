@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Díghlasáil le cnaipe Baile</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">"Brúigh an cnaipe Baile go láidir agus an scáileán as le d'fhón a dhíghlasáil."</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Ní ar fáil agus cnaipe Brúigh láidir Baile casta as</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Ní féidir an brú a thástáil agus Scáthánú scáileáin á úsáid.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Ní féidir an brú a thástáil i Mód leathláimhe.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Ní féidir an brú a thástáil san amharc Ilfhuinneog.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Ní féidir an brú a thástáil agus HDMI ceangailte.</string>
+    <string name="navigationbar_pressure_test_guide">Brúigh an cnaipe Baile go láidir leis an mbrú-íogaireacht a thástáil.</string>
+    <string name="navigationbar_pressure_test">Tástáil bhrú</string>
+    <string name="navigationbar_pressure_sensitivity_title">Brúigh an cnaipe Baile go láidir</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Ceartaigh an méid brú is gá leis an gcnaipe Baile a bhrú go láidir.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Leibhéal brú: %1$d as %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Úsáid an cnaipe Baile agus é folaithe trína bhrú níos láidre ná mar is gnách.</string>
+    <string name="navigationbar_pressure_low">Níos éadroime</string>
+    <string name="navigationbar_pressure_high">Níos láidre</string>
+    <string name="navigationbar_exit_pressure_test">Scoir tástáil</string>
+</resources>

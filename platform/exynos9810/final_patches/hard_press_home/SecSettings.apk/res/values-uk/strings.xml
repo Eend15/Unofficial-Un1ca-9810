@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Розблокув. кнопкою «Головна»</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Сильно натисніть кнопку «Головна», коли екран вимкнено, щоб розблокувати телефон.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Недоступно, коли вимкнено сильне натискання клавіші «Домашня»</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Неможливо тестувати чутливість натиску в режимі «Дублювання екрана».</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Неможливо тестувати чутливість натиску в режимі використання однією рукою.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Неможливо тестувати чутливість натиску в режимі перегляду декількох вікон.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Неможливо протестувати чутливість до натиснення, коли підключено кабель HDMI.</string>
+    <string name="navigationbar_pressure_test_guide">Щоб перевірити чутливість кнопки «Домашній» до натиску, сильно натисніть її.</string>
+    <string name="navigationbar_pressure_test">Тестувати чутливість натиску</string>
+    <string name="navigationbar_pressure_sensitivity_title">Сильне натиск. клав. «Головна»</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Налаштуйте силу, з якою необхідно натискати кнопку «Головна».</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Рівень чутливості до натиску: %1$d з %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Щоб використовувати клавішу «Домашня», поки її приховано, натисніть на неї сильніше, ніж зазвичай.</string>
+    <string name="navigationbar_pressure_low">Слабше</string>
+    <string name="navigationbar_pressure_high">Сильніше</string>
+    <string name="navigationbar_exit_pressure_test">Вийти з тестування</string>
+</resources>

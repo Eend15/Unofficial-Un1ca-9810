@@ -44,4 +44,16 @@ HEX_PATCH "$WORK_DIR/vendor/bin/hw/android.hardware.audio.service" \
     "2f6465762f766e6462696e64657200" \
     "2f6465762f62696e64657200000000"
 
+# Skip 5-second blocking AServiceManager_getService("ISehCodecSolution/default") on /dev/vndbinder
+# when secmm.codecsolution.ready=1; prevents GraphicBufferSource / MotionPhoto 5s compose timeout.
+HEX_PATCH "$WORK_DIR/vendor/lib/libcodecsolutionhelper_vendor.so" "9df81000312819d10020" "9df81000312819e00020"
+HEX_PATCH "$WORK_DIR/vendor/lib64/libcodecsolutionhelper_vendor.so" "e88340391fc50071a1020054" "e88340391fc5007115000014"
+
+# The legacy OMX encoders send recording through ACodec::reconfigEncoder4OtherApps, which the
+# Codec2-only donor never reaches. It freads 512 bytes into a 255-byte buffer, so FORTIFY aborts
+# mediaserver on every hardware recording (UHD 60 "Kan opname niet opslaan"). Read at most 254 bytes.
+# The same code exists twice in the library.
+HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" "2100805202408052e30314aa" "21008052c21f8052e30314aa"
+HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" "2100805202408052e30314aa" "21008052c21f8052e30314aa"
+
 LOG_STEP_OUT

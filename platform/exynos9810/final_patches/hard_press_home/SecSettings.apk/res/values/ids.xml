@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <id name="pressure_low" />
+    <id name="pressure_seekbar" />
+    <id name="pressure_high" />
+    <id name="seekbar_container" />
+    <id name="home_ripple_circle" />
+    <id name="pressure_test_image_container" />
+    <id name="home_pressure_circle" />
+    <id name="pressure_test_container" />
+    <id name="home_bg_circle" />
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Үндсэн товчоор түгжээ тайлах</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Дэлгэц унтарсан үед Үндсэн товчлуурыг чанга дараад утасныхаа түгжээг тайлна уу.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Чанга дарах Үндсэн товч идэвхгүй үед боломжгүй</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Дэлгэцийн толин тусгал ашиглах үед даралтын сорилт хийх боломжгүй.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Нэг гарын горимд даралтыг турших боломжгүй.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Олон цонхны харагдац дахь даралтыг турших боломжгүй.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">HDMI холбогдсон үед даралтыг турших боломжгүй.</string>
+    <string name="navigationbar_pressure_test_guide">Үндсэн товчийг чанга дараа даралт мэдрэгчийг туршина уу.</string>
+    <string name="navigationbar_pressure_test">Даралтын сорил</string>
+    <string name="navigationbar_pressure_sensitivity_title">Үндсэн товчийг чанга дар</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Үндсэн товчийг чанга дарах даралтын хэмжээг тааруул.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Даралтын түвшин: %2$d-с %1$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Үндсэн товч нуугдсан бол ердийнхөөс чанга дараад ашигла.</string>
+    <string name="navigationbar_pressure_low">Хөнгөн</string>
+    <string name="navigationbar_pressure_high">Хүчтэй</string>
+    <string name="navigationbar_exit_pressure_test">Сорилоос гарах</string>
+</resources>

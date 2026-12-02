@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="navigationbar_unlock_with_home_btn_title">Ôdblokuj bez knefel ekr.bazowego</string>
+    <string name="navigationbar_unlock_with_home_btn_summary">Tyknij fest knefel ekranu sztartowego, kej ekran je wyłōnczōny, coby ôdbloknōńć telefōn.</string>
+    <string name="navigationbar_unlock_with_home_btn_disable_summary">Niy do chycynio po wyłōnczyniu sztalowania Fest tyknij knefel ekranu sztartowego</string>
+    <string name="navigationbar_pressure_test_in_smart_view">Niy idzie testować presy bez czas używanio trybu Ôdbicie zdrzadlane.</string>
+    <string name="navigationbar_pressure_test_in_one_hand_mode">Niy idzie testować presy w trybie ôbsugi bez jedna rynka.</string>
+    <string name="navigationbar_pressure_test_in_multi_window">Niy idzie testować presy we widoku Wiela ôkyn.</string>
+    <string name="navigationbar_pressure_test_in_hdmi_connection">Niy idzie testować presy kej podepniyntŏ je lica HDMI.</string>
+    <string name="navigationbar_pressure_test_guide">Fest naciś knefel ekranu bazowego, cob przetestować wrŏżliwość na druk.</string>
+    <string name="navigationbar_pressure_test">Test ciśniynio</string>
+    <string name="navigationbar_pressure_sensitivity_title">Fest naciś kenefel ekranu bazowego</string>
+    <string name="navigationbar_pressure_sensitivity_summary">Napasuj druk potrzebny do fest ściśniyńciŏ knefla ekranu bazowego.</string>
+    <string name="navigationbar_pressure_sensitivity_level_summary">Poziōm ciśniynio: %1$d z %2$d</string>
+    <string name="navigationbar_pressure_sensitivity_description_off">Coby użyć skrytego knefla ekranu bazowego, naciś go barzij fest niż normalnie.</string>
+    <string name="navigationbar_pressure_low">Leksij</string>
+    <string name="navigationbar_pressure_high">Feścij</string>
+    <string name="navigationbar_exit_pressure_test">Skōńcz test</string>
+</resources>
