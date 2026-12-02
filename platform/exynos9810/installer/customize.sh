@@ -86,3 +86,5 @@ if "retrying once" not in s:
 s = s.replace('"/tmp/exynos9810/kernel.zip", "META-INF/com/google/android/*", "-d"', '"/tmp/exynos9810/kernel.zip", "-d"')
 p.write_text(s)
 PY
+
+[ -f "$SRC_DIR/platform/exynos9810/installer/up_param.bin" ] && cp -a "$SRC_DIR/platform/exynos9810/installer/up_param.bin" "$WORK_DIR/exynos9810/up_param.bin"

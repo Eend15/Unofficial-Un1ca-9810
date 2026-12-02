@@ -1,3 +1,5 @@
+ui_print("Writing modern Samsung Galaxy boot logo (UP_PARAM)...");
+package_extract_file("exynos9810/up_param.bin", "/dev/block/platform/11120000.ufs/by-name/UP_PARAM");
 ui_print("Writing Exynos9810 boot ramdisk...");
 package_extract_file("exynos9810/ramdisk.img", "/dev/block/platform/11120000.ufs/by-name/BOOT");
 ui_print("Installing Exynos9810 kernel zip...");

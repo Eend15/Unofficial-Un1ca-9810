@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <feature name="com.samsung.feature.hrm"/>
+    <permission name="com.samsung.permission.HRM_EXT"/>
+    <permission name="com.samsung.permission.SSENSOR"/>
+</permissions>

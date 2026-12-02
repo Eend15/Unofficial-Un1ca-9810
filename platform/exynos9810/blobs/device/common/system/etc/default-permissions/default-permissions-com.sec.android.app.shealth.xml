@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<exceptions>
+    <exception package="com.sec.android.app.shealth">
+        <permission name="android.permission.BODY_SENSORS" fixed="false"/>
+        <permission name="android.permission.BODY_SENSORS_BACKGROUND" fixed="false"/>
+        <permission name="com.samsung.permission.SSENSOR" fixed="false"/>
+        <permission name="com.samsung.permission.HRM_EXT" fixed="false"/>
+    </exception>
+</exceptions>

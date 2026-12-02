@@ -24,6 +24,13 @@ PY
 # 2. Remove stale Android 10 NFC JNI (Android 17 uses com.android.nfcservices APEX)
 DELETE_FROM_WORK_DIR "system" "system/lib64/libnfc_nci_jni.so"
 
+# 2b. ACodec::reconfigEncoder4OtherApps freads 512 bytes into a 255-byte buffer. Only the OMX encoder
+# path reaches it (the S24 FE uses Codec2), so on 9810 FORTIFY aborts mediaserver whenever video
+# recording is prepared and the camera's video preview freezes. Read at most 254 bytes.
+HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
+    "2100805202408052e30314aae41f8052" \
+    "21008052c21f8052e30314aae41f8052"
+
 # 3. Fix SystemUI BasicRune corner round & SDHMS SIOP policy filename
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SYSTEMUI_CONFIG_CORNER_ROUND" "2.0"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SYSTEM_CONFIG_SIOP_POLICY_FILENAME" "siop_r12s_s5e9945"
@@ -89,6 +96,13 @@ echo 5 > /proc/sys/vm/dirty_background_ratio 2>/dev/null
 echo 80 > /proc/sys/vm/vfs_cache_pressure 2>/dev/null
 echo 10 > /proc/sys/vm/stat_interval 2>/dev/null
 echo 0 > /proc/sys/vm/page-cluster 2>/dev/null
+
+# Sync default_device_name with target brand name (fixes dirty-flash SM-S721B / Galaxy S24 FE)
+BRAND="$(sed -n 's/.*<SEC_FLOATING_FEATURE_SETTINGS_CONFIG_BRAND_NAME>\([^<]*\)<.*/\1/p' /system/etc/floating_feature.xml | head -n 1)"
+CUR_DEF="$(settings get global default_device_name 2>/dev/null)"
+if [ -n "$BRAND" ] && { [ -z "$CUR_DEF" ] || [ "$CUR_DEF" = "null" ] || [ "$CUR_DEF" = "SM-S721B" ] || [ "$CUR_DEF" = "Galaxy S24 FE" ]; }; then
+    settings put global default_device_name "$BRAND" 2>/dev/null
+fi
 SH
 chmod 755 "$WORK_DIR/system/system/bin/un1ca_exynos9810_perf.sh"
 SET_METADATA "system" "system/bin/un1ca_exynos9810_perf.sh" 0 2000 755 "u:object_r:system_file:s0"
@@ -99,6 +113,82 @@ on property:sys.boot_completed=1
 RC
 chmod 644 "$WORK_DIR/system/system/etc/init/un1ca_exynos9810_perf.rc"
 SET_METADATA "system" "system/etc/init/un1ca_exynos9810_perf.rc" 0 0 644 "u:object_r:system_file:s0"
+
+# 7. Samsung Health heart rate / SpO2 with the MAX86915 sensor
+# Samsung Health only measures through Samsung's HealthService, which the S24 FE does not ship.
+# Take it and its permissions from the device's own stock firmware, plus the HRM permission
+# definitions, and grant Samsung Health its body sensor permissions once per boot.
+ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/priv-app/HealthService" 0 0 755 "u:object_r:system_file:s0"
+for REL in \
+    "etc/permissions/android.hardware.sensor.heartrate.xml" \
+    "etc/permissions/privapp-permissions-com.sec.android.app.shealth.xml" \
+    "etc/permissions/privapp-permissions-com.sec.android.service.health.xml"; do
+    ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/$REL" 0 0 644 "u:object_r:system_file:s0"
+done
+COMMON_BLOBS="$SRC_DIR/platform/exynos9810/blobs/device/common/system"
+for REL in \
+    "etc/permissions/com.samsung.permission.HRM_EXT.xml" \
+    "etc/default-permissions/default-permissions-com.sec.android.app.shealth.xml"; do
+    mkdir -p "$(dirname "$WORK_DIR/system/system/$REL")"
+    cp -f "$COMMON_BLOBS/$REL" "$WORK_DIR/system/system/$REL" || ABORT "Missing $REL"
+    SET_METADATA "system" "system/$REL" 0 0 644 "u:object_r:system_file:s0"
+done
+install -D -m 755 "$MODPATH/health/unica_health_sensor_grant.sh" "$WORK_DIR/system/system/bin/unica_health_sensor_grant.sh"
+install -D -m 644 "$MODPATH/health/unica_health_sensor_grant.rc" "$WORK_DIR/system/system/etc/init/unica_health_sensor_grant.rc"
+SET_METADATA "system" "system/bin/unica_health_sensor_grant.sh" 0 2000 755 "u:object_r:system_file:s0"
+SET_METADATA "system" "system/etc/init/unica_health_sensor_grant.rc" 0 0 644 "u:object_r:system_file:s0"
+unset COMMON_BLOBS REL
+
+# 8. Install & bridge stock LED Cover Icon Editor (starlte/star2lte/crownlte)
+LED_APK_NAME=""
+case "$TARGET_CODENAME" in
+    starlte|star2lte) LED_APK_NAME="LedCoverAppStar" ;;
+    crownlte)         LED_APK_NAME="LedCoverAppCrown" ;;
+esac
+if [ -n "$LED_APK_NAME" ]; then
+    LED_SRC="$SRC_DIR/platform/exynos9810/blobs/device/$TARGET_CODENAME/system/priv-app/$LED_APK_NAME/$LED_APK_NAME.apk"
+    LED_PERM="$SRC_DIR/platform/exynos9810/blobs/device/$TARGET_CODENAME/system/etc/permissions/privapp-permissions-com.samsung.android.app.ledcoverdream.xml"
+    if [ -f "$LED_PERM" ]; then
+        mkdir -p "$WORK_DIR/system/system/etc/permissions"
+        cp -f "$LED_PERM" "$WORK_DIR/system/system/etc/permissions/privapp-permissions-com.samsung.android.app.ledcoverdream.xml"
+        chmod 644 "$WORK_DIR/system/system/etc/permissions/privapp-permissions-com.samsung.android.app.ledcoverdream.xml"
+        SET_METADATA "system" "system/etc/permissions/privapp-permissions-com.samsung.android.app.ledcoverdream.xml" 0 0 644 "u:object_r:system_file:s0"
+    fi
+    if [ -f "$LED_SRC" ]; then
+        LED_DST_REL="system/priv-app/$LED_APK_NAME/$LED_APK_NAME.apk"
+        mkdir -p "$(dirname "$WORK_DIR/system/$LED_DST_REL")"
+        cp -f "$LED_SRC" "$WORK_DIR/system/$LED_DST_REL"
+        chmod 644 "$WORK_DIR/system/$LED_DST_REL"
+        SET_METADATA "system" "system/priv-app/$LED_APK_NAME" 0 0 755 "u:object_r:system_file:s0"
+        SET_METADATA "system" "$LED_DST_REL" 0 0 644 "u:object_r:system_file:s0"
+        LED_APK_DIR="$APKTOOL_DIR/$LED_DST_REL"
+        if [ ! -d "$LED_APK_DIR" ]; then
+            "$TOOLS_DIR/bin/apktool" d -r -j 1 -o "$LED_APK_DIR" "$WORK_DIR/system/$LED_DST_REL" || ABORT "Failed to decode $LED_APK_NAME"
+        fi
+        LOG "- Bridging $LED_APK_NAME to One UI 9 Samsung NFC service"
+        python3 "$MODPATH/ledcover/patch_led_icon_editor.py" "$LED_APK_DIR" "$MODPATH/ledcover/bridge" || ABORT "Failed to patch $LED_APK_NAME"
+    fi
+fi
+unset LED_APK_NAME LED_SRC LED_PERM LED_DST_REL LED_APK_DIR
+
+# 9. Remove crashing FaceService & unsupported eSIM/EuiccGoogle (saves ~140 MB RAM & stops SIGSEGV loop)
+for REL in \
+    "system/priv-app/FaceService" \
+    "system/priv-app/smartfaceservice" \
+    "system/system_ext/overlay/smartfaceservice_overlay.apk" \
+    "system/etc/sysconfig/preinstalled-packages-com.samsung.faceservice.xml" \
+    "system/priv-app/EuiccGoogle" \
+    "system/etc/autoinstalls/autoinstalls-com.google.android.euicc.xml" \
+    "system/etc/default-permissions/default-permissions-com.google.android.euicc.xml" \
+    "system/etc/permissions/privapp-permissions-com.samsung.euicc.mep.xml" \
+    "system/etc/permissions/privapp-permissions-google-euicc.xml"; do
+    DELETE_FROM_WORK_DIR "system" "$REL"
+done
+unset REL
+
+# 10. Apply Exynos9810 ART (SystemUI speed) & 4GB/6GB DHA cached-process RAM policy
+python3 "$MODPATH/performance_policy.py" --work-dir "$WORK_DIR" --target "$TARGET_CODENAME" --apply \
+    || ABORT "performance_policy.py failed"
 
 LOG_STEP_OUT
 
