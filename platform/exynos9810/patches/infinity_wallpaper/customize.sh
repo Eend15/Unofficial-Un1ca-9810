@@ -1,5 +1,5 @@
 # Galaxy S9 native 3D gyro Infinity Wallpapers (5 colors: Blue, Gold, Pink, Purple, Gray)
-# + One UI 9 AODService_v80 transition stars bridge + S9AodWallpaperPolicy
+# followed by donor S24 FE wallpapers + One UI 9 AODService_v80 transition stars bridge + S9AodWallpaperPolicy
 PAYLOAD_DIR="${INFINITY_PAYLOAD_DIR:-}"
 if [ -z "$PAYLOAD_DIR" ]; then
     for cand in \
@@ -14,20 +14,31 @@ if [ -z "$PAYLOAD_DIR" ]; then
 fi
 
 if [ -n "$PAYLOAD_DIR" ]; then
-    LOG_STEP_IN "- Installing native 3D gyro S9 Infinity wallpaper engine & 5-color catalog"
-    for APP in SpriteWallpaper wallpaper-res; do
-        CACHE="$APKTOOL_DIR/system/priv-app/$APP/$APP.apk"
-        [ -d "$CACHE" ] && rm -rf -- "$CACHE"
-        ADD_TO_WORK_DIR "$PAYLOAD_DIR" "system" \
-            "system/priv-app/$APP/$APP.apk" 0 0 644 "u:object_r:system_file:s0"
-        rm -rf -- "$WORK_DIR/system/system/priv-app/$APP/oat"
-    done
+    LOG_STEP_IN "- Installing native 3D gyro S9 Infinity engine & merging 5 Infinity + S24 FE wallpapers"
+    CACHE="$APKTOOL_DIR/system/priv-app/SpriteWallpaper/SpriteWallpaper.apk"
+    [ -d "$CACHE" ] && rm -rf -- "$CACHE"
+    ADD_TO_WORK_DIR "$PAYLOAD_DIR" "system" \
+        "system/priv-app/SpriteWallpaper/SpriteWallpaper.apk" 0 0 644 "u:object_r:system_file:s0"
+    rm -rf -- "$WORK_DIR/system/system/priv-app/SpriteWallpaper/oat"
 
     # Guard ACTION_UNLOCK against non-interactive screen-off events in One UI 9
     DECODE_APK "system" "system/priv-app/SpriteWallpaper/SpriteWallpaper.apk"
     python3 "$MODPATH/patch_oneui9_aod_stars.py" --sprite \
         "$APKTOOL_DIR/system/priv-app/SpriteWallpaper/SpriteWallpaper.apk" \
         || ABORT "Failed to patch SpriteWallpaper.apk for One UI 9 Home-to-AOD transition"
+
+    # Keep donor S24 FE wallpaper-res.apk and inject only the 5 S9 Infinity videos + catalog entries first
+    DECODE_APK "system" "system/priv-app/wallpaper-res/wallpaper-res.apk"
+    _WP_DIR="$APKTOOL_DIR/system/priv-app/wallpaper-res/wallpaper-res.apk"
+    unzip -q -o -j "$PAYLOAD_DIR/system/priv-app/wallpaper-res/wallpaper-res.apk" \
+        'res/raw/video_001.mp4' 'res/raw/video_002.mp4' 'res/raw/video_003.mp4' \
+        'res/raw/video_004.mp4' 'res/raw/video_005.mp4' \
+        -d "$_WP_DIR/res/raw" || ABORT "Failed to extract S9 Infinity video_001..005.mp4"
+    python3 "$MODPATH/merge_catalog.py" \
+        "$_WP_DIR/res/raw/resources_info.json" \
+        "$_WP_DIR/res/raw/E12-resources_info.json" \
+        || ABORT "Failed to merge S9 Infinity + S24 FE wallpaper catalog"
+    unset _WP_DIR
 
     # Enable INFINITY + fullscreen AOD transition stars floating features
     SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_LCD_CONFIG_AOD_FULLSCREEN" "1"
@@ -49,4 +60,4 @@ if [ -f "$WORK_DIR/system/system/priv-app/AODService_v80/AODService_v80.apk" ]; 
     LOG_STEP_OUT
 fi
 
-unset PAYLOAD_DIR APP CACHE
+unset PAYLOAD_DIR CACHE
