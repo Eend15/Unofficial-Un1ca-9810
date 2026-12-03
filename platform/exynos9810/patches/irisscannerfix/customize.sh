@@ -64,6 +64,8 @@ if [ -d "$SYS/system_ext/etc/selinux" ]; then
 fi
 
 SET_METADATA "system" "system/bin/irisd" 0 2000 755 "u:object_r:irisd_exec:s0"
+# The donor has no /system/lib64/hw, so the folder needs its own entry.
+SET_METADATA "system" "system/lib64/hw" 0 0 755 "u:object_r:system_lib_file:s0"
 for REL in lib64/hw/iris.default.so lib64/libIrisTlc.so lib64/libIrisLibrary_preview.so \
         lib64/libIrisSensorListener.so lib64/libIrisService.so lib64/libiris_a10_shim.so; do
     SET_METADATA "system" "system/$REL" 0 0 644 "u:object_r:system_lib_file:s0"
@@ -97,7 +99,8 @@ DIR="$APKTOOL_DIR/$REL"
 [ -d "$DIR" ] || DECODE_APK "system" "$REL" || ABORT "SecSettings decode failed"
 python3 "$MODPATH/settings/patch_secsettings_iris.py" "$DIR" "$MODPATH/settings/smali" || ABORT "SecSettings iris patch failed"
 
-# SystemUI (lock screen iris unlock + Intelligent Scan + privacy dot exemption)
+# SystemUI (lock screen iris unlock + Intelligent Scan; the privacy dot exemption is in
+# final_patches/iris_privacy, after the Adaptive colour tone mod rewrites the same method)
 REL="system_ext/priv-app/SystemUI/SystemUI.apk"
 DIR="$APKTOOL_DIR/$REL"
 [ -d "$DIR" ] || DECODE_APK "system" "$REL" || ABORT "SystemUI decode failed"

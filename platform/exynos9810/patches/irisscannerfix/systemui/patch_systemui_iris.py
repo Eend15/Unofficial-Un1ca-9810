@@ -196,6 +196,16 @@ def one(root: Path, rel: str) -> Path:
     return found[0]
 
 
+def main_privacy(root: Path):
+    """Runs from final_patches, after the Adaptive colour tone mod rewrote isUserVisible."""
+    ops = one(root, "com/android/systemui/appops/AppOpsControllerImpl.smali")
+    out = patch_privacy(ops.read_text())
+    if patch_privacy(out) != out:
+        raise ValueError("not idempotent")
+    ops.write_text(out)
+    print("SystemUI: privacy dot exemption for the iris service added")
+
+
 def main(root: Path, helper_smali_root: Path):
     """root: decoded SystemUI.apk; helper_smali_root: prebuilt Un1caIrisKeyguard smali."""
     kum = one(root, "com/android/keyguard/KeyguardUpdateMonitor.smali")
@@ -209,11 +219,6 @@ def main(root: Path, helper_smali_root: Path):
         if patch_face_guard(out) != out:
             raise ValueError("not idempotent")
         sec_kum[0].write_text(out)
-    ops = one(root, "com/android/systemui/appops/AppOpsControllerImpl.smali")
-    out = patch_privacy(ops.read_text())
-    if patch_privacy(out) != out:
-        raise ValueError("not idempotent")
-    ops.write_text(out)
     buc = one(root, "com/android/systemui/statusbar/phone/BiometricUnlockController.smali")
     out = patch_collapse(buc.read_text())
     if patch_collapse(out) != out:
@@ -245,9 +250,12 @@ def main(root: Path, helper_smali_root: Path):
     # Copy only the helper and its synthetic classes; the package itself is SystemUI's.
     for f in (helper_smali_root / HELPER_PKG).glob("Un1caIrisKeyguard*.smali"):
         shutil.copyfile(f, dst / f.name)
-    print("SystemUI: KeyguardUpdateMonitor wake hook, Face/Iris Camera 1 guard, privacy dot exemption "
+    print("SystemUI: KeyguardUpdateMonitor wake hook, Face/Iris Camera 1 guard, "
           "iris unlock-collapsing and lock screen launch release added")
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    if sys.argv[1] == "--privacy":
+        main_privacy(Path(sys.argv[2]))
+    else:
+        main(Path(sys.argv[1]), Path(sys.argv[2]))

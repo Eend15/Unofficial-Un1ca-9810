@@ -1,0 +1,4 @@
+id=exynos9810_iris_privacy
+name=Exynos9810 iris privacy dot exemption
+author=UN1CA Exynos9810
+description=Hides the camera privacy dot while the platform-signed iris service scans.
