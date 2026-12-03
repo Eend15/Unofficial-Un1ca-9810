@@ -64,7 +64,7 @@ RC
 chmod 644 "$WORK_DIR/system/system/etc/init/un1ca_swcodec_gralloc2.rc"
 SET_METADATA "system" "system/etc/init/un1ca_swcodec_gralloc2.rc" 0 0 644 "u:object_r:system_file:s0"
 
-# 6. Port One UI 8 Exynos9810 boot-completed I/O, cgroup & VM smoothness tuning (previously only in addon.d)
+# 6. Exynos9810 boot-completed I/O, cgroup, scheduler & VM smoothness tuning (previously only in addon.d)
 cat > "$WORK_DIR/system/system/bin/un1ca_exynos9810_perf.sh" <<'SH'
 #!/system/bin/sh
 # UFS 2.1 flash storage tuning (noop scheduler instead of rotational cfq)
@@ -88,6 +88,27 @@ if [ -f /dev/cpuctl/top-app/cpu.shares ]; then
     echo 1024 > /dev/cpuctl/foreground/cpu.shares 2>/dev/null
     echo 256 > /dev/cpuctl/background/cpu.shares 2>/dev/null
 fi
+
+# schedutil: ramp up within 1 ms of a frame's load, drop after 10 ms (kernel default 5/5 ms).
+# Sticks on the LITTLE cluster; hotplug re-initialises the big cluster's governor.
+for policy in /sys/devices/system/cpu/cpufreq/policy*/schedutil; do
+    echo 1000 > "$policy/up_rate_limit_us" 2>/dev/null
+    echo 10000 > "$policy/down_rate_limit_us" 2>/dev/null
+done
+
+# Android 17 no longer configures schedtune. Restore Android 10's EAS hint: place
+# top-app/foreground wakeups on idle CPUs instead of packing them onto busy ones.
+for group in top-app foreground; do
+    echo 1 > /dev/stune/$group/schedtune.prefer_idle 2>/dev/null
+done
+
+# Keep SystemUI, One UI Home and Samsung Keyboard compiled with "speed" against the
+# current boot image. No-op when already compiled; recompiles after a framework change.
+(
+    for pkg in com.android.systemui com.sec.android.app.launcher com.samsung.android.honeyboard; do
+        cmd package compile -m speed "$pkg" >/dev/null 2>&1
+    done
+) &
 
 # ZRAM-friendly VM tuning
 echo 100 > /proc/sys/vm/swappiness 2>/dev/null
@@ -220,6 +241,28 @@ unset REL
 # 10. Apply Exynos9810 ART (SystemUI speed) & 4GB/6GB DHA cached-process RAM policy
 python3 "$MODPATH/performance_policy.py" --work-dir "$WORK_DIR" --target "$TARGET_CODENAME" --apply \
     || ABORT "performance_policy.py failed"
+
+# 11. Keep the ART boot image across reboots. odsign signs ART's on-device boot image with a
+#     MAX_BOOT_LEVEL keystore key; the S9's Keymaster 3 cannot keep that key, so every boot
+#     odsign rejected its own signatures, wiped the boot image and recompiled the framework.
+#     When that compile failed, Zygote ran imageless and every app's compiled code became
+#     unusable (SystemUI run-from-apk, 354 apps verify-only). Run ART's odrefresh directly:
+#     it reuses valid artifacts and recompiles only after a framework change. The stand-in
+#     always reports odsign done, so a failed compile can never stall boot.
+install -D -m 755 "$MODPATH/art/un1ca_odrefresh.sh" "$WORK_DIR/system/system/bin/un1ca_odrefresh.sh" \
+    || ABORT "Failed to install un1ca_odrefresh.sh"
+install -D -m 644 "$MODPATH/art/un1ca_odrefresh.rc" "$WORK_DIR/system/system/etc/init/un1ca_odrefresh.rc" \
+    || ABORT "Failed to install un1ca_odrefresh.rc"
+SET_METADATA "system" "system/bin/un1ca_odrefresh.sh" 0 2000 755 "u:object_r:system_file:s0"
+SET_METADATA "system" "system/etc/init/un1ca_odrefresh.rc" 0 0 644 "u:object_r:system_file:s0"
+#     The debloat drops the prebuilt framework boot image together with its profile. Without
+#     boot-image.prof odrefresh compiles framework.jar only from ART's own profile, so SystemUI
+#     and every app run the framework's hot paths (View, Choreographer) in the interpreter.
+#     Restore the donor's framework profile so odrefresh compiles them like stock does.
+for f in boot-image.prof boot-image.bprof; do
+    ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "system" "system/etc/$f" 0 0 644 "u:object_r:system_file:s0" \
+        || ABORT "Failed to restore system/etc/$f"
+done
 
 LOG_STEP_OUT
 

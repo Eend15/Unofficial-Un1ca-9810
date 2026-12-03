@@ -1,0 +1,13 @@
+# Replace odsign with ART's odrefresh. odsign needs a MAX_BOOT_LEVEL keystore key
+# that the Exynos9810 Keymaster 3 cannot keep across reboots, so it wiped and
+# recompiled the ART boot image on every boot and sometimes left Zygote imageless.
+# init.rc runs "start odsign" and then blocks on odsign.key.done and, before
+# Zygote, on odsign.verification.done, so the service itself must set them.
+service odsign /system/bin/sh /system/bin/un1ca_odrefresh.sh
+    override
+    class core
+    user root
+    group system
+    seclabel u:r:odsign:s0
+    disabled
+    oneshot

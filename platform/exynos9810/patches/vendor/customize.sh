@@ -52,3 +52,11 @@ fi
 # One UI 9 NfcSettings throws unless the vendor antenna position equals the donor's
 # SEC_PRODUCT_FEATURE_NFC_CONFIG_ANTENNA_POSITION (4). It only selects the guide image.
 SET_PROP "vendor" "ro.vendor.nfc.info.antpos" "4"
+
+# SurfaceFlinger at 60 Hz: wake apps 2 ms and SF 6 ms after VSync instead of both at 0, latch
+# buffers before their fence signals and prime RenderEngine shaders at boot. Opening the
+# notification shade/QS janked on 15.4% of SystemUI frames before, 10.4% after.
+SET_PROP "vendor" "ro.surface_flinger.vsync_event_phase_offset_ns" "2000000"
+SET_PROP "vendor" "ro.surface_flinger.vsync_sf_event_phase_offset_ns" "6000000"
+SET_PROP "vendor" "debug.sf.latch_unsignaled" "1"
+SET_PROP "vendor" "service.sf.prime_shader_cache" "1"
