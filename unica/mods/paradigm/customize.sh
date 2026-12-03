@@ -58,6 +58,12 @@ ADD_TO_WORK_DIR "$EAD_SOURCE" "system" \
     "system/etc/permissions/privapp-permissions-com.samsung.android.sead.xml" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "$EAD_SOURCE" "system" \
     "system/priv-app/EnvironmentAdaptiveDisplay/EnvironmentAdaptiveDisplay.apk" 0 0 644 "u:object_r:system_file:s0"
+# Only the pa2qxxx build needs its framework-res IDs remapped; an Android 17 donor's own EAD
+# already matches.
+if [[ "$EAD_SOURCE" == "pa2qxxx" ]]; then
+    APPLY_PATCH "system" "system/priv-app/EnvironmentAdaptiveDisplay/EnvironmentAdaptiveDisplay.apk" \
+        "$MODPATH/ead/EnvironmentAdaptiveDisplay.apk/0001-Fix-resource-IDs-mismatch.patch"
+fi
 if $TARGET_LCD_SUPPORT_MDNIE_HW; then
     APPLY_PATCH "system" "system/framework/services.jar" \
         "$MODPATH/ead/services.jar/0001-Add-Adaptive-color-tone-feature.patch"
