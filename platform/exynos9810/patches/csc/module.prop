@@ -1,0 +1,4 @@
+id=csc
+name=Exynos9810 CSC
+author=Eend15
+description=Installs the carrier CSC (/optics) and OMC (/prism) into the system-as-root image: sales code, APN/carrier features, IMS SIP database

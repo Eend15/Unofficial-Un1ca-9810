@@ -13,10 +13,12 @@ security/unica_platform.pk8
 !.gitignore
 !.gitmodules
 
-# Exynos9810 blobs that no build module uses stay local
-platform/exynos9810/blobs/odm/
+# Exynos9810 CSC (53 MB, S926B OXM, used by the csc module) stays local
 platform/exynos9810/blobs/optics/
 platform/exynos9810/blobs/prism/
+
+# Exynos9810 blobs that no build module uses stay local
+platform/exynos9810/blobs/odm/
 platform/exynos9810/blobs/device/korean_device/
 platform/exynos9810/blobs/device/*/pen/*
 # The Note9 S Pen module signs this factory receiver at build time
