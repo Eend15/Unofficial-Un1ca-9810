@@ -1,0 +1,78 @@
+diff --git a/smali/androidx/activity/d.smali b/smali/androidx/activity/d.smali
+index dd32bed..a58df48 100644
+--- a/smali/androidx/activity/d.smali
++++ b/smali/androidx/activity/d.smali
+@@ -583,11 +583,16 @@
+ 
+     invoke-virtual {p0}, Lj3/a;->a()V
+ 
+-    const-string v0, "3"
++    # UN1CA_CROWN_BUILTIN_CHARGE: Crown has no mode 8; stock falls back to fast charge.
++    const-string v0, "0"
+ 
+     invoke-virtual {p0, v0}, Lj3/a;->h(Ljava/lang/String;)V
+ 
+-    const-string v0, "8"
++    const-string v0, "1"
++
++    invoke-virtual {p0, v0}, Lj3/a;->h(Ljava/lang/String;)V
++
++    const-string v0, "3"
+ 
+     invoke-virtual {p0, v0}, Lj3/a;->h(Ljava/lang/String;)V
+ 
+diff --git a/smali/j3/a.smali b/smali/j3/a.smali
+index 5587151..20e6da0 100644
+--- a/smali/j3/a.smali
++++ b/smali/j3/a.smali
+@@ -422,8 +422,50 @@
+ 
+     sub-long/2addr v1, v3
+ 
++    # UN1CA_CROWN_MODULE_SETTLE: stock turnOn/reset are separate 200ms transactions.
++    # UN1CA_CROWN_ALL_TRANSACTION_BOUNDARIES
++    const-string v0, "0"
++
++    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-nez v0, :unica_crown_module_interval
++
++    const-string v0, "7"
++
++    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-nez v0, :unica_crown_module_interval
++
++    const-string v0, "1"
++
++    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-nez v0, :unica_crown_module_interval
++
++    const-string v0, "2"
++
++    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-nez v0, :unica_crown_module_interval
++
+     const-wide/16 v3, 0x14
+ 
++    goto :unica_crown_interval_ready
++
++    :unica_crown_module_interval
++    const-wide/16 v3, 0xc8
++
++    :unica_crown_interval_ready
++    const-string v0, "writeBleSpenCommand : "
++
+     sub-long v1, v3, v1
+ 
+     invoke-static {v1, v2, v3, v4}, Ljava/lang/Math;->min(JJ)J

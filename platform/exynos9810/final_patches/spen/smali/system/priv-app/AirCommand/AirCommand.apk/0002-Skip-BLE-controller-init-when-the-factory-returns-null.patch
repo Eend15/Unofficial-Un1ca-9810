@@ -1,0 +1,18 @@
+diff --git a/smali/G2/j.smali b/smali/G2/j.smali
+index 0737c1f..315298b 100644
+--- a/smali/G2/j.smali
++++ b/smali/G2/j.smali
+@@ -801,10 +801,13 @@
+ 
+     iput-object p2, p0, LG2/j;->i:LU2/j;
+ 
++    if-eqz p2, :unica_skip_ble_spen_controller_init
++
+     iget-object v0, p0, LG2/j;->d:Landroid/content/Context;
+ 
+     invoke-virtual {p2, v0}, LU2/j;->k(Landroid/content/Context;)V
+ 
++    :unica_skip_ble_spen_controller_init
+     new-instance p2, Lg2/f;
+ 
+     invoke-direct {p2}, Ljava/lang/Object;-><init>()V

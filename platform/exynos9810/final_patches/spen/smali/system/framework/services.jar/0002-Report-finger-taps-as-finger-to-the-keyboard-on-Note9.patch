@@ -1,0 +1,23 @@
+diff --git a/smali/com/android/server/inputmethod/InputMethodManagerService.smali b/smali/com/android/server/inputmethod/InputMethodManagerService.smali
+index c318ac8..c5befe3 100644
+--- a/smali/com/android/server/inputmethod/InputMethodManagerService.smali
++++ b/smali/com/android/server/inputmethod/InputMethodManagerService.smali
+@@ -10005,6 +10005,18 @@
+ 
+     if-eqz v1, :cond_2
+ 
++    # UN1CA: last touch-down tool type
++    iget-object v1, p0, Lcom/android/server/inputmethod/InputMethodManagerService;->mSemImmsUtil:Lcom/android/server/inputmethod/SemInputMethodManagerServiceUtil;
++
++    iget-boolean v1, v1, Lcom/android/server/inputmethod/SemInputMethodManagerServiceUtil;->mSpenLastUsed:Z
++
++    if-nez v1, :un1ca_stylus_tool
++
++    const/4 v0, 0x1
++
++    goto :goto_0
++
++    :un1ca_stylus_tool
+     const/4 v0, 0x2
+ 
+     goto :goto_0

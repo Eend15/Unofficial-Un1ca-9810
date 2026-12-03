@@ -1,0 +1,118 @@
+diff --git a/smali_classes2/com/android/server/smartclip/SpenGestureManagerService.smali b/smali_classes2/com/android/server/smartclip/SpenGestureManagerService.smali
+index dea1c89..2f8cc6a 100644
+--- a/smali_classes2/com/android/server/smartclip/SpenGestureManagerService.smali
++++ b/smali_classes2/com/android/server/smartclip/SpenGestureManagerService.smali
+@@ -4550,7 +4550,7 @@
+ .end method
+ 
+ .method public final writeBleSpenCommand(Ljava/lang/String;)V
+-    .locals 3
++    .locals 4
+ 
+     const-string/jumbo v0, "SpenGestureManagerService"
+ 
+@@ -4570,38 +4570,35 @@
+ 
+     invoke-static {}, Lcom/android/server/smartclip/SpenGestureManagerService;->checkSmartClipMetaExtractionPermission()V
+ 
+-    iget-object p0, p0, Lcom/android/server/smartclip/SpenGestureManagerService;->mBleSpenManager:Lcom/android/server/smartclip/BleSpenManager;
+-
+-    const-string/jumbo v0, "mSemInputDeviceManager.setSpenBleChargeMode: Exception:"
+-
+-    monitor-enter p0
+-
+     :try_start_0
+-    invoke-virtual {p0}, Lcom/android/server/smartclip/BleSpenManager;->isSupportBleSpen()Z
++    new-instance v1, Ljava/io/FileWriter;
+ 
+-    move-result v1
++    const-string v2, "/sys/class/sec/sec_epen/epen_ble_charging_mode"
+ 
+-    if-nez v1, :cond_0
++    invoke-direct {v1, v2}, Ljava/io/FileWriter;-><init>(Ljava/lang/String;)V
+ 
+-    const-string p1, "BleSpenManager"
++    invoke-virtual {v1, p1}, Ljava/io/FileWriter;->write(Ljava/lang/String;)V
+ 
+-    const-string/jumbo v0, "writeBleSpenCommand : BLE Spen is not supported"
++    invoke-virtual {v1}, Ljava/io/FileWriter;->close()V
+ 
+-    invoke-static {p1, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-    :try_end_0
+-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
++    const-string v1, "UN1CA Note9 direct BLE sysfs write succeeded"
+ 
+-    monitor-exit p0
++    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :try_end_0
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+ 
+     return-void
+ 
+-    :catchall_0
+-    move-exception p1
++    :catch_0
++    move-exception v1
+ 
+-    goto :goto_1
++    const-string v2, "UN1CA Note9 direct BLE sysfs write failed; trying sysinput HAL"
++
++    invoke-static {v0, v2, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+ 
+-    :cond_0
+     :try_start_1
++    iget-object p0, p0, Lcom/android/server/smartclip/SpenGestureManagerService;->mBleSpenManager:Lcom/android/server/smartclip/BleSpenManager;
++
+     invoke-static {p1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+ 
+     move-result p1
+@@ -4610,43 +4607,18 @@
+ 
+     invoke-virtual {v1, p1}, Lcom/samsung/android/hardware/secinputdev/SemInputDeviceManager;->setSpenBleChargeMode(I)I
+     :try_end_1
+-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+-
+-    goto :goto_0
++    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_1
+ 
+-    :catch_0
+-    move-exception p1
+-
+-    :try_start_2
+-    const-string v1, "BleSpenManager"
+-
+-    new-instance v2, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++    return-void
+ 
+-    move-result-object p1
++    :catch_1
++    move-exception p0
+ 
+-    invoke-static {v1, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-    :try_end_2
+-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
++    const-string p1, "UN1CA Note9 BLE sysinput fallback failed"
+ 
+-    :goto_0
+-    monitor-exit p0
++    invoke-static {v0, p1, p0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+ 
+     return-void
+-
+-    :goto_1
+-    :try_start_3
+-    monitor-exit p0
+-    :try_end_3
+-    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+-
+-    throw p1
+ .end method
+ 
+ .method public final declared-synchronized writeDigitizerOnOffCommand(Z)V

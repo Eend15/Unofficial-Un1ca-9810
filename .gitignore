@@ -18,7 +18,10 @@ platform/exynos9810/blobs/odm/
 platform/exynos9810/blobs/optics/
 platform/exynos9810/blobs/prism/
 platform/exynos9810/blobs/device/korean_device/
-platform/exynos9810/blobs/device/*/pen/
+platform/exynos9810/blobs/device/*/pen/*
+# The Note9 S Pen module signs this factory receiver at build time
+!platform/exynos9810/blobs/device/crownlte/pen/app/
+platform/exynos9810/blobs/device/crownlte/pen/app/*/oat/
 platform/exynos9810/blobs/device/*/product/
 platform/exynos9810/blobs/device/*/system/*
 !platform/exynos9810/blobs/device/*/system/priv-app/

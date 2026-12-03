@@ -1,0 +1,730 @@
+diff --git a/smali/A/j.smali b/smali/A/j.smali
+index 3c0d662..1ddfe3f 100644
+--- a/smali/A/j.smali
++++ b/smali/A/j.smali
+@@ -103,21 +103,13 @@
+ 
+     const-string v3, "WacomDriver"
+ 
+-    const-string v4, "prepareTicToc : perform reset before TicToc"
++    const-string v4, "prepareTicToc : crown advertisement off"
+ 
+     invoke-static {v3, v4, v9}, Lk5/a;->w(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONException;)I
+ 
+-    invoke-virtual {v2}, Lj3/a;->f()V
++    const-string v3, "0"
+ 
+-    invoke-virtual {v2}, Lj3/a;->c()V
+-
+-    const-wide/16 v2, 0x1388
+-
+-    invoke-static {v2, v3}, Lm5/b;->s0(J)V
+-
+-    iget-object v2, v1, LP2/g;->p:Lj3/a;
+-
+-    invoke-virtual {v2}, Lj3/a;->f()V
++    invoke-virtual {v2, v3}, Lj3/a;->h(Ljava/lang/String;)V
+ 
+     :cond_0
+     const-wide/16 v2, 0x258
+@@ -140,6 +132,9 @@
+ 
+     const/4 v7, 0x0
+ 
++    # Crown uses the legacy service UUID and does not emit SPEN02.
++    const/4 v6, 0x0
++
+     invoke-virtual/range {v2 .. v8}, LR2/b;->a(Landroid/content/Context;ILandroid/os/ParcelUuid;LD0/c;Ljava/lang/String;LR2/a;)V
+ 
+     const/4 v2, 0x0
+@@ -635,7 +630,9 @@
+ 
+     invoke-static {v2, v3}, Lk5/a;->g(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    invoke-virtual {v0}, Lj3/a;->d()V
++    const-string v2, "1"
++
++    invoke-virtual {v0, v2}, Lj3/a;->h(Ljava/lang/String;)V
+ 
+     :cond_16
+     invoke-virtual {v1, v10, v4}, LP2/g;->f(ILjava/lang/String;)V
+@@ -884,12 +881,16 @@
+ 
+     if-eqz v5, :cond_1b
+ 
+-    invoke-virtual {v9}, Lj3/a;->d()V
++    const-string v11, "1"
++
++    invoke-virtual {v9, v11}, Lj3/a;->h(Ljava/lang/String;)V
+ 
+     goto :goto_f
+ 
+     :cond_1b
+-    invoke-virtual {v9}, Lj3/a;->f()V
++    const-string v11, "0"
++
++    invoke-virtual {v9, v11}, Lj3/a;->h(Ljava/lang/String;)V
+ 
+     :cond_1c
+     :goto_f
+diff --git a/smali/G2/e.smali b/smali/G2/e.smali
+index a4c0d85..1aba067 100644
+--- a/smali/G2/e.smali
++++ b/smali/G2/e.smali
+@@ -907,6 +907,24 @@
+ 
+     invoke-static {v1, v3}, Lk5/a;->g(Ljava/lang/String;Ljava/lang/String;)V
+ 
++    # UN1CA_CROWN_LEGACY_FW_V9: Note9 EJ-PN960 firmware is <= 0x30 by design.
++    const-string v3, "ro.bootloader"
++    invoke-static {v3}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v3
++    const-string v4, "N960F"
++    invoke-virtual {v3, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
++    move-result v4
++    if-nez v4, :unica_legacy_fw_ok
++    const-string v4, "N960N"
++    invoke-virtual {v3, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
++    move-result v4
++    if-eqz v4, :unica_legacy_fw_check
++    :unica_legacy_fw_ok
++    const-string v3, "UN1CA-SPen"
++    const-string v4, "v9 Note9 built-in pen legacy firmware accepted"
++    invoke-static {v3, v4}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    goto :cond_10
++    :unica_legacy_fw_check
+     const/16 v3, 0x30
+ 
+     if-gt v0, v3, :cond_10
+diff --git a/smali/L2/m.smali b/smali/L2/m.smali
+index 5fe7dcf..515c023 100644
+--- a/smali/L2/m.smali
++++ b/smali/L2/m.smali
+@@ -57,6 +57,12 @@
+     :pswitch_1
+     iget-object p0, p0, LL2/m;->g:LL2/p;
+ 
++    # UN1CA_CROWN_DIRECT_GATT_V8: no synthetic scan result or success code.
++    invoke-virtual {p0}, LL2/p;->unicaTryKnownCrownGatt()Z
++    move-result v0
++    if-eqz v0, :unica_original_discovery
++    return-void
++    :unica_original_discovery
+     iget-object v0, p0, LL2/p;->v:Ljava/lang/String;
+ 
+     iget v3, p0, LL2/p;->D:I
+diff --git a/smali/L2/p.smali b/smali/L2/p.smali
+index 95d9567..bb70677 100644
+--- a/smali/L2/p.smali
++++ b/smali/L2/p.smali
+@@ -9,6 +9,8 @@
+ # instance fields
+ .field public A:J
+ 
++.field private unicaDirectEpoch:J
++
+ .field public B:J
+ 
+ .field public C:Z
+@@ -1057,3 +1059,73 @@
+ 
+     return-void
+ .end method
++
++# UN1CA_CROWN_DIRECT_GATT_V8: one attempt per existing connection epoch.
++.method public final unicaTryKnownCrownGatt()Z
++    .locals 6
++    invoke-virtual {p0}, LL2/p;->g()Z
++    move-result v0
++    if-nez v0, :unica_no_direct
++    iget-wide v0, p0, LL2/p;->A:J
++    const-wide/16 v2, 0x0
++    cmp-long v4, v0, v2
++    if-lez v4, :unica_no_direct
++    iget-wide v2, p0, LL2/p;->unicaDirectEpoch:J
++    cmp-long v4, v0, v2
++    if-eqz v4, :unica_no_direct
++    iget v0, p0, LL2/p;->D:I
++    if-lez v0, :unica_no_direct
++    :unica_validate_start
++    const-string v0, "ro.bootloader"
++    invoke-static {v0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    move-result-object v0
++    const-string v1, "N960F"
++    invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
++    move-result v1
++    if-nez v1, :unica_note9
++    const-string v1, "N960N"
++    invoke-virtual {v0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
++    move-result v1
++    if-eqz v1, :unica_no_direct
++    :unica_note9
++    iget-object v0, p0, LL2/p;->F:Lb3/b;
++    invoke-virtual {v0}, Lb3/b;->m()Z
++    move-result v0
++    if-eqz v0, :unica_no_direct
++    iget-object v0, p0, LL2/p;->v:Ljava/lang/String;
++    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
++    move-result v1
++    if-nez v1, :unica_no_direct
++    invoke-static {v0}, Landroid/bluetooth/BluetoothAdapter;->checkBluetoothAddress(Ljava/lang/String;)Z
++    move-result v1
++    if-eqz v1, :unica_no_direct
++    invoke-static {}, Landroidx/emoji2/text/l;->l()Landroid/bluetooth/BluetoothAdapter;
++    move-result-object v1
++    if-eqz v1, :unica_no_direct
++    invoke-static {v1}, LN1/e;->a(Landroid/bluetooth/BluetoothAdapter;)Z
++    move-result v2
++    if-eqz v2, :unica_no_direct
++    invoke-virtual {v1, v0}, Landroid/bluetooth/BluetoothAdapter;->getRemoteDevice(Ljava/lang/String;)Landroid/bluetooth/BluetoothDevice;
++    move-result-object v0
++    if-eqz v0, :unica_no_direct
++    :unica_validate_end
++    .catch Ljava/lang/RuntimeException; {:unica_validate_start .. :unica_validate_end} :unica_validation_error
++    iget-wide v0, p0, LL2/p;->A:J
++    iput-wide v0, p0, LL2/p;->unicaDirectEpoch:J
++    iget-object v0, p0, LL2/p;->k:LP2/a;
++    invoke-virtual {p0, v0}, LL2/p;->h(LS2/c;)V
++    const-string v0, "UN1CA-SPen"
++    const-string v1, "v8 direct GATT attempt for saved Crown address; service validation unchanged"
++    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-virtual {p0}, LL2/p;->c()V
++    const/4 v0, 0x1
++    return v0
++    :unica_validation_error
++    move-exception v0
++    const-string v0, "UN1CA-SPen"
++    const-string v1, "v8 saved-address validation failed; retaining discovery path"
++    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
++    :unica_no_direct
++    const/4 v0, 0x0
++    return v0
++.end method
+diff --git a/smali/R2/b.smali b/smali/R2/b.smali
+index 1fceb4b..6ecaf7f 100644
+--- a/smali/R2/b.smali
++++ b/smali/R2/b.smali
+@@ -205,6 +205,29 @@
+     goto :goto_0
+ 
+     :cond_8
++    # UN1CA_CROWN_DISCOVERY_SERVICE_FILTER: stock Crown UUID, never the modern SPEN02 filter.
++    invoke-static {p5}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
++
++    move-result p4
++
++    if-eqz p4, :unica_crown_address_only
++
++    const-string v0, "EDFEC62E-9910-0BAC-5241-D8BDA6932A2F"
++
++    invoke-static {v0}, Landroid/os/ParcelUuid;->fromString(Ljava/lang/String;)Landroid/os/ParcelUuid;
++
++    move-result-object v0
++
++    invoke-virtual {p6, v0}, Landroid/bluetooth/le/ScanFilter$Builder;->setServiceUuid(Landroid/os/ParcelUuid;)Landroid/bluetooth/le/ScanFilter$Builder;
++
++    # UN1CA_CROWN_PASSIVE_SCAN_V10: Crown never answers SCAN_REQ; deliver its ADV_IND directly.
++    invoke-virtual {p6}, Landroid/bluetooth/le/ScanFilter$Builder;->semEnablePassiveScan()Landroid/bluetooth/le/ScanFilter$Builder;
++
++    const/4 p4, 0x1
++
++    goto :goto_0
++
++    :unica_crown_address_only
+     const/4 p4, 0x0
+ 
+     :goto_0
+@@ -239,6 +262,18 @@
+ 
+     invoke-direct {p1}, Landroid/bluetooth/le/ScanSettings$Builder;-><init>()V
+ 
++    # UN1CA_CROWN_STANDARD_SCAN_V6: public scan path for the Crown service only.
++    if-eqz p3, :unica_vendor_scan
++    invoke-virtual {p3}, Landroid/os/ParcelUuid;->toString()Ljava/lang/String;
++    move-result-object p4
++    const-string p5, "edfec62e-9910-0bac-5241-d8bda6932a2f"
++    invoke-virtual {p5, p4}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
++    move-result p4
++    if-eqz p4, :unica_vendor_scan
++    const/4 p4, 0x2
++    invoke-virtual {p1, p4}, Landroid/bluetooth/le/ScanSettings$Builder;->setScanMode(I)Landroid/bluetooth/le/ScanSettings$Builder;
++    goto :cond_b
++    :unica_vendor_scan
+     const/16 p4, 0x64
+ 
+     invoke-virtual {p1, p4}, Landroid/bluetooth/le/ScanSettings$Builder;->setScanMode(I)Landroid/bluetooth/le/ScanSettings$Builder;
+diff --git a/smali/U2/c.smali b/smali/U2/c.smali
+index cde57b1..2f46161 100644
+--- a/smali/U2/c.smali
++++ b/smali/U2/c.smali
+@@ -36,159 +36,35 @@
+ .end method
+ 
+ .method public final declared-synchronized y(LS2/j;Lc3/a;)V
+-    .locals 12
++    .locals 3
+ 
+-    const/4 v0, 0x3
++    # UN1CA_CROWN_OPERATION_MODE: stock Crown only supports DEFAULT and does
++    # not write the mode characteristic for that state.
++    sget-object v0, LS2/j;->c:LS2/j;
+ 
+-    const/4 v1, 0x0
++    if-ne p1, v0, :unica_crown_mode_unsupported
+ 
+-    const/4 v2, 0x1
++    iput-object p1, p0, LU2/k;->y:LS2/j;
+ 
+-    const-string v3, "setSpenOperationMode : Unsupported mode : "
++    new-instance v0, LS2/e;
+ 
+-    monitor-enter p0
+-
+-    :try_start_0
+-    new-array v4, v2, [B
+-
+-    aput-byte v2, v4, v1
+-
+-    const/4 v5, 0x4
+-
+-    new-array v6, v2, [B
+-
+-    aput-byte v5, v6, v1
+-
+-    new-array v7, v2, [B
+-
+-    const/16 v8, 0x10
+-
+-    aput-byte v8, v7, v1
+-
+-    new-array v8, v2, [B
+-
+-    const/16 v9, 0x11
+-
+-    aput-byte v9, v8, v1
+-
+-    new-array v9, v2, [B
+-
+-    const/4 v10, -0x4
+-
+-    aput-byte v10, v9, v1
+-
+-    new-array v10, v2, [B
+-
+-    const/16 v11, -0xa
++    const/4 v1, 0x1
+ 
+-    aput-byte v11, v10, v1
++    invoke-direct {v0, v1}, LS2/e;-><init>(I)V
+ 
+-    invoke-virtual {p1}, Ljava/lang/Enum;->ordinal()I
++    goto :unica_crown_mode_done
+ 
+-    move-result v1
++    :unica_crown_mode_unsupported
++    new-instance v0, LS2/e;
+ 
+-    if-eqz v1, :cond_4
++    const/16 v1, 0x14
+ 
+-    if-eq v1, v2, :cond_3
++    invoke-direct {v0, v1}, LS2/e;-><init>(I)V
+ 
+-    const/4 v2, 0x2
++    :unica_crown_mode_done
++    const-wide/16 v1, 0x0
+ 
+-    if-eq v1, v2, :cond_5
+-
+-    if-eq v1, v0, :cond_2
+-
+-    if-eq v1, v5, :cond_1
+-
+-    const/4 v2, 0x5
+-
+-    if-eq v1, v2, :cond_0
+-
+-    const-string v0, "BuiltInSpenDriver"
+-
+-    new-instance v1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v1, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    const/4 v1, 0x0
+-
+-    invoke-static {v0, p1, v1}, Lk5/a;->h(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Exception;)I
+-
+-    new-instance p1, LS2/e;
+-
+-    const/16 v0, 0x14
+-
+-    invoke-direct {p1, v0}, LS2/e;-><init>(I)V
+-
+-    const-wide/16 v0, 0x0
+-
+-    invoke-interface {p2, p1, v0, v1}, Lc3/a;->a(LS2/e;J)V
+-    :try_end_0
+-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+-
+-    monitor-exit p0
+-
+-    return-void
+-
+-    :catchall_0
+-    move-exception p1
+-
+-    goto :goto_1
+-
+-    :cond_0
+-    move-object v4, v10
+-
+-    goto :goto_0
+-
+-    :cond_1
+-    move-object v4, v9
+-
+-    goto :goto_0
+-
+-    :cond_2
+-    move-object v4, v8
+-
+-    goto :goto_0
+-
+-    :cond_3
+-    move-object v4, v6
+-
+-    goto :goto_0
+-
+-    :cond_4
+-    move-object v4, v7
+-
+-    :cond_5
+-    :goto_0
+-    :try_start_1
+-    iget-object v1, p0, LU2/j;->i:LS2/e;
+-
+-    iget-object v2, p0, LU2/k;->w:Ljava/util/UUID;
+-
+-    sget-object v3, LC2/a;->e:Ljava/util/UUID;
+-
+-    new-instance v5, LG2/d;
+-
+-    invoke-direct {v5, p0, p1, p2, v0}, LG2/d;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
+-
+-    invoke-virtual {v1, v2, v3, v4, v5}, LS2/e;->v(Ljava/util/UUID;Ljava/util/UUID;[BLc3/a;)V
+-    :try_end_1
+-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+-
+-    monitor-exit p0
++    invoke-interface {p2, v0, v1, v2}, Lc3/a;->a(LS2/e;J)V
+ 
+     return-void
+-
+-    :goto_1
+-    :try_start_2
+-    monitor-exit p0
+-    :try_end_2
+-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+-
+-    throw p1
+ .end method
+diff --git a/smali/U2/k.smali b/smali/U2/k.smali
+index 058644d..9b2001a 100644
+--- a/smali/U2/k.smali
++++ b/smali/U2/k.smali
+@@ -145,10 +145,65 @@
+ 
+     array-length v3, v2
+ 
+-    if-nez v3, :cond_1
++    if-nez v3, :unica_crown_check_legacy_button
+ 
+     goto :goto_1
+ 
++    :unica_crown_check_legacy_button
++    const/4 v9, 0x1
++
++    if-ne v3, v9, :cond_1
++
++    aget-byte v3, v2, v5
++
++    and-int/lit16 v3, v3, 0xff
++
++    if-eq v3, v9, :unica_crown_legacy_click
++
++    const/4 v9, 0x2
++
++    if-eq v3, v9, :unica_crown_legacy_long_click
++
++    goto :cond_1
++
++    :unica_crown_legacy_click
++    move-object/from16 v9, p0
++
++    iget-object v10, v9, LU2/j;->j:Lg2/e;
++
++    const/4 v3, 0x1
++
++    invoke-static {v3, v0, v1, v7}, LU2/j;->c(IJLjava/lang/String;)LS2/l;
++
++    move-result-object v3
++
++    invoke-virtual {v10, v3}, Lg2/e;->x(LS2/q;)V
++
++    goto/16 :cond_b
++
++    :unica_crown_legacy_long_click
++    move-object/from16 v9, p0
++
++    iget-object v10, v9, LU2/j;->j:Lg2/e;
++
++    const/4 v3, 0x2
++
++    invoke-static {v3, v0, v1, v7}, LU2/j;->c(IJLjava/lang/String;)LS2/l;
++
++    move-result-object v3
++
++    invoke-virtual {v10, v3}, Lg2/e;->x(LS2/q;)V
++
++    const/4 v3, 0x3
++
++    invoke-static {v3, v0, v1, v7}, LU2/j;->c(IJLjava/lang/String;)LS2/l;
++
++    move-result-object v3
++
++    invoke-virtual {v10, v3}, Lg2/e;->x(LS2/q;)V
++
++    goto/16 :cond_b
++
+     :cond_1
+     aget-byte v3, v2, v5
+ 
+diff --git a/smali/a3/a.smali b/smali/a3/a.smali
+index 455b748..6b10732 100644
+--- a/smali/a3/a.smali
++++ b/smali/a3/a.smali
+@@ -37,16 +37,36 @@
+ 
+     iput-boolean v1, v0, Lb3/c;->a:Z
+ 
++    # UN1CA_CROWN_APPLICATION_FEATURES
++    const/4 v1, 0x0
++
+     iput-boolean v1, v0, Lb3/c;->b:Z
+ 
++    const/4 v1, 0x1
++
++    # UN1CA_CROWN_APPLICATION_FEATURES
++    const/4 v1, 0x0
++
+     iput-boolean v1, v0, Lb3/c;->c:Z
+ 
++    const/4 v1, 0x1
++
++    # UN1CA_CROWN_APPLICATION_FEATURES
++    const/4 v1, 0x0
++
+     iput-boolean v1, v0, Lb3/c;->d:Z
+ 
++    const/4 v1, 0x1
++
+     iput-boolean v1, v0, Lb3/c;->e:Z
+ 
++    # UN1CA_CROWN_APPLICATION_FEATURES
++    const/4 v1, 0x0
++
+     iput-boolean v1, v0, Lb3/c;->i:Z
+ 
++    const/4 v1, 0x1
++
+     new-instance v1, Lb3/c;
+ 
+     invoke-direct {v1, v0}, Lb3/c;-><init>(Lb3/c;)V
+diff --git a/smali/androidx/activity/d.smali b/smali/androidx/activity/d.smali
+index 21c3e16..dd32bed 100644
+--- a/smali/androidx/activity/d.smali
++++ b/smali/androidx/activity/d.smali
+@@ -555,11 +555,16 @@
+ 
+     invoke-virtual {p0}, Lj3/a;->a()V
+ 
+-    const-string v0, "3"
++    :unica_crown_continuous_charge
++    const-string v0, "0"
+ 
+     invoke-virtual {p0, v0}, Lj3/a;->h(Ljava/lang/String;)V
+ 
+-    const-string v0, "4"
++    const-string v0, "1"
++
++    invoke-virtual {p0, v0}, Lj3/a;->h(Ljava/lang/String;)V
++
++    const-string v0, "3"
+ 
+     invoke-virtual {p0, v0}, Lj3/a;->h(Ljava/lang/String;)V
+ 
+diff --git a/smali/b3/a.smali b/smali/b3/a.smali
+index 7c6e2b8..815af5a 100644
+--- a/smali/b3/a.smali
++++ b/smali/b3/a.smali
+@@ -9,7 +9,8 @@
+ 
+     sget-object p0, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
+ 
+-    const-wide/16 v0, 0x23
++    # UN1CA_CROWN_STOCK_CHARGE_DURATION
++    const-wide/16 v0, 0x1e
+ 
+     invoke-virtual {p0, v0, v1}, Ljava/util/concurrent/TimeUnit;->toMillis(J)J
+ 
+@@ -23,7 +24,7 @@
+ .method public final c()Ljava/lang/String;
+     .locals 0
+ 
+-    const-string p0, "builtin"
++    const-string p0, "crown"
+ 
+     return-object p0
+ .end method
+diff --git a/smali/b3/b.smali b/smali/b3/b.smali
+index c7b7224..0ac78f0 100644
+--- a/smali/b3/b.smali
++++ b/smali/b3/b.smali
+@@ -25,7 +25,7 @@
+ 
+     sput-object v0, Lb3/b;->b:Ljava/util/UUID;
+ 
+-    const-string v0, "0000FD6C-0000-1000-8000-00805F9B34FB"
++    const-string v0, "EDFEC62E-9910-0BAC-5241-D8BDA6932A2F"
+ 
+     invoke-static {v0}, Ljava/util/UUID;->fromString(Ljava/lang/String;)Ljava/util/UUID;
+ 
+@@ -55,7 +55,8 @@
+ 
+     packed-switch p0, :pswitch_data_0
+ 
+-    const/16 p0, 0x546
++    # UN1CA_CROWN_ONEUI8_PROFILE: no motion sensor data
++    const/4 p0, 0x0
+ 
+     return p0
+ 
+@@ -159,15 +160,8 @@
+ 
+     packed-switch p0, :pswitch_data_0
+ 
+-    new-instance p0, LD0/c;
+-
+-    new-instance v0, LB4/i;
+-
+-    const/16 v1, 0x11
+-
+-    invoke-direct {v0, v1}, LB4/i;-><init>(I)V
+-
+-    invoke-direct {p0, v0}, LD0/c;-><init>(LB4/i;)V
++    # Crown advertises only its service UUID; it has no SPEN02 payload.
++    const/4 p0, 0x0
+ 
+     return-object p0
+ 
+@@ -325,7 +319,7 @@
+ 
+     packed-switch p0, :pswitch_data_0
+ 
+-    const/4 p0, 0x1
++    const/4 p0, 0x0
+ 
+     return p0
+ 
+@@ -415,7 +409,7 @@
+ 
+     packed-switch v0, :pswitch_data_0
+ 
+-    instance-of p0, p0, Lb3/a;
++    const/4 p0, 0x0
+ 
+     return p0
+ 
+diff --git a/smali/j3/a.smali b/smali/j3/a.smali
+index aa95b11..5587151 100644
+--- a/smali/j3/a.smali
++++ b/smali/j3/a.smali
+@@ -93,6 +93,8 @@
+ .method public final a()V
+     .locals 4
+ 
++    # UN1CA_CROWN_STOCK_WACOM_TIMING
++
+     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+ 
+     move-result-wide v0
+@@ -101,7 +103,7 @@
+ 
+     sub-long/2addr v0, v2
+ 
+-    const-wide/16 v2, 0x258
++    const-wide/16 v2, 0xc8
+ 
+     sub-long v0, v2, v0
+ 
+@@ -420,7 +422,7 @@
+ 
+     sub-long/2addr v1, v3
+ 
+-    const-wide/16 v3, 0x258
++    const-wide/16 v3, 0x14
+ 
+     sub-long v1, v3, v1
+ 
+diff --git a/smali/j3/b.smali b/smali/j3/b.smali
+index de7799d..ba5b4b1 100644
+--- a/smali/j3/b.smali
++++ b/smali/j3/b.smali
+@@ -38,13 +38,13 @@
+ 
+     invoke-virtual {p0}, Lj3/a;->a()V
+ 
+-    const-string v0, "3"
++    const-string v0, "0"
+ 
+     invoke-virtual {p0, v0}, Lj3/a;->h(Ljava/lang/String;)V
+ 
+-    const-wide/16 v0, 0x2bc
++    const-string v0, "1"
+ 
+-    invoke-static {v0, v1}, Lm5/b;->s0(J)V
++    invoke-virtual {p0, v0}, Lj3/a;->h(Ljava/lang/String;)V
+ 
+     const-string v0, "2"
+ 
+@@ -63,7 +63,7 @@
+ 
+     invoke-virtual {p0}, Lj3/a;->a()V
+ 
+-    const-string v0, "5"
++    const-string v0, "0"
+ 
+     invoke-virtual {p0, v0}, Lj3/a;->h(Ljava/lang/String;)V
+ 
+@@ -80,6 +80,15 @@
+ 
+     invoke-virtual {p0}, Lj3/a;->a()V
+ 
++    :unica_crown_start
++    const-string v0, "0"
++
++    invoke-virtual {p0, v0}, Lj3/a;->h(Ljava/lang/String;)V
++
++    const-string v0, "1"
++
++    invoke-virtual {p0, v0}, Lj3/a;->h(Ljava/lang/String;)V
++
+     const-string v0, "3"
+ 
+     invoke-virtual {p0, v0}, Lj3/a;->h(Ljava/lang/String;)V
