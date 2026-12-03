@@ -42,7 +42,7 @@ if [ "$FS_TYPE" = "erofs" ]; then
     systemsize=6700
     vendorsize=725
 else
-    systemsize=9500
+    systemsize=10800
     vendorsize=1300
 fi
 

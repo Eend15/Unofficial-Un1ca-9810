@@ -77,7 +77,7 @@ if [ "$FS_TYPE" = "erofs" ]; then
     system_size_mib=6700
     vendor_size_mib=725
 else
-    system_size_mib=9500
+    system_size_mib=10800
     vendor_size_mib=1300
 fi
 cache_size_mib=600

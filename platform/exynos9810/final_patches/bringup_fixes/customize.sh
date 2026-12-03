@@ -24,12 +24,7 @@ PY
 # 2. Remove stale Android 10 NFC JNI (Android 17 uses com.android.nfcservices APEX)
 DELETE_FROM_WORK_DIR "system" "system/lib64/libnfc_nci_jni.so"
 
-# 2b. ACodec::reconfigEncoder4OtherApps freads 512 bytes into a 255-byte buffer. Only the OMX encoder
-# path reaches it (the S24 FE uses Codec2), so on 9810 FORTIFY aborts mediaserver whenever video
-# recording is prepared and the camera's video preview freezes. Read at most 254 bytes.
-HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
-    "2100805202408052e30314aae41f8052" \
-    "21008052c21f8052e30314aae41f8052"
+# (The ACodec::reconfigEncoder4OtherApps fread overflow is patched in patches/vendor_runtime32.)
 
 # 3. Fix SystemUI BasicRune corner round & SDHMS SIOP policy filename
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SYSTEMUI_CONFIG_CORNER_ROUND" "2.0"
@@ -290,3 +285,5 @@ if [ -f "$WORK_DIR/system/system/lib64/libhwui.so" ]; then
 fi
 
 DELETE_FROM_WORK_DIR "system" "system/priv-app/SamsungSmartSuggestions"
+# The paradigm mod decoded it; drop that copy too or the APK rebuild puts it back without metadata.
+rm -rf "$APKTOOL_DIR/system/priv-app/SamsungSmartSuggestions"
