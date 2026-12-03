@@ -11,7 +11,7 @@ if [ -f "$_WS_SRC" ] && [ -d "$_TW_DIR/res/xml" ]; then
     # Ensure carrier CSC default_workspace.xml files on prism cannot override it
     # (/prism is a folder of the system-as-root image, added by the csc module)
     if [ -d "$WORK_DIR/system/prism/etc/carriers" ]; then
-        find "$WORK_DIR/system/prism/etc/carriers" -type f -name '*default_workspace*.xml' -exec cp -f "$_WS_SRC" {} +
+        find "$WORK_DIR/system/prism/etc/carriers" -type f -name '*default_workspace*.xml' -exec cp -f "$_WS_SRC" {} \;
     fi
     LOG_STEP_OUT
 fi
