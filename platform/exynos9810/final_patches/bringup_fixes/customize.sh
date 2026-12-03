@@ -264,6 +264,14 @@ for f in boot-image.prof boot-image.bprof; do
         || ABORT "Failed to restore system/etc/$f"
 done
 
+# 12. Settings only shows "Software update" when the FOTA agent (com.wssyncmldm) is installed;
+#     the upstream debloat removes it. Restore the donor's APK (without its donor-compiled odex).
+ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "system" "system/priv-app/FotaAgent/FotaAgent.apk" 0 0 644 "u:object_r:system_file:s0" \
+    || ABORT "Failed to restore FotaAgent"
+SET_METADATA "system" "system/priv-app/FotaAgent" 0 0 755 "u:object_r:system_file:s0"
+ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "system" "system/etc/permissions/privapp-permissions-com.wssyncmldm.xml" 0 0 644 "u:object_r:system_file:s0" \
+    || ABORT "Failed to restore FotaAgent permissions"
+
 LOG_STEP_OUT
 
 # Allow UN1CA Settings to persist the Exynos9810 Bixby button remap choice under enforcing SELinux
