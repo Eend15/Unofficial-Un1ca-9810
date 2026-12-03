@@ -36,6 +36,9 @@ platform/exynos9810/blobs/device/*/system/etc/permissions/*
 platform/exynos9810/blobs/device/common/*
 !platform/exynos9810/blobs/device/common/system/
 platform/exynos9810/blobs/device/common/system/*
+!platform/exynos9810/blobs/device/common/system/priv-app/
+platform/exynos9810/blobs/device/common/system/priv-app/*
+!platform/exynos9810/blobs/device/common/system/priv-app/LedCoverService/
 !platform/exynos9810/blobs/device/common/system/etc/
 platform/exynos9810/blobs/device/common/system/etc/*
 !platform/exynos9810/blobs/device/common/system/etc/permissions/

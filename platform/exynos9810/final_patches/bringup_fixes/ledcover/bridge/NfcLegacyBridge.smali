@@ -108,3 +108,39 @@
     aput-byte v1, v0, p0
     return-object v0
 .end method
+
+# LedCoverService pauses NFC wireless charging while it talks to the cover.
+.method public static wirelessCharge(Landroid/nfc/NfcAdapter;Z)Z
+    .locals 2
+
+    :try_start
+    invoke-static {}, Lcom/samsung/android/app/ledcover/common/NfcLegacyBridge;->service()La/a/a/a/a/a;
+    move-result-object v0
+
+    if-eqz v0, :unavailable
+
+    invoke-interface {v0, p1}, La/a/a/a/a/a;->d(Z)Z
+    move-result v0
+
+    return v0
+    :try_end
+    .catch Ljava/lang/Exception; {:try_start .. :try_end} :error
+
+    :error
+    move-exception v0
+    const-string v1, "LedIconNfcBridge"
+    invoke-static {v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    :unavailable
+    const/4 v0, 0x0
+    return v0
+.end method
+
+# semEnableReaderMode/semEnableNdefPush only restored NFC after a cover
+# session; stopping LED cover mode already hands NFC back on One UI 9.
+.method public static restore(Landroid/nfc/NfcAdapter;)Z
+    .locals 1
+
+    const/4 v0, 0x1
+    return v0
+.end method

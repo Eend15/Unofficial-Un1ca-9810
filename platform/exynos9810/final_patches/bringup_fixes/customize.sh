@@ -153,7 +153,38 @@ if [ -n "$LED_APK_NAME" ]; then
         cp -f "$LED_PERM" "$WORK_DIR/system/system/etc/permissions/privapp-permissions-com.samsung.android.app.ledcoverdream.xml"
         chmod 644 "$WORK_DIR/system/system/etc/permissions/privapp-permissions-com.samsung.android.app.ledcoverdream.xml"
         SET_METADATA "system" "system/etc/permissions/privapp-permissions-com.samsung.android.app.ledcoverdream.xml" 0 0 644 "u:object_r:system_file:s0"
+    else
+        ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/etc/permissions/privapp-permissions-com.samsung.android.app.ledcoverdream.xml" 0 0 644 "u:object_r:system_file:s0" \
+            || ABORT "Failed to add the LED Icon Editor permissions"
     fi
+
+    # The donor ships no LED View Cover service, so the cover stayed dark and
+    # the icon editor had nothing to talk to. Add LedCoverService 15.2.30
+    # (systemui shared UID; rebuilt with the platform key like SystemUI) and
+    # route its NFC calls through the samsungnfc bridge. The permission and
+    # feature files come unchanged from the device's own stock firmware.
+    LCS_REL="system/priv-app/LedCoverService/LedCoverService.apk"
+    LCS_SRC="$SRC_DIR/platform/exynos9810/blobs/device/common/$LCS_REL"
+    [ -f "$LCS_SRC" ] || ABORT "LedCoverService blob is missing: ${LCS_SRC//$SRC_DIR\//}"
+    mkdir -p "$(dirname "$WORK_DIR/system/$LCS_REL")"
+    cp -f "$LCS_SRC" "$WORK_DIR/system/$LCS_REL"
+    chmod 644 "$WORK_DIR/system/$LCS_REL"
+    SET_METADATA "system" "system/priv-app/LedCoverService" 0 0 755 "u:object_r:system_file:s0"
+    SET_METADATA "system" "$LCS_REL" 0 0 644 "u:object_r:system_file:s0"
+    for LCS_XML in \
+        "privapp-permissions-com.sec.android.cover.ledcover.xml" \
+        "com.sec.feature.cover.nfcledcover.xml"; do
+        ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/etc/permissions/$LCS_XML" 0 0 644 "u:object_r:system_file:s0" \
+            || ABORT "Failed to add $LCS_XML"
+    done
+    LCS_APK_DIR="$APKTOOL_DIR/$LCS_REL"
+    if [ ! -d "$LCS_APK_DIR" ]; then
+        "$TOOLS_DIR/bin/apktool" d -r -j 1 -o "$LCS_APK_DIR" "$WORK_DIR/system/$LCS_REL" || ABORT "Failed to decode LedCoverService"
+    fi
+    LOG "- Bridging LedCoverService to One UI 9 Samsung NFC service"
+    python3 "$MODPATH/ledcover/patch_led_cover_service.py" "$LCS_APK_DIR" "$MODPATH/ledcover/bridge" || ABORT "Failed to patch LedCoverService"
+    unset LCS_REL LCS_SRC LCS_XML LCS_APK_DIR
+
     if [ -f "$LED_SRC" ]; then
         LED_DST_REL="system/priv-app/$LED_APK_NAME/$LED_APK_NAME.apk"
         mkdir -p "$(dirname "$WORK_DIR/system/$LED_DST_REL")"

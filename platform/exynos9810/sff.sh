@@ -9,6 +9,7 @@ SEC_FLOATING_FEATURE_BIXBY_SUPPORT_LONG_KEY_SERVICE=FALSE
 
 # Enable Samsung Accessory / LED Cover menu in Settings
 SEC_FLOATING_FEATURE_SETTINGS_SUPPORT_ACCESSORY=TRUE
+SEC_FLOATING_FEATURE_FRAMEWORK_CONFIG_NFC_LED_COVER_LEVEL=50
 
 # Enable native pressure-sensitive Home button settings (hard press vibration intensity)
 SEC_FLOATING_FEATURE_FRAMEWORK_CONFIG_NAVIGATION_BAR_THEME=SupportLightNavigationBar|SupportCustomBgColor|SupportNaviBarRemoteView|SupportForceTouch
