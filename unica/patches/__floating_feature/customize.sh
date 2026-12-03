@@ -150,7 +150,7 @@ APPLY_TARGET_FEATURE()
 
     # Step 1: iterate through work_dir floating_feature.xml
     while IFS= read -r l; do
-        if [ ! "$l" ] || [[ "$l" == *"xml"* ]] || [[ "$l" == *"SecFloatingFeatureSet"* ]]; then
+        if [ ! "$l" ] || [[ "$l" == *"xml"* ]] || [[ "$l" == *"SecFloatingFeatureSet"* ]] || [[ "$l" == *"<!--"*"-->"* ]]; then
             continue
         fi
 
