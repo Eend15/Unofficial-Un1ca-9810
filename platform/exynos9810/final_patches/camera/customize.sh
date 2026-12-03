@@ -9,6 +9,8 @@ python3 "$MODPATH/aperture/patch_oneui9_aperture.py" \
     "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk" \
     || ABORT "One UI 9 Dual Aperture patch failed"
 
+python3 "$MODPATH/qhd/patch_oneui9_qhd.py" \n    "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk" \n    || ABORT "One UI 9 QHD video size patch failed"
+
 # Ensure Exynos9810 camera floating features (single_bokeh.samsung.v2, image_codec.samsung.v2, etc.)
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO" \
     "beauty.samsung.v4,face_landmark.arcsoft.v2_1,facial_attribute.samsung.v1,smart_scan.samsung.v2,selfie_correction.samsung.v1,swuwdc.arcsoft.v1,event_detection.samsung.v2,single_bokeh.samsung.v2,dual_bokeh.samsung.v1_1,super_night.mpi.v2,food.samsung.v1,localtm.samsung.v1_1,image_codec.samsung.v2"
