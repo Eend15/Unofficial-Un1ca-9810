@@ -42,6 +42,16 @@ if [[ "$TARGET_CODENAME" != "star2lte" ]]; then
         crownlte) MODEL="SM-N960F" ;;
     esac
     sed -i "s/^ro.factory.model=.*/ro.factory.model=$MODEL/" "$WORK_DIR/vendor/build.prop"
+    # The shared vendor carries the S9+/Note9 panel density (560). The S9 has the same
+    # 1440x2960 resolution on a smaller panel; stock G960F uses 640 (360 dp wide).
+    if [[ "$TARGET_CODENAME" == "starlte" ]]; then
+        for PROP_FILE in build.prop vendor_dlkm/etc/build.prop odm_dlkm/etc/build.prop; do
+            [ -f "$WORK_DIR/vendor/$PROP_FILE" ] || continue
+            sed -i -e "s/^ro.sf.lcd_density=.*/ro.sf.lcd_density=640/" \
+                -e "s/^ro.sf.init.lcd_density=.*/ro.sf.init.lcd_density=640/" "$WORK_DIR/vendor/$PROP_FILE"
+        done
+        unset PROP_FILE
+    fi
     if [[ "$TARGET_CODENAME" == "crownlte" ]] && [[ -f "$WORK_DIR/vendor/lib64/sensors.sensorhub.so" ]]; then
         python3 "$SRC_DIR/platform/exynos9810/patches/infinity_wallpaper/patch_note9_sensorhub.py" \
             "$WORK_DIR/vendor/lib64/sensors.sensorhub.so" || exit 1
