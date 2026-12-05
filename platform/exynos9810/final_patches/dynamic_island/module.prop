@@ -1,0 +1,4 @@
+id=exynos9810_dynamic_island
+name=Built-in Dynamic Island
+author=UN1CA Exynos9810
+description=Dynamic Island in SystemUI with its switch and settings in UN1CA > UI settings; no root or hooking framework.
