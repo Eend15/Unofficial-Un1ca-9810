@@ -44,6 +44,15 @@ mkdir -p "$DST"
 cp -a "$SRC/"* "$DST/" 2>/dev/null
 cp -f /system/lib64/libui.so "$DST/libui.so"
 [ -f /system/lib64/libui_shim.so ] && cp -f /system/lib64/libui_shim.so "$DST/libui_shim.so"
+# Smart View / wireless DeX: the WFD source runs on c2.android.avc.encoder (no HW Codec2 on 9810),
+# but libavc only writes SPS/PPS on the first frame, so IDRs requested by the TV carry no headers
+# and the sink never starts decoding. Make ih264e_pic_init set i4_gen_header on every IDR.
+# Only applied to the known swcodec build (md5 match), so a mainline update is left untouched.
+AVC="$DST/libcodec2_soft_avcenc.so"
+if [ -f "$AVC" ] && [ "$(md5sum "$AVC" | cut -d' ' -f1)" = "fb9dd6b1441efb63c70d432f84ce521a" ]; then
+    printf '\150\073\000\271\112\005\000\021\177\247\002\051\150\253\004\051\037\040\003\325' | \
+        dd of="$AVC" bs=1 seek=416300 conv=notrunc 2>/dev/null
+fi
 chmod 0755 "$DST"
 chmod 0644 "$DST/"*.so 2>/dev/null
 chcon -R u:object_r:system_lib_file:s0 "$DST" 2>/dev/null

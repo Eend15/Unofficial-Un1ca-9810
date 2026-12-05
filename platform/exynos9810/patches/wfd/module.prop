@@ -1,0 +1,4 @@
+id=wfd
+name=Exynos9810 Smart View / wireless DeX
+author=UN1CA Exynos9810
+description=Makes the WFD source use a Codec2 video encoder instead of the 32-bit-only Exynos OMX path.
