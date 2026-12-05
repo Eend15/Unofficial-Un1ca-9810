@@ -48,20 +48,17 @@ unset CERT_PREFIX FACM_SRC
 # S24 FE system has no Notes. Stage the Samsung-signed Galaxy Store build
 # with its native libraries next to it.
 NOTES_SRC="$SPEN_BLOBS/notes/SamsungNotes-4.4.45.37.apk"
-if [ -f "$NOTES_SRC" ]; then
-    install -D -m 0644 "$NOTES_SRC" "$SPEN_SYS/app/SamsungNotes/SamsungNotes.apk"
-    python3 "$MODPATH/stage_notes_native.py" --apk "$NOTES_SRC" \
-        --output "$SPEN_SYS/app/SamsungNotes/lib/arm64" || ABORT "Failed to stage Samsung Notes libraries"
-    SET_METADATA "system" "system/app/SamsungNotes" 0 0 755 "u:object_r:system_file:s0"
-    SET_METADATA "system" "system/app/SamsungNotes/SamsungNotes.apk" 0 0 644 "u:object_r:system_file:s0"
-    SET_METADATA "system" "system/app/SamsungNotes/lib" 0 0 755 "u:object_r:system_file:s0"
-    SET_METADATA "system" "system/app/SamsungNotes/lib/arm64" 0 0 755 "u:object_r:system_file:s0"
-    for f in "$SPEN_SYS/app/SamsungNotes/lib/arm64/"*.so; do
-        SET_METADATA "system" "system/app/SamsungNotes/lib/arm64/${f##*/}" 0 0 644 "u:object_r:system_file:s0"
-    done
-else
-    LOGW "Samsung Notes not found at ${NOTES_SRC//$SRC_DIR\//}; Create note and screen-off memo need it from Galaxy Store"
-fi
+[ -f "$NOTES_SRC" ] || ABORT "Missing ${NOTES_SRC//$SRC_DIR\//}; Create note and screen-off memo need it"
+install -D -m 0644 "$NOTES_SRC" "$SPEN_SYS/app/SamsungNotes/SamsungNotes.apk"
+python3 "$MODPATH/stage_notes_native.py" --apk "$NOTES_SRC" \
+    --output "$SPEN_SYS/app/SamsungNotes/lib/arm64" || ABORT "Failed to stage Samsung Notes libraries"
+SET_METADATA "system" "system/app/SamsungNotes" 0 0 755 "u:object_r:system_file:s0"
+SET_METADATA "system" "system/app/SamsungNotes/SamsungNotes.apk" 0 0 644 "u:object_r:system_file:s0"
+SET_METADATA "system" "system/app/SamsungNotes/lib" 0 0 755 "u:object_r:system_file:s0"
+SET_METADATA "system" "system/app/SamsungNotes/lib/arm64" 0 0 755 "u:object_r:system_file:s0"
+for f in "$SPEN_SYS/app/SamsungNotes/lib/arm64/"*.so; do
+    SET_METADATA "system" "system/app/SamsungNotes/lib/arm64/${f##*/}" 0 0 644 "u:object_r:system_file:s0"
+done
 unset NOTES_SRC
 
 # Screen write (SmartCapture) bundles its own S Pen engine with front-buffer
@@ -77,12 +74,10 @@ if [ -f "$SC_APK" ]; then
 fi
 unset SC_APK
 
-for f in priv-app/AirCommand/AirCommand.apk \
-        etc/permissions/privapp-permissions-com.samsung.android.service.aircommand.xml \
-        etc/default-permissions/default-permissions-com.samsung.android.service.aircommand.xml \
-        lib64/libsmpsft.smps.samsung.so; do
-    [ -s "$SPEN_SYS/$f" ] || ABORT "S Pen component missing: system/$f"
-done
+# Check the staged result: files, the single USP40 declaration, floating
+# features, AirCommand Bluetooth grants, ro.smps.enable on system and the
+# vendor init ownership of the Wacom BLE charging node.
+python3 "$MODPATH/verify_payload.py" "$WORK_DIR" || ABORT "Note9 S Pen payload is incomplete"
 
 unset SPEN_BLOBS SPEN_SYS
 LOG_STEP_OUT
