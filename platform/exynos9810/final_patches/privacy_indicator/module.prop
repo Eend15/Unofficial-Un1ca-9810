@@ -1,0 +1,4 @@
+id=exynos9810_privacy_indicator
+name=Exynos9810 camera privacy dot after face unlock
+author=UN1CA Exynos9810
+description=Clears the camera privacy dot when face unlock stops the camera.
