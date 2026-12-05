@@ -40,6 +40,16 @@ done
 SET_METADATA "system" "system/etc/init/faceunlockfixd.rc" 0 0 644 "u:object_r:system_file:s0"
 SET_PROP "system" "ro.un1ca.faceunlockfix.builtin" "1"
 
+# init -> faced is a domain transition. Without noatsecure the kernel marks faced AT_SECURE on
+# Enforcing and the linker drops the LD_PRELOAD/LD_LIBRARY_PATH redirect, so faced opens no
+# face HAL and registration has no camera preview.
+POLICY="$SYS/system_ext/etc/selinux/system_ext_sepolicy.cil"
+grep -qxF "(type faced)" "$POLICY" || ABORT "system_ext policy has no faced type"
+grep -qxF "(allow init faced (process (noatsecure)))" "$POLICY" || \
+    printf '%s\n' ";; UN1CA faceunlockfix: keep the faced LD_PRELOAD redirect on Enforcing" \
+        "(allow init faced (process (noatsecure)))" >> "$POLICY"
+unset POLICY
+
 # Stage FaceunlockFix bridge classes into services.jar (smali_classes3)
 DECODE_APK "system" "system/framework/services.jar"
 BRIDGE_TMP="$(mktemp -d)"
@@ -49,6 +59,14 @@ cp "$MODPATH/faceunlockfix_bridge.dex" "$BRIDGE_TMP/classes.dex"
 rm -rf "$APKTOOL_DIR/system/framework/services.jar/smali_classes3"
 cp -a "$BRIDGE_TMP/decoded/smali" "$APKTOOL_DIR/system/framework/services.jar/smali_classes3"
 rm -rf "$BRIDGE_TMP"
+
+# The bridge implements none of the Samsung-only ISehBiometricsFace 2.0 calls. One UI 9
+# makes some of them (sehGetFaceTag during registration took system_server down with an
+# AbstractMethodError), so give every one of them a safe implementation.
+BRIDGE_HIDL="$APKTOOL_DIR/system/framework/services.jar/smali_classes3/com/android/server/biometrics/sensors/face/faceunlockfix/FaceunlockFixHidl.smali"
+[ -f "$BRIDGE_HIDL" ] || ABORT "FaceunlockFixHidl.smali not found in the bridge"
+grep -q '^\.method public sehGetFaceTag(' "$BRIDGE_HIDL" || cat "$MODPATH/FaceunlockFixHidl-seh.smali" >> "$BRIDGE_HIDL"
+unset BRIDGE_HIDL
 
 # One UI 9 sets the face sensor rotation at every enroll through sehSetRotation, which
 # the S9's face HIDL 2.0 does not have: the AbstractMethodError took system_server down

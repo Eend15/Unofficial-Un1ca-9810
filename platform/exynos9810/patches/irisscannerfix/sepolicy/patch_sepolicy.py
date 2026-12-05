@@ -6,6 +6,7 @@
 * system_ext_sepolicy.cil:
   - irisd: libhidl lists /vendor/lib64/hw to find the passthrough gralloc mapper.
   - init: irisd.rc raises the cpufreq floor while the iris camera runs.
+  - init: keep the irisd LD_PRELOAD shim on Enforcing (noatsecure).
 Usage: patch_sepolicy.py <system_ext/etc/selinux dir>
 """
 import sys
@@ -21,6 +22,10 @@ RULES = """;; UN1CA irisscannerfix: libhidl lists /vendor/lib64/hw to find the p
 (allow irisd vendor_file (dir (open read)))
 ;; UN1CA irisscannerfix: irisd.rc raises the cpufreq floor while the iris camera runs
 (allow init sysfs_devices_system_cpu (file (write open)))
+"""
+NOATSECURE = """;; UN1CA irisscannerfix: init -> irisd is a domain transition; without noatsecure the linker
+;; drops the libiris_a10_shim.so LD_PRELOAD on Enforcing and libIrisService.so fails to load
+(allow init irisd (process (noatsecure)))
 """
 # Types the additions rely on; all are defined by the One UI 8 system_ext policy.
 REQUIRED = {
@@ -46,7 +51,7 @@ def main(selinux: Path):
     missing = [t for t in REQUIRED["system_ext_sepolicy.cil"] if t not in text]
     if missing:
         raise ValueError(f"system_ext policy lacks {missing}")
-    changed = add(mapping, MAPPING) | add(policy, RULES)
+    changed = add(mapping, MAPPING) | add(policy, RULES) | add(policy, NOATSECURE)
     print("irisscannerfix SELinux: " + ("rules added" if changed else "already present"))
 
 
