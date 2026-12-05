@@ -13,9 +13,9 @@ TARGET_BOARD_API_LEVEL="${EXYNOS9810_TARGET_BOARD_API_LEVEL:-33}"
 EXYNOS9810_ENABLE_SYSTEM_BOOT_DEBUG="${EXYNOS9810_ENABLE_SYSTEM_BOOT_DEBUG:-false}"
 EXYNOS9810_ENABLE_VENDOR_BOOT_TRACE="${EXYNOS9810_ENABLE_VENDOR_BOOT_TRACE:-false}"
 
-# Kernel: permissive KernelSU while bringing up One UI 9 (SELinux cannot block boot);
-# switch to Enforcing-KernelSU for releases.
-EXYNOS9810_KERNEL_VARIANT="${EXYNOS9810_KERNEL_VARIANT:-Permissive-KernelSU}"
+# Kernel: One UI 9 boots on SELinux Enforcing. Permissive-KernelSU stays available for
+# debugging boot failures.
+EXYNOS9810_KERNEL_VARIANT="${EXYNOS9810_KERNEL_VARIANT:-Enforcing-KernelSU}"
 
 # Partitions
 # Exynos9810 repartition layout: system=9500MiB, vendor=1300MiB, odm=700MiB, cache=600MiB.

@@ -10,11 +10,8 @@ case "$TARGET_CODENAME" in
     *) ABORT "Unknown Exynos9810 target: $TARGET_CODENAME" ;;
 esac
 : "${EXYNOS9810_KERNEL_VARIANT:=$(. "$SRC_DIR/platform/exynos9810/config.sh" > /dev/null 2>&1; echo "$EXYNOS9810_KERNEL_VARIANT")}"
-case "$EXYNOS9810_KERNEL_VARIANT" in
-    Enforcing-KernelSU) KERNEL_NAME="Enforcing-KernelSU-Next-v3.4.0-legacy-SuSFS-$TARGET_OS_FILE_SYSTEM_TYPE" ;;
-    *) KERNEL_NAME="$EXYNOS9810_KERNEL_VARIANT-$TARGET_OS_FILE_SYSTEM_TYPE" ;;
-esac
-KERNEL_ZIP="${EXYNOS9810_KERNEL_ZIP:-$SRC_DIR/platform/exynos9810/prebuilt/DS-ACK-V1.14-21.11.2026-$KERNEL_NAME-dtb.zip}"
+KERNEL_NAME="$EXYNOS9810_KERNEL_VARIANT-$TARGET_OS_FILE_SYSTEM_TYPE"
+KERNEL_ZIP="${EXYNOS9810_KERNEL_ZIP:-$SRC_DIR/platform/exynos9810/prebuilt/DS-ACK-V1.14-05.12.2026-$KERNEL_NAME-dtb.zip}"
 [ -f "$KERNEL_ZIP" ] || ABORT "Kernel zip not found: $KERNEL_ZIP"
 
 T="$(mktemp -d)"

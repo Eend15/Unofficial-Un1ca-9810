@@ -1,13 +1,22 @@
 # Exynos9810 kernel prebuilt
 
 The ROM defaults to the enforcing KernelSU-Next DS-ACK V1.14 release in this
-directory:
-- EROFS builds (`TARGET_OS_FILE_SYSTEM_TYPE=erofs`, default):
-  `DS-ACK-V1.14-21.11.2026-Enforcing-KernelSU-Next-v3.4.0-legacy-SuSFS-erofs-dtb.zip`
-  Expected SHA-256: `c49ef67e4b4761cd957e67bc0624d0ba2d103bbf1932e146ec55b7d450b8b51b`
-- EXT4 builds (`TARGET_OS_FILE_SYSTEM_TYPE=ext4`):
-  `DS-ACK-V1.14-21.11.2026-Enforcing-KernelSU-Next-v3.4.0-legacy-SuSFS-ext4-dtb.zip`
-  Expected SHA-256: `86057280f250d535e7480ff82f868d6a80c0848a09e2c555a9a259fda78b762c`
+directory (`EXYNOS9810_KERNEL_VARIANT` in `../config.sh`):
+- `DS-ACK-V1.14-05.12.2026-Enforcing-KernelSU-erofs-dtb.zip`
+  SHA-256 `8f827f62db38c6e31756abc934aea0034fdf38fd1b80d9eaaf78ed157ad21fe1`
+- `DS-ACK-V1.14-05.12.2026-Enforcing-KernelSU-ext4-dtb.zip`
+  SHA-256 `6ebbc8039ba950144b4a6fdfe67d41ba13a8e887347efddc0e345976602b347a`
+- `DS-ACK-V1.14-05.12.2026-Permissive-KernelSU-erofs-dtb.zip`
+  SHA-256 `c7c6d467966618b0dbeb1287e2229c789b0e1ef0c58c2a5d0f5a04a55f5ff2cd`
+- `DS-ACK-V1.14-05.12.2026-Permissive-KernelSU-ext4-dtb.zip`
+  SHA-256 `642b5f35c90503a87629c3a66ad47f2a6f90c99241e0f2199cb627086cc7f036`
+
+December5 V1.14 (kernel 30c8f26): KernelSU-Next sees fstat results again
+through the init.rc proxy, so modules activate. The S9/S9+ panel applies the
+fixed AOD level (2 nits in the dark, 60 nits otherwise) when it enters LPM; the
+AOD sent its mode before that and ran at the last display brightness all night.
+On the S9+ the AOD moved to 2 nits at 1 lux and back to the high level in a lit
+room under SELinux Enforcing.
 
 November21 V1.14 (kernel a58f635): the November14 V1.14 kernel plus an HBM
 request clamp in the panel brightness fixup. One UI 8 sends high-brightness

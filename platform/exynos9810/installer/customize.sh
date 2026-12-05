@@ -24,21 +24,14 @@ cp -a "$E9810_DIR/installer/ramdisk.img" "$E9810_OUT/ramdisk.img"
 # EXYNOS9810_KERNEL_VARIANT (platform config): Permissive-KernelSU (bring-up) or Enforcing-KernelSU.
 : "${EXYNOS9810_KERNEL_VARIANT:=$(. "$E9810_DIR/config.sh" > /dev/null 2>&1; echo "$EXYNOS9810_KERNEL_VARIANT")}"
 case "$EXYNOS9810_KERNEL_VARIANT:$TARGET_OS_FILE_SYSTEM_TYPE" in
-    Enforcing-KernelSU:erofs)
-        KERNEL_NAME="Enforcing-KernelSU-Next-v3.4.0-legacy-SuSFS-erofs"
-        KERNEL_SHA256="c49ef67e4b4761cd957e67bc0624d0ba2d103bbf1932e146ec55b7d450b8b51b" ;;
-    Enforcing-KernelSU:ext4)
-        KERNEL_NAME="Enforcing-KernelSU-Next-v3.4.0-legacy-SuSFS-ext4"
-        KERNEL_SHA256="86057280f250d535e7480ff82f868d6a80c0848a09e2c555a9a259fda78b762c" ;;
-    Permissive-KernelSU:erofs)
-        KERNEL_NAME="Permissive-KernelSU-erofs"
-        KERNEL_SHA256="31425c418991761276de5985b2d6a67303087af23c1c3725c971506d1974ae19" ;;
-    Permissive-KernelSU:ext4)
-        KERNEL_NAME="Permissive-KernelSU-ext4"
-        KERNEL_SHA256="dbf8ca899054b1ddcb36c41d2d55ff9769eea911ca7778fc54ce39d1b27b9472" ;;
+    Enforcing-KernelSU:erofs) KERNEL_SHA256="8f827f62db38c6e31756abc934aea0034fdf38fd1b80d9eaaf78ed157ad21fe1" ;;
+    Enforcing-KernelSU:ext4) KERNEL_SHA256="6ebbc8039ba950144b4a6fdfe67d41ba13a8e887347efddc0e345976602b347a" ;;
+    Permissive-KernelSU:erofs) KERNEL_SHA256="c7c6d467966618b0dbeb1287e2229c789b0e1ef0c58c2a5d0f5a04a55f5ff2cd" ;;
+    Permissive-KernelSU:ext4) KERNEL_SHA256="642b5f35c90503a87629c3a66ad47f2a6f90c99241e0f2199cb627086cc7f036" ;;
     *) LOGE "Unsupported kernel variant/filesystem: $EXYNOS9810_KERNEL_VARIANT/$TARGET_OS_FILE_SYSTEM_TYPE"; exit 1 ;;
 esac
-KERNEL_ZIP="${EXYNOS9810_KERNEL_ZIP:-$E9810_DIR/prebuilt/DS-ACK-V1.14-21.11.2026-$KERNEL_NAME-dtb.zip}"
+KERNEL_NAME="$EXYNOS9810_KERNEL_VARIANT-$TARGET_OS_FILE_SYSTEM_TYPE"
+KERNEL_ZIP="${EXYNOS9810_KERNEL_ZIP:-$E9810_DIR/prebuilt/DS-ACK-V1.14-05.12.2026-$KERNEL_NAME-dtb.zip}"
 [ -n "${EXYNOS9810_KERNEL_ZIP:-}" ] || CHECK_SHA256 "$KERNEL_ZIP" "$KERNEL_SHA256" "DS-ACK kernel"
 unzip -tq "$KERNEL_ZIP" > /dev/null || { LOGE "Kernel zip is damaged"; exit 1; }
 for m in G960F G960N G965F G965N N960F N960N; do
