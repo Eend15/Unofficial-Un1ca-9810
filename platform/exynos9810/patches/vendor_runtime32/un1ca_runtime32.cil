@@ -1,0 +1,5 @@
+;; UN1CA runtime32: the post-fs script runs as init and awk rewrites /linkerconfig/ld.config.txt in place
+(allow init shell_exec (file (execute_no_trans)))
+(allow init system_file (file (execute execute_no_trans)))
+(allow init linkerconfig_file (dir (search getattr)))
+(allow init linkerconfig_file (file (read write open getattr)))

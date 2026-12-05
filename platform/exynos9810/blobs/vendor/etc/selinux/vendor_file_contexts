@@ -1177,6 +1177,7 @@ dev/ttyACM0           																	u:object_r:acm_device:s0
 /dev/scsc_ant_0                                       u:object_r:serial_device:s0
 /dev/sec-nfc-fn		u:object_r:nfc_device:s0
 /dev/ionfd2phys         u:object_r:ion_device:s0
+/dev/ion                u:object_r:ion_device:s0
 /dev/msm_wmapro	u:object_r:audio_device:s0
 /dev/pmem_audio u:object_r:audio_device:s0
 /dev/bbd_packet		u:object_r:bbd_device:s0

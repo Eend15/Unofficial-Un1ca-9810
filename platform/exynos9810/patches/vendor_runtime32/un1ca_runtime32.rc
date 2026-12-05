@@ -8,3 +8,8 @@ service un1ca_runtime32_linkerconfig /system/bin/sh /vendor/bin/un1ca_runtime32_
 
 on post-fs
     exec_start un1ca_runtime32_linkerconfig
+
+# init.rc's post-fs-data runs perform_apex_config, which regenerates ld.config.txt
+# without these paths; vendor actions run after it, so add them again.
+on post-fs-data
+    exec_start un1ca_runtime32_linkerconfig

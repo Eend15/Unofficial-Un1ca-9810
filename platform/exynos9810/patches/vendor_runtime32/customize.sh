@@ -22,6 +22,10 @@ cp "$SRC_DIR/platform/exynos9810/patches/vendor_runtime32/un1ca_runtime32.rc" \
     "$WORK_DIR/vendor/etc/init/un1ca_runtime32.rc"
 SET_METADATA "vendor" "bin/un1ca_runtime32_linkerconfig.sh" 0 2000 755 "u:object_r:vendor_file:s0"
 SET_METADATA "vendor" "etc/init/un1ca_runtime32.rc" 0 0 644 "u:object_r:vendor_configs_file:s0"
+# The script runs as init, which may not exec a shell or rewrite /linkerconfig under Enforcing.
+python3 "$SRC_DIR/platform/exynos9810/tools/add_sepolicy_rules.py" "$WORK_DIR/system/system/system_ext/etc/selinux" \
+    "$SRC_DIR/platform/exynos9810/patches/vendor_runtime32/un1ca_runtime32.cil" \
+    || ABORT "Failed to add the runtime32 SELinux rules"
 # Fix 32-bit vendor AIDL registration & lookup (e.g. ISehBluetoothAudioProviderFactory/default in android.hardware.audio.service):
 # 1. Android 17 inserted getService2 (0x2) and checkService2 (0x4) in IServiceManager.aidl, shifting all 13 subsequent
 #    transaction codes (+1 for checkService, +2 for addService..getServiceDebugInfo). Apply in reverse order to avoid collisions.

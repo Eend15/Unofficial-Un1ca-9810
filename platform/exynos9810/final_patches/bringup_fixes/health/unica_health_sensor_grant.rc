@@ -3,8 +3,10 @@ on property:sys.boot_completed=1 && property:sys.user.0.ce_available=true
 
 service unica_health_sensor_grant /system/bin/sh /system/bin/unica_health_sensor_grant.sh
     class late_start
-    user root
-    group root system shell
+    # pm grant only needs the shell user's GRANT_RUNTIME_PERMISSIONS; the su domain
+    # has no rules on user builds, so it could not start under Enforcing.
+    user shell
+    group shell
     disabled
     oneshot
-    seclabel u:r:su:s0
+    seclabel u:r:shell:s0

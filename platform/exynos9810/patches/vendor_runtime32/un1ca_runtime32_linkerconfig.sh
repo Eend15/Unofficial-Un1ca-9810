@@ -2,8 +2,12 @@
 # The vendor namespace searches /vendor/lib but not its private runtime directory.
 # Add the 32-bit runtime paths before HAL services start. The existing /vendor
 # permitted path already covers these directories.
+#
+# awk rewrites the file itself, in init's domain: toybox tools (cat, cp, rm) run in
+# the toolbox domain, which may not write /linkerconfig under Enforcing. awk reads
+# the whole file first and only opens it for writing once the edit is known to
+# apply, so a failure leaves the generated config untouched.
 CONFIG="${1:-/linkerconfig/ld.config.txt}"
-TEMP="${CONFIG}.un1ca"
 BASE_PATH='namespace.default.search.paths += /vendor/${LIB}'
 RUNTIME_PATH='namespace.default.search.paths += /vendor/${LIB}/runtime32'
 OMX_PATH='namespace.default.search.paths += /vendor/${LIB}/runtime32/omx'
@@ -15,26 +19,25 @@ while [ ! -s "$CONFIG" ] && [ "$attempt" -lt 30 ]; do
 done
 [ -s "$CONFIG" ] || exit 1
 
-ADD_RUNTIME=1
-ADD_OMX=1
-grep -Fqx "$RUNTIME_PATH" "$CONFIG" && ADD_RUNTIME=0
-grep -Fqx "$OMX_PATH" "$CONFIG" && ADD_OMX=0
-[ "$ADD_RUNTIME" -eq 0 ] && [ "$ADD_OMX" -eq 0 ] && exit 0
-
-grep -Fqx "$BASE_PATH" "$CONFIG" || exit 1
-/system/bin/awk -v base="$BASE_PATH" -v runtime="$RUNTIME_PATH" -v omx="$OMX_PATH" \
-    -v add_runtime="$ADD_RUNTIME" -v add_omx="$ADD_OMX" '
-    $0 == "[vendor]" { in_vendor = 1; print; next }
-    in_vendor && /^\[/ { in_vendor = 0 }
-    in_vendor && $0 == base {
-        print
-        if (add_omx) print omx
-        if (add_runtime) print runtime
-        inserted = 1
-        next
+/system/bin/awk -v base="$BASE_PATH" -v runtime="$RUNTIME_PATH" -v omx="$OMX_PATH" -v dst="$CONFIG" '
+    { line[NR] = $0 }
+    $0 == runtime { have_runtime = 1 }
+    $0 == omx { have_omx = 1 }
+    END {
+        if (have_runtime && have_omx) exit 0
+        n = 0
+        for (i = 1; i <= NR; i++) {
+            if (line[i] == "[vendor]") in_vendor = 1
+            else if (in_vendor && line[i] ~ /^\[/) in_vendor = 0
+            out[++n] = line[i]
+            if (in_vendor && line[i] == base) {
+                if (!have_omx) out[++n] = omx
+                if (!have_runtime) out[++n] = runtime
+                inserted = 1
+            }
+        }
+        if (!inserted) exit 1
+        for (i = 1; i <= n; i++) print out[i] > dst
+        close(dst)
     }
-    { print }
-    END { if (!inserted) exit 1 }
-' "$CONFIG" > "$TEMP" || { /system/bin/rm -f "$TEMP"; exit 1; }
-/system/bin/cat "$TEMP" > "$CONFIG" || { /system/bin/rm -f "$TEMP"; exit 1; }
-/system/bin/rm -f "$TEMP"
+' "$CONFIG"

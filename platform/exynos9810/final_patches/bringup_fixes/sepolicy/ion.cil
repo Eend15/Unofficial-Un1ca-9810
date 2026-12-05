@@ -1,0 +1,4 @@
+;; UN1CA ion: the 4.9 kernel allocates graphics, camera and codec buffers through /dev/ion.
+;; Android 17's platform policy dropped every ion_device rule, so restore the read access
+;; all domains had through Android 13 (the node is 0666; allocations go through ioctl).
+(allow domain ion_device (chr_file (ioctl read getattr lock map open watch watch_reads)))

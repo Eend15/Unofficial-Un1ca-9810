@@ -1,0 +1,4 @@
+;; UN1CA odrefresh: the odsign stand-in is a shell script that runs setprop, odrefresh and log
+(allow odsign shell_exec (file (read getattr map execute open entrypoint)))
+(allow odsign toolbox_exec (file (read getattr map execute open execute_no_trans)))
+(allow odsign system_file (file (read getattr map execute open execute_no_trans)))

@@ -259,6 +259,14 @@ install -D -m 644 "$MODPATH/art/un1ca_odrefresh.rc" "$WORK_DIR/system/system/etc
     || ABORT "Failed to install un1ca_odrefresh.rc"
 SET_METADATA "system" "system/bin/un1ca_odrefresh.sh" 0 2000 755 "u:object_r:system_file:s0"
 SET_METADATA "system" "system/etc/init/un1ca_odrefresh.rc" 0 0 644 "u:object_r:system_file:s0"
+#     The stand-in runs a shell in the odsign domain, which only has odsign_exec as an entrypoint.
+#     Under Enforcing it would exit 127 and init would wait forever on odsign.key.done.
+python3 "$SRC_DIR/platform/exynos9810/tools/add_sepolicy_rules.py" "$WORK_DIR/system/system/system_ext/etc/selinux" \
+    "$MODPATH/art/un1ca_odrefresh.cil" || ABORT "Failed to add the odrefresh SELinux rules"
+#     Graphics buffers come from /dev/ion on the 4.9 kernel, but the Android 17 platform policy
+#     no longer grants ion_device to anyone, so under Enforcing nothing could draw.
+python3 "$SRC_DIR/platform/exynos9810/tools/add_sepolicy_rules.py" "$WORK_DIR/system/system/system_ext/etc/selinux" \
+    "$MODPATH/sepolicy/ion.cil" || ABORT "Failed to add the ion SELinux rules"
 #     The debloat drops the prebuilt framework boot image together with its profile. Without
 #     boot-image.prof odrefresh compiles framework.jar only from ART's own profile, so SystemUI
 #     and every app run the framework's hot paths (View, Choreographer) in the interpreter.
