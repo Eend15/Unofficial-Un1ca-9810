@@ -11,9 +11,6 @@ done
 
 LOG_STEP_IN "- Adding Galaxy S9/S9+/Note9 Iris Scanner & Intelligent Scan"
 
-# Enable RGB color front-camera preview & normal 2-circle overlay (instead of monochrome IR + robotic HUD mask)
-SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_IRIS_OPERATION" "RGB"
-
 for REL in lib64/hw/iris.default.so lib64/libIrisTlc.so lib64/libIrisLibrary_preview.so \
         lib64/libIrisSensorListener.so framework/semcamera.jar \
         etc/permissions/irisservice.xml etc/permissions/semcamera.xml \

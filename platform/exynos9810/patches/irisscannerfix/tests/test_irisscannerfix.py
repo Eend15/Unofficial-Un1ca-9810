@@ -166,8 +166,12 @@ class SystemUiTest(unittest.TestCase):
         kum = (d / "smali/com/android/keyguard/KeyguardUpdateMonitor.smali").read_text()
         self.assertEqual(kum.count("Un1caIrisKeyguard;->onStartedWakingUp"), 1)
         self.assertLess(kum.index("onStartedWakingUp"), kum.index("return-void"))
-        ops = (d / "smali/com/android/systemui/appops/AppOpsControllerImpl.smali").read_text()
-        self.assertEqual(ops.count('"com.samsung.android.server.iris"'), 1)
+        ops_file = d / "smali/com/android/systemui/appops/AppOpsControllerImpl.smali"
+        self.assertNotIn('"com.samsung.android.server.iris"', ops_file.read_text())
+        # The privacy dot exemption runs separately, from final_patches/iris_privacy
+        systemui.main_privacy(d)
+        systemui.main_privacy(d)
+        self.assertEqual(ops_file.read_text().count('"com.samsung.android.server.iris"'), 1)
         self.assertTrue((d / "smali_classes5/com/android/keyguard/Un1caIrisKeyguard.smali").is_file())
 
 

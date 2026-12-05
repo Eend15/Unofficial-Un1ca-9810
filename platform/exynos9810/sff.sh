@@ -13,3 +13,8 @@ SEC_FLOATING_FEATURE_FRAMEWORK_CONFIG_NFC_LED_COVER_LEVEL=50
 
 # Enable native pressure-sensitive Home button settings (hard press vibration intensity)
 SEC_FLOATING_FEATURE_FRAMEWORK_CONFIG_NAVIGATION_BAR_THEME=SupportLightNavigationBar|SupportCustomBgColor|SupportNaviBarRemoteView|SupportForceTouch
+
+# Iris registration: colour front camera preview with the normal two circle guide
+# (without it the scanner shows the monochrome IR preview with the "robotic" mask)
+SEC_FLOATING_FEATURE_CAMERA_CONFIG_IRIS_OPERATION=RGB
+

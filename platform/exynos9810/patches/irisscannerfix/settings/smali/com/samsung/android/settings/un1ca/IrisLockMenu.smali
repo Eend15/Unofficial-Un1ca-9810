@@ -55,7 +55,7 @@
 .method static constructor <clinit>()V
     .registers 3
 
-    .line 209
+    .line 224
     const-string v0, "unlock_set_password"
 
     const-string v1, "unlock_set_pattern"
@@ -88,7 +88,7 @@
         }
     .end annotation
 
-    .line 322
+    .line 337
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -96,7 +96,7 @@
     :goto_4
     if-eqz v0, :cond_1e
 
-    .line 324
+    .line 339
     const/4 v1, 0x0
 
     :try_start_7
@@ -106,12 +106,12 @@
 
     move-result-object v2
 
-    .line 325
+    .line 340
     const/4 v3, 0x1
 
     invoke-virtual {v2, v3}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 326
+    .line 341
     new-array v1, v1, [Ljava/lang/Object;
 
     invoke-virtual {v2, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
@@ -122,18 +122,18 @@
 
     return-object p0
 
-    .line 327
+    .line 342
     :catch_18
     move-exception v1
 
-    .line 322
+    .line 337
     invoke-virtual {v0}, Ljava/lang/Class;->getSuperclass()Ljava/lang/Class;
 
     move-result-object v0
 
     goto :goto_4
 
-    .line 331
+    .line 346
     :cond_1e
     const/4 p0, 0x0
 
@@ -143,12 +143,12 @@
 .method static clearIfInsecure(Landroid/content/Context;I)I
     .registers 7
 
-    .line 527
+    .line 542
     invoke-static {p0, p1}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->enrolledIrises(Landroid/content/Context;I)I
 
     move-result v0
 
-    .line 528
+    .line 543
     if-eqz v0, :cond_64
 
     invoke-static {p0, p1}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->isSecure(Landroid/content/Context;I)Z
@@ -159,7 +159,7 @@
 
     goto :goto_64
 
-    .line 529
+    .line 544
     :cond_d
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -189,13 +189,13 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 531
+    .line 546
     :try_start_2b
     invoke-static {p0}, Lcom/samsung/android/camera/iris/SemIrisManager;->getSemIrisManager(Landroid/content/Context;)Lcom/samsung/android/camera/iris/SemIrisManager;
 
     move-result-object v0
 
-    .line 532
+    .line 547
     if-nez v0, :cond_33
 
     const/4 v2, 0x0
@@ -207,11 +207,11 @@
 
     move-result-object v2
 
-    .line 533
+    .line 548
     :goto_37
     if-eqz v2, :cond_52
 
-    .line 534
+    .line 549
     invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
@@ -227,7 +227,7 @@
 
     move-result-object v3
 
-    .line 535
+    .line 550
     check-cast v3, Lcom/samsung/android/camera/iris/Iris;
 
     new-instance v4, Lcom/samsung/android/settings/un1ca/IrisLockMenu$1;
@@ -238,23 +238,23 @@
     :try_end_51
     .catchall {:try_start_2b .. :try_end_51} :catchall_53
 
-    .line 540
+    .line 555
     goto :goto_3d
 
-    .line 544
+    .line 559
     :cond_52
     goto :goto_59
 
-    .line 542
+    .line 557
     :catchall_53
     move-exception p1
 
-    .line 543
+    .line 558
     const-string v0, "iris removal failed"
 
     invoke-static {v1, v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 545
+    .line 560
     :goto_59
     invoke-virtual {p0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
@@ -266,60 +266,60 @@
 
     invoke-static {p0, p1, v0}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 
-    .line 546
+    .line 561
     return v0
 
-    .line 528
+    .line 543
     :cond_64
     :goto_64
     return v0
 .end method
 
 .method private static createBoth(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
-    .registers 14
+    .registers 13
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Ljava/lang/Exception;
         }
     .end annotation
 
-    .line 419
+    .line 434
     const-string v0, "getParent"
 
     invoke-static {p1, v0}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
-    move-result-object v0
-
-    .line 420
-    const-string v1, "getOrder"
-
-    invoke-static {p1, v1}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Ljava/lang/Integer;
-
-    invoke-virtual {v2}, Ljava/lang/Integer;->intValue()I
-
-    move-result v9
-
-    .line 423
-    const-string v2, "getPreferenceCount"
-
-    invoke-static {v0, v2}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Ljava/lang/Integer;
-
-    invoke-virtual {v2}, Ljava/lang/Integer;->intValue()I
-
-    move-result v2
-
-    .line 424
-    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
-
     move-result-object v3
+
+    .line 435
+    const-string v0, "getOrder"
+
+    invoke-static {p1, v0}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/Integer;
+
+    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
+
+    move-result v7
+
+    .line 438
+    const-string v1, "getPreferenceCount"
+
+    invoke-static {v3, v1}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/Integer;
+
+    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
+
+    move-result v1
+
+    .line 439
+    invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v2
 
     sget-object v4, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
@@ -329,19 +329,19 @@
 
     const-string v5, "getPreference"
 
-    invoke-virtual {v3, v5, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+    invoke-virtual {v2, v5, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
-    move-result-object v3
+    move-result-object v2
 
-    .line 425
+    .line 440
     const/4 v4, 0x0
 
     :goto_2f
     const-string v5, "setOrder"
 
-    if-ge v4, v2, :cond_59
+    if-ge v4, v1, :cond_59
 
-    .line 426
+    .line 441
     invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v6
@@ -350,66 +350,66 @@
 
     move-result-object v6
 
-    invoke-virtual {v3, v0, v6}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v2, v3, v6}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v6
 
-    .line 427
-    invoke-static {v6, v1}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+    .line 442
+    invoke-static {v6, v0}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
-    move-result-object v7
+    move-result-object v8
 
-    check-cast v7, Ljava/lang/Integer;
+    check-cast v8, Ljava/lang/Integer;
 
-    invoke-virtual {v7}, Ljava/lang/Integer;->intValue()I
+    invoke-virtual {v8}, Ljava/lang/Integer;->intValue()I
 
-    move-result v7
+    move-result v8
 
-    .line 428
-    if-le v7, v9, :cond_56
+    .line 443
+    if-le v8, v7, :cond_56
 
-    .line 429
-    sget-object v8, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+    .line 444
+    sget-object v9, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    add-int/lit8 v7, v7, 0x2
+    add-int/lit8 v8, v8, 0x2
 
-    invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v7
+    move-result-object v8
 
-    invoke-static {v6, v5, v8, v7}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+    invoke-static {v6, v5, v9, v8}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 425
+    .line 440
     :cond_56
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_2f
 
-    .line 432
+    .line 447
     :cond_59
-    sget-object v1, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+    sget-object v0, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
-    add-int/lit8 v2, v9, 0x1
+    add-int/lit8 v1, v7, 0x1
 
-    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v2
+    move-result-object v1
 
-    invoke-static {p1, v5, v1, v2}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+    invoke-static {p1, v5, v0, v1}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 434
+    .line 449
     nop
 
-    .line 435
-    const-string v1, "bio_intelligentscan_title"
+    .line 450
+    const-string v0, "bio_intelligentscan_title"
 
-    const-string v2, "Intelligent Scan"
+    const-string v1, "Intelligent Scan"
 
-    invoke-static {p0, v1, v2}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->irisText(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p0, v0, v1}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->irisText(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v6
 
-    .line 434
+    .line 449
     const-string v5, "key_intelligent_scan_menu"
 
     const/4 v8, 0x1
@@ -418,45 +418,37 @@
 
     move-object v2, p1
 
-    move-object v3, v0
-
     move-object v4, p2
-
-    move v7, v9
-
-    invoke-static/range {v1 .. v8}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->createSingle(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;IZ)Ljava/lang/Object;
-
-    move-result-object v10
-
-    .line 436
-    nop
-
-    .line 437
-    const-string v1, "bio_iris_scanner_title"
-
-    const-string v2, "Irises"
-
-    invoke-static {p0, v1, v2}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->irisText(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v6
-
-    add-int/lit8 v7, v9, 0x2
-
-    .line 436
-    const-string v5, "key_iris_menu"
-
-    const/4 v8, 0x0
-
-    move-object v1, p0
-
-    move-object v2, p1
 
     invoke-static/range {v1 .. v8}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->createSingle(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;IZ)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 438
-    filled-new-array {v10, p0}, [Ljava/lang/Object;
+    .line 451
+    nop
+
+    .line 452
+    const-string p1, "bio_iris_scanner_title"
+
+    const-string p2, "Irises"
+
+    invoke-static {v1, p1, p2}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->irisText(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    add-int/lit8 v7, v7, 0x2
+
+    .line 451
+    const-string v5, "key_iris_menu"
+
+    const/4 v8, 0x0
+
+    invoke-static/range {v1 .. v8}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->createSingle(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;IZ)Ljava/lang/Object;
+
+    move-result-object p1
+
+    .line 453
+    filled-new-array {p0, p1}, [Ljava/lang/Object;
 
     move-result-object p0
 
@@ -471,7 +463,7 @@
         }
     .end annotation
 
-    .line 443
+    .line 458
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -494,21 +486,21 @@
 
     move-result-object v0
 
-    .line 444
+    .line 459
     const-string v1, "setKey"
 
     const-class v2, Ljava/lang/String;
 
     invoke-static {v0, v1, v2, p4}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 445
+    .line 460
     const-string p4, "setTitle"
 
     const-class v1, Ljava/lang/CharSequence;
 
     invoke-static {v0, p4, v1, p5}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 446
+    .line 461
     sget-object p4, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
 
     const/4 v1, 0x0
@@ -521,7 +513,7 @@
 
     invoke-static {v0, v3, p4, v2}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 447
+    .line 462
     sget-object p4, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
     invoke-static {p6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -532,10 +524,10 @@
 
     invoke-static {v0, v2, p4, p6}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 448
+    .line 463
     nop
 
-    .line 449
+    .line 464
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object p4
@@ -544,14 +536,14 @@
 
     move-result-object p4
 
-    .line 448
+    .line 463
     const-string p6, "androidx.preference.Preference$OnPreferenceClickListener"
 
     invoke-static {p6, v1, p4}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
     move-result-object p4
 
-    .line 450
+    .line 465
     invoke-virtual {p4}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
 
     move-result-object p6
@@ -568,17 +560,17 @@
 
     move-result-object p0
 
-    .line 465
+    .line 480
     const-string p3, "setOnPreferenceClickListener"
 
     invoke-static {v0, p3, p4, p0}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 466
+    .line 481
     invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object p0
 
-    .line 467
+    .line 482
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object p1
@@ -587,7 +579,7 @@
 
     move-result-object p1
 
-    .line 466
+    .line 481
     const-string p3, "androidx.preference.Preference"
 
     invoke-static {p3, v1, p1}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
@@ -608,17 +600,17 @@
 
     move-result-object p1
 
-    .line 467
+    .line 482
     invoke-virtual {p0, p2, p1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 468
+    .line 483
     return-object v0
 .end method
 
 .method private static enrolledIrises(Landroid/content/Context;I)I
     .registers 6
 
-    .line 509
+    .line 524
     const/4 v0, 0x0
 
     :try_start_1
@@ -628,7 +620,7 @@
 
     move-result-object v1
 
-    .line 510
+    .line 525
     const-string v2, "getSemIrisManager"
 
     const-class v3, Landroid/content/Context;
@@ -651,12 +643,12 @@
 
     move-result-object p0
 
-    .line 511
+    .line 526
     if-nez p0, :cond_1f
 
     return v0
 
-    .line 512
+    .line 527
     :cond_1f
     const-string v2, "getEnrolledIrises"
 
@@ -684,7 +676,7 @@
 
     check-cast p0, Ljava/util/List;
 
-    .line 513
+    .line 528
     if-nez p0, :cond_3c
 
     goto :goto_40
@@ -699,18 +691,18 @@
     :goto_40
     return v0
 
-    .line 514
+    .line 529
     :catchall_41
     move-exception p0
 
-    .line 515
+    .line 530
     const-string p1, "UN1CA-IrisMenu"
 
     const-string v1, "iris enrollment query failed"
 
     invoke-static {p1, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 516
+    .line 531
     return v0
 .end method
 
@@ -722,12 +714,12 @@
         }
     .end annotation
 
-    .line 303
+    .line 318
     invoke-static {p0, p1}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->fieldValue(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 304
+    .line 319
     instance-of p1, p0, Ljava/lang/Boolean;
 
     if-eqz p1, :cond_12
@@ -759,7 +751,7 @@
         }
     .end annotation
 
-    .line 308
+    .line 323
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -767,18 +759,18 @@
     :goto_4
     if-eqz v0, :cond_19
 
-    .line 310
+    .line 325
     :try_start_6
     invoke-virtual {v0, p1}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
 
     move-result-object v1
 
-    .line 311
+    .line 326
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 312
+    .line 327
     invoke-virtual {v1, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
@@ -787,18 +779,18 @@
 
     return-object p0
 
-    .line 313
+    .line 328
     :catch_13
     move-exception v1
 
-    .line 308
+    .line 323
     invoke-virtual {v0}, Ljava/lang/Class;->getSuperclass()Ljava/lang/Class;
 
     move-result-object v0
 
     goto :goto_4
 
-    .line 317
+    .line 332
     :cond_19
     const/4 p0, 0x0
 
@@ -808,7 +800,7 @@
 .method private static firstTextView(Landroid/view/ViewGroup;)Landroid/widget/TextView;
     .registers 4
 
-    .line 171
+    .line 186
     const/4 v0, 0x0
 
     :goto_1
@@ -818,12 +810,12 @@
 
     if-ge v0, v1, :cond_22
 
-    .line 172
+    .line 187
     invoke-virtual {p0, v0}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
 
     move-result-object v1
 
-    .line 173
+    .line 188
     instance-of v2, v1, Landroid/widget/TextView;
 
     if-eqz v2, :cond_12
@@ -832,31 +824,31 @@
 
     return-object v1
 
-    .line 174
+    .line 189
     :cond_12
     instance-of v2, v1, Landroid/view/ViewGroup;
 
     if-eqz v2, :cond_1f
 
-    .line 175
+    .line 190
     check-cast v1, Landroid/view/ViewGroup;
 
     invoke-static {v1}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->firstTextView(Landroid/view/ViewGroup;)Landroid/widget/TextView;
 
     move-result-object v1
 
-    .line 176
+    .line 191
     if-eqz v1, :cond_1f
 
     return-object v1
 
-    .line 171
+    .line 186
     :cond_1f
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1
 
-    .line 179
+    .line 194
     :cond_22
     const/4 p0, 0x0
 
@@ -866,7 +858,7 @@
 .method private static gkPwHandle(Ljava/lang/Object;)J
     .registers 3
 
-    .line 600
+    .line 615
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -886,18 +878,18 @@
 
     return-wide v0
 
-    .line 601
+    .line 616
     :catchall_f
     move-exception p0
 
-    .line 602
+    .line 617
     const-string v0, "UN1CA-IrisMenu"
 
     const-string v1, "no gatekeeper handle on the lock screen fragment"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 603
+    .line 618
     const-wide/16 v0, 0x0
 
     return-wide v0
@@ -906,7 +898,7 @@
 .method private static hasEnrolledFace(Landroid/content/Context;I)Z
     .registers 6
 
-    .line 563
+    .line 578
     const/4 v0, 0x0
 
     :try_start_1
@@ -916,12 +908,12 @@
 
     move-result-object p0
 
-    .line 564
+    .line 579
     if-nez p0, :cond_a
 
     return v0
 
-    .line 565
+    .line 580
     :cond_a
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -961,11 +953,11 @@
 
     return p0
 
-    .line 566
+    .line 581
     :catchall_2d
     move-exception p0
 
-    .line 567
+    .line 582
     return v0
 .end method
 
@@ -977,7 +969,7 @@
         }
     .end annotation
 
-    .line 641
+    .line 656
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -1002,7 +994,7 @@
 .method private static irisText(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 8
 
-    .line 495
+    .line 510
     const-string v0, "com.samsung.android.irissettings"
 
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
@@ -1022,7 +1014,7 @@
 
     aget-object v2, v0, v1
 
-    .line 497
+    .line 512
     :try_start_10
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
@@ -1032,14 +1024,14 @@
 
     move-result-object v3
 
-    .line 498
+    .line 513
     const-string v4, "string"
 
     invoke-virtual {v3, p1, v4, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v2
 
-    .line 499
+    .line 514
     if-eqz v2, :cond_25
 
     invoke-virtual {v3, v2}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
@@ -1050,21 +1042,21 @@
 
     return-object p0
 
-    .line 502
+    .line 517
     :cond_25
     goto :goto_27
 
-    .line 500
+    .line 515
     :catchall_26
     move-exception v2
 
-    .line 495
+    .line 510
     :goto_27
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_b
 
-    .line 504
+    .line 519
     :cond_2a
     return-object p2
 .end method
@@ -1072,7 +1064,7 @@
 .method private static isFaceUnlockEnabled(Landroid/content/Context;I)Z
     .registers 7
 
-    .line 573
+    .line 588
     const/4 v0, 0x0
 
     :try_start_1
@@ -1088,7 +1080,7 @@
 
     move-result-object v2
 
-    .line 574
+    .line 589
     invoke-virtual {v1, v2}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
 
     move-result-object v1
@@ -1101,7 +1093,7 @@
 
     move-result-object p0
 
-    .line 575
+    .line 590
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
@@ -1120,7 +1112,7 @@
 
     move-result-object v1
 
-    .line 576
+    .line 591
     const/16 v2, 0x100
 
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -1141,14 +1133,14 @@
 
     check-cast p0, Ljava/lang/Integer;
 
-    .line 575
+    .line 590
     invoke-virtual {p0}, Ljava/lang/Integer;->intValue()I
 
     move-result p0
     :try_end_43
     .catchall {:try_start_1 .. :try_end_43} :catchall_48
 
-    .line 577
+    .line 592
     const/4 p1, 0x1
 
     if-ne p0, p1, :cond_47
@@ -1158,18 +1150,18 @@
     :cond_47
     return v0
 
-    .line 578
+    .line 593
     :catchall_48
     move-exception p0
 
-    .line 579
+    .line 594
     return v0
 .end method
 
 .method private static isIntelligentChooser(Ljava/lang/Object;)Z
     .registers 7
 
-    .line 235
+    .line 250
     sget-wide v0, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->sIntelligentChooserSince:J
 
     const-wide/16 v2, 0x0
@@ -1180,7 +1172,7 @@
 
     if-eqz v0, :cond_21
 
-    .line 236
+    .line 251
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v2
@@ -1197,7 +1189,7 @@
 
     goto :goto_21
 
-    .line 240
+    .line 255
     :cond_18
     :try_start_18
     const-string v0, "mForFace"
@@ -1210,14 +1202,14 @@
 
     return p0
 
-    .line 241
+    .line 256
     :catchall_1f
     move-exception p0
 
-    .line 242
+    .line 257
     return v1
 
-    .line 237
+    .line 252
     :cond_21
     :goto_21
     return v1
@@ -1226,7 +1218,7 @@
 .method public static isIrisChooser(Ljava/lang/Object;)Z
     .registers 5
 
-    .line 226
+    .line 241
     const/4 v0, 0x0
 
     :try_start_1
@@ -1248,7 +1240,7 @@
 
     move-result-object p0
 
-    .line 227
+    .line 242
     instance-of v1, p0, Landroid/app/Activity;
 
     if-eqz v1, :cond_1e
@@ -1264,7 +1256,7 @@
     :cond_1e
     const/4 p0, 0x0
 
-    .line 228
+    .line 243
     :goto_1f
     if-eqz p0, :cond_2a
 
@@ -1283,18 +1275,18 @@
     :cond_2a
     return v0
 
-    .line 229
+    .line 244
     :catchall_2b
     move-exception p0
 
-    .line 230
+    .line 245
     return v0
 .end method
 
 .method private static isSecure(Landroid/content/Context;I)Z
     .registers 5
 
-    .line 552
+    .line 567
     :try_start_0
     const-string v0, "com.android.internal.widget.LockPatternUtils"
 
@@ -1308,7 +1300,7 @@
 
     move-result-object v1
 
-    .line 553
+    .line 568
     invoke-virtual {v0, v1}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
 
     move-result-object v0
@@ -1321,7 +1313,7 @@
 
     move-result-object p0
 
-    .line 554
+    .line 569
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -1360,18 +1352,18 @@
 
     return p0
 
-    .line 555
+    .line 570
     :catchall_3b
     move-exception p0
 
-    .line 556
+    .line 571
     const-string p1, "UN1CA-IrisMenu"
 
     const-string v0, "isSecure failed"
 
     invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 557
+    .line 572
     const/4 p0, 0x1
 
     return p0
@@ -1385,7 +1377,7 @@
         }
     .end annotation
 
-    .line 452
+    .line 467
     const-string p4, "onPreferenceClick"
 
     invoke-virtual {p5}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
@@ -1402,13 +1394,13 @@
 
     return-object p0
 
-    .line 453
+    .line 468
     :cond_e
     new-instance p4, Landroid/os/Bundle;
 
     invoke-direct {p4}, Landroid/os/Bundle;-><init>()V
 
-    .line 454
+    .line 469
     const-string p5, "gk_pw_handle"
 
     invoke-static {p0}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->gkPwHandle(Ljava/lang/Object;)J
@@ -1417,7 +1409,7 @@
 
     invoke-virtual {p4, p5, v0, v1}, Landroid/os/Bundle;->putLong(Ljava/lang/String;J)V
 
-    .line 455
+    .line 470
     const-string p5, "android.intent.extra.USER_ID"
 
     invoke-static {p0}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->userId(Ljava/lang/Object;)I
@@ -1426,15 +1418,15 @@
 
     invoke-virtual {p4, p5, p0}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
-    .line 456
+    .line 471
     const-string p0, "un1ca_intelligent_scan"
 
     invoke-virtual {p4, p0, p1}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 
-    .line 457
+    .line 472
     nop
 
-    .line 458
+    .line 473
     new-instance p0, Landroid/content/Intent;
 
     invoke-direct {p0}, Landroid/content/Intent;-><init>()V
@@ -1449,27 +1441,27 @@
 
     move-result-object p0
 
-    .line 459
+    .line 474
     const-string p1, ":settings:show_fragment"
 
     const-string p5, "com.samsung.android.settings.un1ca.IrisSettingsFragment"
 
     invoke-virtual {p0, p1, p5}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 460
+    .line 475
     const-string p1, ":settings:show_fragment_title"
 
     invoke-virtual {p0, p1, p3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 461
+    .line 476
     const-string p1, ":settings:show_fragment_args"
 
     invoke-virtual {p0, p1, p4}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Bundle;)Landroid/content/Intent;
 
-    .line 462
+    .line 477
     invoke-virtual {p2, p0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
 
-    .line 463
+    .line 478
     sget-object p0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     return-object p0
@@ -1492,7 +1484,7 @@
         }
     .end annotation
 
-    .line 125
+    .line 129
     const-string p3, "onPreferenceClick"
 
     invoke-virtual {p4}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
@@ -1509,7 +1501,7 @@
 
     return-object p0
 
-    .line 126
+    .line 130
     :cond_e
     const/4 p3, -0x1
 
@@ -1517,7 +1509,7 @@
 
     move-result-object p0
 
-    .line 127
+    .line 131
     invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object p1
@@ -1536,7 +1528,7 @@
 
     move-result-object p1
 
-    .line 128
+    .line 132
     const/16 p3, 0x2735
 
     invoke-static {p3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -1549,7 +1541,7 @@
 
     invoke-virtual {p1, p2, p0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 129
+    .line 133
     sget-object p0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
     return-object p0
@@ -1558,7 +1550,7 @@
 .method public static markIntelligentChooser(Z)V
     .registers 3
 
-    .line 217
+    .line 232
     if-eqz p0, :cond_7
 
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
@@ -1573,14 +1565,14 @@
     :goto_9
     sput-wide v0, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->sIntelligentChooserSince:J
 
-    .line 218
+    .line 233
     return-void
 .end method
 
 .method private static notifyChanged(Ljava/lang/Object;)V
     .registers 5
 
-    .line 618
+    .line 633
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -1588,7 +1580,7 @@
     :goto_4
     if-eqz v0, :cond_29
 
-    .line 620
+    .line 635
     :try_start_6
     const-string v1, "notifyChanged"
 
@@ -1600,12 +1592,12 @@
 
     move-result-object v1
 
-    .line 621
+    .line 636
     const/4 v3, 0x1
 
     invoke-virtual {v1, v3}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 622
+    .line 637
     new-array v2, v2, [Ljava/lang/Object;
 
     invoke-virtual {v1, p0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
@@ -1613,38 +1605,38 @@
     .catch Ljava/lang/NoSuchMethodException; {:try_start_6 .. :try_end_18} :catch_22
     .catchall {:try_start_6 .. :try_end_18} :catchall_19
 
-    .line 623
+    .line 638
     return-void
 
-    .line 626
+    .line 641
     :catchall_19
     move-exception p0
 
-    .line 627
+    .line 642
     const-string v0, "UN1CA-IrisMenu"
 
     const-string v1, "notifyChanged failed"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 628
+    .line 643
     return-void
 
-    .line 624
+    .line 639
     :catch_22
     move-exception v1
 
-    .line 629
+    .line 644
     nop
 
-    .line 618
+    .line 633
     invoke-virtual {v0}, Ljava/lang/Class;->getSuperclass()Ljava/lang/Class;
 
     move-result-object v0
 
     goto :goto_4
 
-    .line 631
+    .line 646
     :cond_29
     return-void
 .end method
@@ -1652,13 +1644,13 @@
 .method public static onChooserCreated(Ljava/lang/Object;)V
     .registers 14
 
-    .line 249
+    .line 264
     :try_start_0
     invoke-static {p0}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->isIrisChooser(Ljava/lang/Object;)Z
 
     move-result v0
 
-    .line 250
+    .line 265
     const/4 v1, 0x0
 
     if-nez v0, :cond_f
@@ -1676,7 +1668,7 @@
     :cond_f
     move v2, v1
 
-    .line 251
+    .line 266
     :goto_10
     if-nez v0, :cond_15
 
@@ -1684,7 +1676,7 @@
 
     return-void
 
-    .line 252
+    .line 267
     :cond_15
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1706,17 +1698,17 @@
 
     check-cast v0, Landroid/content/Context;
 
-    .line 253
+    .line 268
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v3
 
-    .line 254
+    .line 269
     invoke-virtual {v0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object v4
 
-    .line 255
+    .line 270
     if-eqz v2, :cond_36
 
     const-string v5, "bio_face_recognition_title"
@@ -1733,21 +1725,21 @@
 
     move-result v4
 
-    .line 256
+    .line 271
     if-nez v4, :cond_41
 
     return-void
 
-    .line 257
+    .line 272
     :cond_41
     invoke-virtual {v3, v4}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 258
+    .line 273
     if-eqz v2, :cond_50
 
-    .line 259
+    .line 274
     const-string v2, "bio_intelligentscan_title"
 
     const-string v4, "Intelligent Scan"
@@ -1758,7 +1750,7 @@
 
     goto :goto_58
 
-    .line 260
+    .line 275
     :cond_50
     const-string v2, "bio_iris_scanner_title"
 
@@ -1768,7 +1760,7 @@
 
     move-result-object v0
 
-    .line 261
+    .line 276
     :goto_58
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1786,7 +1778,7 @@
 
     move-result-object v2
 
-    .line 262
+    .line 277
     sget-object v4, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->LOCK_TYPE_KEYS:[Ljava/lang/String;
 
     array-length v5, v4
@@ -1798,7 +1790,7 @@
 
     aget-object v7, v4, v6
 
-    .line 263
+    .line 278
     filled-new-array {v7}, [Ljava/lang/Object;
 
     move-result-object v7
@@ -1807,12 +1799,12 @@
 
     move-result-object v7
 
-    .line 264
+    .line 279
     if-nez v7, :cond_7b
 
     goto :goto_b5
 
-    .line 265
+    .line 280
     :cond_7b
     const-string v8, "getTitle"
 
@@ -1822,25 +1814,25 @@
 
     check-cast v8, Ljava/lang/CharSequence;
 
-    .line 266
+    .line 281
     if-nez v8, :cond_86
 
     goto :goto_b5
 
-    .line 267
+    .line 282
     :cond_86
     invoke-interface {v8}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
 
     move-result-object v8
 
-    .line 269
+    .line 284
     invoke-virtual {v8, v3}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
 
     move-result v9
 
     if-eqz v9, :cond_b5
 
-    .line 270
+    .line 285
     const-string v9, "setTitle"
 
     const-class v10, Ljava/lang/CharSequence;
@@ -1879,29 +1871,29 @@
     :try_end_b5
     .catchall {:try_start_0 .. :try_end_b5} :catchall_b9
 
-    .line 262
+    .line 277
     :cond_b5
     :goto_b5
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_6c
 
-    .line 275
+    .line 290
     :cond_b8
     goto :goto_c1
 
-    .line 273
+    .line 288
     :catchall_b9
     move-exception p0
 
-    .line 274
+    .line 289
     const-string v0, "UN1CA-IrisMenu"
 
     const-string v1, "lock chooser titles not updated"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 276
+    .line 291
     :goto_c1
     return-void
 .end method
@@ -1909,13 +1901,13 @@
 .method public static onChooserViewCreated(Ljava/lang/Object;)V
     .registers 7
 
-    .line 281
+    .line 296
     :try_start_0
     invoke-static {p0}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->isIrisChooser(Ljava/lang/Object;)Z
 
     move-result v0
 
-    .line 282
+    .line 297
     const/4 v1, 0x0
 
     if-nez v0, :cond_f
@@ -1933,7 +1925,7 @@
     :cond_f
     move v2, v1
 
-    .line 283
+    .line 298
     :goto_10
     if-nez v0, :cond_15
 
@@ -1941,7 +1933,7 @@
 
     return-void
 
-    .line 284
+    .line 299
     :cond_15
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1963,19 +1955,19 @@
 
     check-cast v0, Landroid/content/Context;
 
-    .line 285
+    .line 300
     const-string v1, "getHeaderView"
 
     invoke-static {p0, v1}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->callAny(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 286
+    .line 301
     if-nez p0, :cond_32
 
     return-void
 
-    .line 287
+    .line 302
     :cond_32
     const-string v1, "mRootView"
 
@@ -1985,7 +1977,7 @@
 
     check-cast p0, Landroid/view/View;
 
-    .line 288
+    .line 303
     invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v1
@@ -2002,33 +1994,33 @@
 
     move-result v1
 
-    .line 289
+    .line 304
     if-eqz p0, :cond_71
 
     if-nez v1, :cond_4f
 
     goto :goto_71
 
-    .line 290
+    .line 305
     :cond_4f
     invoke-virtual {p0, v1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
     move-result-object p0
 
-    .line 291
+    .line 306
     instance-of v1, p0, Landroid/widget/TextView;
 
     if-nez v1, :cond_58
 
     return-void
 
-    .line 292
+    .line 307
     :cond_58
     check-cast p0, Landroid/widget/TextView;
 
     if-eqz v2, :cond_65
 
-    .line 293
+    .line 308
     const-string v1, "sec_intelligentscan_chooselock_help_text_1"
 
     const-string v2, "Before you can register your face and irises, you need to set a secure screen lock (pattern, PIN, or password)."
@@ -2039,7 +2031,7 @@
 
     goto :goto_6d
 
-    .line 295
+    .line 310
     :cond_65
     const-string v1, "iris_backup_lock_type_helptext_2"
 
@@ -2049,32 +2041,32 @@
 
     move-result-object v0
 
-    .line 292
+    .line 307
     :goto_6d
     invoke-virtual {p0, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
     :try_end_70
     .catchall {:try_start_0 .. :try_end_70} :catchall_72
 
-    .line 299
+    .line 314
     goto :goto_7a
 
-    .line 289
+    .line 304
     :cond_71
     :goto_71
     return-void
 
-    .line 297
+    .line 312
     :catchall_72
     move-exception p0
 
-    .line 298
+    .line 313
     const-string v0, "UN1CA-IrisMenu"
 
     const-string v1, "lock chooser text not updated"
 
     invoke-static {v0, v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 300
+    .line 315
     :goto_7a
     return-void
 .end method
@@ -2082,7 +2074,7 @@
 .method public static onResume(Ljava/lang/Object;)V
     .registers 8
 
-    .line 189
+    .line 204
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -2100,7 +2092,7 @@
 
     move-result-object v0
 
-    .line 190
+    .line 205
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
@@ -2117,7 +2109,7 @@
 
     move-result-object v1
 
-    .line 191
+    .line 206
     const-string v2, "key_face_menu"
 
     const-string v3, "key_fingerprint_menu"
@@ -2135,7 +2127,7 @@
 
     aget-object v4, v2, v3
 
-    .line 192
+    .line 207
     filled-new-array {v4}, [Ljava/lang/Object;
 
     move-result-object v5
@@ -2144,55 +2136,55 @@
 
     move-result-object v5
 
-    .line 193
+    .line 208
     if-nez v5, :cond_39
 
     goto :goto_48
 
-    .line 195
+    .line 210
     :cond_39
     const/16 v6, 0x8
 
     invoke-static {v5, v6}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->setIconVisibility(Ljava/lang/Object;I)V
 
-    .line 196
+    .line 211
     filled-new-array {v4}, [Ljava/lang/Object;
 
     move-result-object v4
 
     invoke-virtual {v1, p0, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 197
+    .line 212
     invoke-static {v5}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->notifyChanged(Ljava/lang/Object;)V
     :try_end_48
     .catchall {:try_start_0 .. :try_end_48} :catchall_4c
 
-    .line 191
+    .line 206
     :goto_48
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_29
 
-    .line 201
+    .line 216
     :cond_4b
     goto :goto_54
 
-    .line 199
+    .line 214
     :catchall_4c
     move-exception v0
 
-    .line 200
+    .line 215
     const-string v1, "UN1CA-IrisMenu"
 
     const-string v2, "biometrics menus not refreshed"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 202
+    .line 217
     :goto_54
     invoke-static {p0}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->update(Ljava/lang/Object;)V
 
-    .line 203
+    .line 218
     return-void
 .end method
 
@@ -2421,7 +2413,7 @@
 .end method
 
 .method public static onSetupLockPicker(Ljava/lang/Object;)V
-    .registers 17
+    .registers 18
 
     .line 99
     move-object/from16 v0, p0
@@ -2431,7 +2423,7 @@
     const-string v2, "un1ca_unlock_set_iris"
 
     :try_start_6
-    invoke-virtual/range {p0 .. p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v3
 
@@ -2454,7 +2446,7 @@
     check-cast v3, Landroid/content/Context;
 
     .line 100
-    if-eqz v3, :cond_133
+    if-eqz v3, :cond_15d
 
     invoke-virtual {v3}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
@@ -2468,11 +2460,11 @@
 
     if-nez v4, :cond_2b
 
-    goto/16 :goto_133
+    goto/16 :goto_15d
 
     .line 101
     :cond_2b
-    invoke-virtual/range {p0 .. p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v4
 
@@ -2500,7 +2492,7 @@
     move-result-object v6
 
     .line 103
-    if-eqz v6, :cond_132
+    if-eqz v6, :cond_15c
 
     filled-new-array {v2}, [Ljava/lang/Object;
 
@@ -2512,7 +2504,7 @@
 
     if-eqz v4, :cond_53
 
-    goto/16 :goto_132
+    goto/16 :goto_15c
 
     .line 104
     :cond_53
@@ -2585,7 +2577,7 @@
 
     move-result-object v11
     :try_end_90
-    .catchall {:try_start_6 .. :try_end_90} :catchall_134
+    .catchall {:try_start_6 .. :try_end_90} :catchall_15e
 
     .line 111
     move v12, v5
@@ -2593,7 +2585,7 @@
     :goto_91
     const-string v13, "setOrder"
 
-    if-ge v12, v10, :cond_bc
+    if-ge v12, v10, :cond_c2
 
     .line 112
     :try_start_95
@@ -2621,7 +2613,9 @@
     move-result v15
 
     .line 114
-    if-le v15, v9, :cond_b8
+    if-le v15, v9, :cond_bb
+
+    move/from16 v16, v5
 
     sget-object v5, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
@@ -2633,16 +2627,23 @@
 
     invoke-static {v14, v13, v5, v15}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
+    goto :goto_bd
+
+    :cond_bb
+    move/from16 v16, v5
+
     .line 111
-    :cond_b8
+    :goto_bd
     add-int/lit8 v12, v12, 0x1
 
-    const/4 v5, 0x0
+    move/from16 v5, v16
 
     goto :goto_91
 
     .line 116
-    :cond_bc
+    :cond_c2
+    move/from16 v16, v5
+
     const-string v1, "bio_iris_scanner_title"
 
     const-string v5, "Irises"
@@ -2656,52 +2657,84 @@
 
     move-result-object v5
 
-    const-class v6, Landroid/content/Context;
+    const-class v10, Landroid/content/Context;
 
-    filled-new-array {v6}, [Ljava/lang/Class;
+    filled-new-array {v10}, [Ljava/lang/Class;
 
-    move-result-object v6
+    move-result-object v10
 
-    invoke-virtual {v5, v6}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+    invoke-virtual {v5, v10}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
 
     move-result-object v5
 
     filled-new-array {v3}, [Ljava/lang/Object;
 
-    move-result-object v6
+    move-result-object v10
 
-    invoke-virtual {v5, v6}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v5, v10}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v5
 
     .line 118
-    const-string v6, "setKey"
+    const-string v10, "setKey"
 
-    const-class v10, Ljava/lang/String;
+    const-class v11, Ljava/lang/String;
 
-    invoke-static {v5, v6, v10, v2}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+    invoke-static {v5, v10, v11, v2}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 119
+    .line 121
+    const-string v2, "setLayoutResource"
+
+    sget-object v10, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+
+    const-string v11, "getLayoutResource"
+
+    invoke-static {v6, v11}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v11
+
+    invoke-static {v5, v2, v10, v11}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+
+    .line 122
+    const-string v2, "setIconSpaceReserved"
+
+    sget-object v10, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
+
+    invoke-static/range {v16 .. v16}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v11
+
+    invoke-static {v5, v2, v10, v11}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+
+    .line 123
     const-string v2, "setTitle"
 
-    const-class v6, Ljava/lang/CharSequence;
+    const-class v10, Ljava/lang/CharSequence;
 
-    invoke-static {v5, v2, v6, v1}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+    const-string v11, "getTitle"
 
-    .line 120
+    invoke-static {v6, v11}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v6
+
+    invoke-static {v6, v1}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->setupTitle(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/CharSequence;
+
+    move-result-object v6
+
+    invoke-static {v5, v2, v10, v6}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
+
+    .line 124
     const-string v2, "setPersistent"
 
     sget-object v6, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
 
-    const/4 v10, 0x0
+    invoke-static/range {v16 .. v16}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
-    invoke-static {v10}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    move-result-object v10
 
-    move-result-object v11
+    invoke-static {v5, v2, v6, v10}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    invoke-static {v5, v2, v6, v11}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
-
-    .line 121
+    .line 125
     sget-object v2, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
 
     add-int/lit8 v9, v9, 0x1
@@ -2712,16 +2745,16 @@
 
     invoke-static {v5, v13, v2, v6}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 122
+    .line 126
     const-string v2, "androidx.preference.Preference$OnPreferenceClickListener"
 
-    const/4 v6, 0x0
+    move/from16 v6, v16
 
     invoke-static {v2, v6, v7}, Ljava/lang/Class;->forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
 
     move-result-object v2
 
-    .line 123
+    .line 127
     invoke-virtual {v2}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
 
     move-result-object v6
@@ -2738,12 +2771,12 @@
 
     move-result-object v0
 
-    .line 131
+    .line 135
     const-string v1, "setOnPreferenceClickListener"
 
     invoke-static {v5, v1, v2, v0}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 132
+    .line 136
     invoke-virtual {v4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -2763,45 +2796,45 @@
     move-result-object v1
 
     invoke-virtual {v0, v4, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-    :try_end_131
-    .catchall {:try_start_95 .. :try_end_131} :catchall_134
+    :try_end_15b
+    .catchall {:try_start_95 .. :try_end_15b} :catchall_15e
 
-    .line 135
-    goto :goto_13c
+    .line 139
+    goto :goto_166
 
     .line 103
-    :cond_132
-    :goto_132
+    :cond_15c
+    :goto_15c
     return-void
 
     .line 100
-    :cond_133
-    :goto_133
+    :cond_15d
+    :goto_15d
     return-void
 
-    .line 133
-    :catchall_134
+    .line 137
+    :catchall_15e
     move-exception v0
 
-    .line 134
+    .line 138
     const-string v1, "UN1CA-IrisMenu"
 
     const-string v2, "cannot add the iris entry to the setup lock list"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 136
-    :goto_13c
+    .line 140
+    :goto_166
     return-void
 .end method
 
 .method private static openSetupIrisPage(Landroid/app/Activity;Ljava/lang/String;)V
     .registers 6
 
-    .line 151
+    .line 166
     nop
 
-    .line 153
+    .line 168
     const/4 v0, -0x1
 
     :try_start_2
@@ -2811,7 +2844,7 @@
 
     move-result-object v1
 
-    .line 154
+    .line 169
     instance-of v2, v1, Ljava/lang/Integer;
 
     if-eqz v2, :cond_14
@@ -2826,7 +2859,7 @@
 
     goto :goto_14
 
-    .line 155
+    .line 170
     :catchall_13
     move-exception v1
 
@@ -2834,12 +2867,12 @@
     :goto_14
     nop
 
-    .line 156
+    .line 171
     invoke-static {p0, p1, v0}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->setupIrisIntent(Landroid/content/Context;Ljava/lang/String;I)Landroid/content/Intent;
 
     move-result-object p1
 
-    .line 160
+    .line 175
     :try_start_19
     const-string v0, "mSetLockResult"
 
@@ -2847,7 +2880,7 @@
 
     move-result-object v0
 
-    .line 161
+    .line 176
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
@@ -2870,14 +2903,14 @@
 
     invoke-virtual {v1, v0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 162
+    .line 177
     const-string v0, "mRootLayout"
 
     invoke-static {p0, v0}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->fieldValue(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 163
+    .line 178
     instance-of v1, v0, Landroid/view/View;
 
     if-eqz v1, :cond_46
@@ -2890,25 +2923,25 @@
     :try_end_46
     .catchall {:try_start_19 .. :try_end_46} :catchall_47
 
-    .line 167
+    .line 182
     :cond_46
     goto :goto_52
 
-    .line 164
+    .line 179
     :catchall_47
     move-exception v0
 
-    .line 165
+    .line 180
     const-string v1, "UN1CA-IrisMenu"
 
     const-string v2, "setup result launcher unavailable, opening the iris page directly"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 166
+    .line 181
     invoke-virtual {p0, p1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
 
-    .line 168
+    .line 183
     :goto_52
     return-void
 .end method
@@ -2921,21 +2954,21 @@
         }
     .end annotation
 
-    .line 634
+    .line 649
     const-string v0, "getParent"
 
     invoke-static {p0, v0}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->invoke(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 635
+    .line 650
     if-eqz v0, :cond_2c
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
 
-    .line 636
+    .line 651
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v2
@@ -2956,7 +2989,7 @@
 
     move-result-object v2
 
-    .line 635
+    .line 650
     const-string v3, "removePreference"
 
     invoke-virtual {v1, v3, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
@@ -2967,10 +3000,10 @@
 
     move-result-object p0
 
-    .line 637
+    .line 652
     invoke-virtual {v1, v0, p0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 638
+    .line 653
     :cond_2c
     return-void
 .end method
@@ -2995,7 +3028,7 @@
         }
     .end annotation
 
-    .line 645
+    .line 660
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -3014,14 +3047,14 @@
 
     invoke-virtual {p1, p0, p2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 646
+    .line 661
     return-void
 .end method
 
 .method private static setIconVisibility(Ljava/lang/Object;I)V
     .registers 4
 
-    .line 609
+    .line 624
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -3033,26 +3066,26 @@
 
     move-result-object v0
 
-    .line 610
+    .line 625
     invoke-virtual {v0, p0, p1}, Ljava/lang/reflect/Field;->setInt(Ljava/lang/Object;I)V
     :try_end_d
     .catchall {:try_start_0 .. :try_end_d} :catchall_e
 
-    .line 613
+    .line 628
     goto :goto_16
 
-    .line 611
+    .line 626
     :catchall_e
     move-exception p0
 
-    .line 612
+    .line 627
     const-string p1, "UN1CA-IrisMenu"
 
     const-string v0, "no lock type check mark"
 
     invoke-static {p1, v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 614
+    .line 629
     :goto_16
     return-void
 .end method
@@ -3060,19 +3093,19 @@
 .method private static setupIrisIntent(Landroid/content/Context;Ljava/lang/String;I)Landroid/content/Intent;
     .registers 6
 
-    .line 139
+    .line 154
     new-instance v0, Landroid/os/Bundle;
 
     invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
 
-    .line 140
+    .line 155
     if-ltz p2, :cond_c
 
     const-string v1, "android.intent.extra.USER_ID"
 
     invoke-virtual {v0, v1, p2}, Landroid/os/Bundle;->putInt(Ljava/lang/String;I)V
 
-    .line 141
+    .line 156
     :cond_c
     const-string p2, "un1ca_from_setup_wizard"
 
@@ -3080,7 +3113,7 @@
 
     invoke-virtual {v0, p2, v1}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
 
-    .line 142
+    .line 157
     new-instance p2, Landroid/content/Intent;
 
     invoke-direct {p2}, Landroid/content/Intent;-><init>()V
@@ -3095,30 +3128,100 @@
 
     move-result-object p0
 
-    .line 143
+    .line 158
     const-string p2, ":settings:show_fragment"
 
     const-string v2, "com.samsung.android.settings.un1ca.IrisSettingsFragment"
 
     invoke-virtual {p0, p2, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 144
+    .line 159
     const-string p2, ":settings:show_fragment_title"
 
     invoke-virtual {p0, p2, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 145
+    .line 160
     const-string p1, ":settings:show_fragment_args"
 
     invoke-virtual {p0, p1, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Bundle;)Landroid/content/Intent;
 
-    .line 146
+    .line 161
     const-string p1, "fromSetupWizard"
 
     invoke-virtual {p0, p1, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
-    .line 147
+    .line 162
     return-object p0
+.end method
+
+.method private static setupTitle(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/CharSequence;
+    .registers 8
+
+    .line 143
+    instance-of v0, p0, Landroid/text/Spanned;
+
+    if-nez v0, :cond_5
+
+    return-object p1
+
+    .line 144
+    :cond_5
+    check-cast p0, Landroid/text/Spanned;
+
+    .line 145
+    new-instance v0, Landroid/text/SpannableStringBuilder;
+
+    invoke-direct {v0, p1}, Landroid/text/SpannableStringBuilder;-><init>(Ljava/lang/CharSequence;)V
+
+    .line 146
+    invoke-interface {p0}, Landroid/text/Spanned;->length()I
+
+    move-result p1
+
+    const-class v1, Landroid/text/style/ForegroundColorSpan;
+
+    const/4 v2, 0x0
+
+    invoke-interface {p0, v2, p1, v1}, Landroid/text/Spanned;->getSpans(IILjava/lang/Class;)[Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, [Landroid/text/style/ForegroundColorSpan;
+
+    array-length p1, p0
+
+    move v1, v2
+
+    :goto_1b
+    if-ge v1, p1, :cond_34
+
+    aget-object v3, p0, v1
+
+    .line 147
+    new-instance v4, Landroid/text/style/ForegroundColorSpan;
+
+    invoke-virtual {v3}, Landroid/text/style/ForegroundColorSpan;->getForegroundColor()I
+
+    move-result v3
+
+    invoke-direct {v4, v3}, Landroid/text/style/ForegroundColorSpan;-><init>(I)V
+
+    invoke-virtual {v0}, Landroid/text/SpannableStringBuilder;->length()I
+
+    move-result v3
+
+    const/16 v5, 0x12
+
+    invoke-virtual {v0, v4, v2, v3, v5}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
+
+    .line 146
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_1b
+
+    .line 150
+    :cond_34
+    return-object v0
 .end method
 
 .method private static summary(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;Z)Ljava/lang/CharSequence;
@@ -3129,17 +3232,17 @@
         }
     .end annotation
 
-    .line 473
+    .line 488
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
 
-    .line 474
+    .line 489
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 475
+    .line 490
     const-string v1, "sec_lockscreen_biometrics_summary_color"
 
     const-string v2, "color"
@@ -3148,7 +3251,7 @@
 
     move-result v1
 
-    .line 476
+    .line 491
     const-string v2, "comma"
 
     const-string v3, "string"
@@ -3157,7 +3260,7 @@
 
     move-result p0
 
-    .line 477
+    .line 492
     const/4 v2, 0x0
 
     const/4 v3, 0x0
@@ -3173,18 +3276,18 @@
     :cond_21
     move v4, v3
 
-    .line 478
+    .line 493
     :goto_22
     new-instance v5, Landroid/text/SpannableStringBuilder;
 
     invoke-direct {v5, p2}, Landroid/text/SpannableStringBuilder;-><init>(Ljava/lang/CharSequence;)V
 
-    .line 479
+    .line 494
     const/16 p2, 0x21
 
     if-eqz p3, :cond_76
 
-    .line 480
+    .line 495
     if-eqz p0, :cond_32
 
     invoke-virtual {v0, p0}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
@@ -3217,7 +3320,7 @@
 
     invoke-virtual {v5, p0}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
 
-    .line 481
+    .line 496
     if-eqz v1, :cond_58
 
     new-instance p0, Landroid/text/style/ForegroundColorSpan;
@@ -3230,7 +3333,7 @@
 
     invoke-virtual {v5, p0, v3, p3, p2}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
 
-    .line 482
+    .line 497
     :cond_58
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -3248,7 +3351,7 @@
 
     move-result-object p0
 
-    .line 483
+    .line 498
     filled-new-array {v2}, [Ljava/lang/Object;
 
     move-result-object p2
@@ -3263,11 +3366,11 @@
 
     goto :goto_85
 
-    .line 484
+    .line 499
     :cond_76
     if-eqz v1, :cond_85
 
-    .line 485
+    .line 500
     new-instance p0, Landroid/text/style/ForegroundColorSpan;
 
     invoke-direct {p0, v4}, Landroid/text/style/ForegroundColorSpan;-><init>(I)V
@@ -3280,12 +3383,12 @@
 
     goto :goto_86
 
-    .line 484
+    .line 499
     :cond_85
     :goto_85
     nop
 
-    .line 487
+    .line 502
     :goto_86
     return-object v5
 .end method
@@ -3293,7 +3396,7 @@
 .method public static update(Ljava/lang/Object;)V
     .registers 18
 
-    .line 337
+    .line 352
     move-object/from16 v0, p0
 
     const-string v1, "setSummary"
@@ -3303,7 +3406,7 @@
     const-string v3, "un1ca_intelligent_scan_screen_on"
 
     :try_start_8
-    invoke-virtual/range {p0 .. p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v4
 
@@ -3325,14 +3428,14 @@
 
     check-cast v4, Landroid/content/Context;
 
-    .line 338
+    .line 353
     if-nez v4, :cond_20
 
     return-void
 
-    .line 339
+    .line 354
     :cond_20
-    invoke-virtual/range {p0 .. p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v5
 
@@ -3348,7 +3451,7 @@
 
     move-result-object v5
 
-    .line 340
+    .line 355
     const-string v7, "key_face_menu"
 
     filled-new-array {v7}, [Ljava/lang/Object;
@@ -3359,7 +3462,7 @@
 
     move-result-object v7
 
-    .line 341
+    .line 356
     const-string v8, "key_intelligent_scan_menu"
 
     filled-new-array {v8}, [Ljava/lang/Object;
@@ -3370,7 +3473,7 @@
 
     move-result-object v8
 
-    .line 342
+    .line 357
     const-string v9, "key_iris_menu"
 
     filled-new-array {v9}, [Ljava/lang/Object;
@@ -3381,8 +3484,8 @@
 
     move-result-object v9
 
-    .line 345
-    invoke-virtual/range {p0 .. p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    .line 360
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v10
 
@@ -3398,14 +3501,14 @@
 
     if-eqz v10, :cond_b2
 
-    .line 346
+    .line 361
     const-string v1, "biometrics_category"
 
     filled-new-array {v1}, [Ljava/lang/Object;
 
     move-result-object v1
 
-    .line 347
+    .line 362
     invoke-virtual {v5, v0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
@@ -3416,7 +3519,7 @@
 
     move-result-object v2
 
-    .line 348
+    .line 363
     invoke-virtual {v5, v0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v2
@@ -3425,7 +3528,7 @@
 
     move-result-object v1
 
-    .line 346
+    .line 361
     move v2, v6
 
     :goto_77
@@ -3435,26 +3538,26 @@
 
     aget-object v3, v1, v2
 
-    .line 349
+    .line 364
     if-eqz v3, :cond_81
 
     invoke-static {v3}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->removeFromParent(Ljava/lang/Object;)V
 
-    .line 346
+    .line 361
     :cond_81
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_77
 
-    .line 353
+    .line 368
     :cond_84
-    invoke-static/range {p0 .. p0}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->isIrisChooser(Ljava/lang/Object;)Z
+    invoke-static {v0}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->isIrisChooser(Ljava/lang/Object;)Z
 
     move-result v1
 
     if-eqz v1, :cond_b1
 
-    .line 354
+    .line 369
     const-string v7, "fingerprint_category"
 
     const-string v8, "unlock_set_fingerprint"
@@ -3480,7 +3583,7 @@
 
     aget-object v2, v1, v6
 
-    .line 357
+    .line 372
     filled-new-array {v2}, [Ljava/lang/Object;
 
     move-result-object v2
@@ -3489,22 +3592,22 @@
 
     move-result-object v2
 
-    .line 358
+    .line 373
     if-eqz v2, :cond_ae
 
     invoke-static {v2}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->removeFromParent(Ljava/lang/Object;)V
 
-    .line 354
+    .line 369
     :cond_ae
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_9c
 
-    .line 361
+    .line 376
     :cond_b1
     return-void
 
-    .line 363
+    .line 378
     :cond_b2
     if-eqz v7, :cond_18d
 
@@ -3522,7 +3625,7 @@
 
     goto/16 :goto_18d
 
-    .line 368
+    .line 383
     :cond_c2
     const/4 v5, 0x1
 
@@ -3530,28 +3633,28 @@
 
     if-nez v9, :cond_de
 
-    .line 369
+    .line 384
     :cond_c7
     if-eqz v8, :cond_cc
 
     invoke-static {v8}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->removeFromParent(Ljava/lang/Object;)V
 
-    .line 370
+    .line 385
     :cond_cc
     if-eqz v9, :cond_d1
 
     invoke-static {v9}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->removeFromParent(Ljava/lang/Object;)V
 
-    .line 371
+    .line 386
     :cond_d1
     invoke-static {v4, v7, v0}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->createBoth(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/Object;)[Ljava/lang/Object;
 
     move-result-object v8
 
-    .line 372
+    .line 387
     aget-object v9, v8, v6
 
-    .line 373
+    .line 388
     aget-object v8, v8, v5
 
     move-object/from16 v16, v9
@@ -3560,13 +3663,13 @@
 
     move-object/from16 v8, v16
 
-    .line 375
+    .line 390
     :cond_de
-    invoke-static/range {p0 .. p0}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->userId(Ljava/lang/Object;)I
+    invoke-static {v0}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->userId(Ljava/lang/Object;)I
 
     move-result v10
 
-    .line 377
+    .line 392
     invoke-static {v4, v10}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->clearIfInsecure(Landroid/content/Context;I)I
 
     move-result v11
@@ -3580,11 +3683,11 @@
     :cond_ea
     move v11, v6
 
-    .line 378
+    .line 393
     :goto_eb
     if-eqz v11, :cond_fb
 
-    .line 379
+    .line 394
     invoke-virtual {v4}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v12
@@ -3604,13 +3707,13 @@
     :cond_fb
     move v12, v6
 
-    .line 380
+    .line 395
     :goto_fc
     invoke-static {v4, v10}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->hasEnrolledFace(Landroid/content/Context;I)Z
 
     move-result v13
 
-    .line 381
+    .line 396
     if-eqz v13, :cond_10a
 
     invoke-static {v4, v10}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->isFaceUnlockEnabled(Landroid/content/Context;I)Z
@@ -3626,7 +3729,7 @@
     :cond_10a
     move v10, v6
 
-    .line 382
+    .line 397
     :goto_10b
     if-eqz v13, :cond_111
 
@@ -3639,7 +3742,7 @@
     :cond_111
     move v13, v6
 
-    .line 383
+    .line 398
     :goto_112
     if-eqz v10, :cond_118
 
@@ -3652,7 +3755,7 @@
     :cond_118
     move v10, v6
 
-    .line 385
+    .line 400
     :goto_119
     if-eqz v10, :cond_12d
 
@@ -3668,14 +3771,14 @@
 
     if-ne v14, v15, :cond_12d
 
-    .line 386
+    .line 401
     invoke-virtual {v4}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
 
     move-result-object v14
 
     invoke-static {v14, v3, v5}, Landroid/provider/Settings$Secure;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
 
-    .line 389
+    .line 404
     :cond_12d
     const-string v3, "isEnabled"
 
@@ -3683,12 +3786,12 @@
 
     move-result-object v3
 
-    .line 391
+    .line 406
     sget-object v5, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
 
     invoke-static {v8, v2, v5, v3}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 393
+    .line 408
     const/16 v5, 0x8
 
     if-eqz v10, :cond_13e
@@ -3703,13 +3806,13 @@
     :goto_13f
     invoke-static {v8, v7}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->setIconVisibility(Ljava/lang/Object;I)V
 
-    .line 394
+    .line 409
     const-class v7, Ljava/lang/CharSequence;
 
-    .line 396
+    .line 411
     if-eqz v13, :cond_14f
 
-    .line 397
+    .line 412
     const-string v13, "sec_intelligentscan_lockscreen_biometric_registered_summary"
 
     const-string v14, "Face and irises registered"
@@ -3720,7 +3823,7 @@
 
     goto :goto_157
 
-    .line 399
+    .line 414
     :cond_14f
     const-string v13, "sec_intelligentscan_lockscreen_biometric_not_registered_summary"
 
@@ -3730,24 +3833,24 @@
 
     move-result-object v13
 
-    .line 395
+    .line 410
     :goto_157
     invoke-static {v4, v0, v13, v10}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->summary(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;Z)Ljava/lang/CharSequence;
 
     move-result-object v10
 
-    .line 394
+    .line 409
     invoke-static {v8, v1, v7, v10}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 402
+    .line 417
     invoke-static {v8}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->notifyChanged(Ljava/lang/Object;)V
 
-    .line 404
+    .line 419
     sget-object v7, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
 
     invoke-static {v9, v2, v7, v3}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 405
+    .line 420
     if-eqz v12, :cond_169
 
     goto :goto_16a
@@ -3758,13 +3861,13 @@
     :goto_16a
     invoke-static {v9, v6}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->setIconVisibility(Ljava/lang/Object;I)V
 
-    .line 406
+    .line 421
     const-class v2, Ljava/lang/CharSequence;
 
-    .line 408
+    .line 423
     if-eqz v11, :cond_17a
 
-    .line 409
+    .line 424
     const-string v3, "iris_register_summary"
 
     const-string v5, "Your irises have been registered."
@@ -3775,7 +3878,7 @@
 
     goto :goto_182
 
-    .line 410
+    .line 425
     :cond_17a
     const-string v3, "iris_add_summary"
 
@@ -3785,29 +3888,29 @@
 
     move-result-object v3
 
-    .line 407
+    .line 422
     :goto_182
     invoke-static {v4, v0, v3, v12}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->summary(Landroid/content/Context;Ljava/lang/Object;Ljava/lang/String;Z)Ljava/lang/CharSequence;
 
     move-result-object v0
 
-    .line 406
+    .line 421
     invoke-static {v9, v1, v2, v0}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)V
 
-    .line 412
+    .line 427
     invoke-static {v9}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->notifyChanged(Ljava/lang/Object;)V
 
-    .line 415
+    .line 430
     goto :goto_1a0
 
-    .line 364
+    .line 379
     :cond_18d
     :goto_18d
     if-eqz v8, :cond_192
 
     invoke-static {v8}, Lcom/samsung/android/settings/un1ca/IrisLockMenu;->removeFromParent(Ljava/lang/Object;)V
 
-    .line 365
+    .line 380
     :cond_192
     if-eqz v9, :cond_197
 
@@ -3815,22 +3918,22 @@
     :try_end_197
     .catchall {:try_start_8 .. :try_end_197} :catchall_198
 
-    .line 366
+    .line 381
     :cond_197
     return-void
 
-    .line 413
+    .line 428
     :catchall_198
     move-exception v0
 
-    .line 414
+    .line 429
     const-string v1, "UN1CA-IrisMenu"
 
     const-string v2, "iris menu not updated"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 416
+    .line 431
     :goto_1a0
     return-void
 .end method
@@ -3838,7 +3941,7 @@
 .method private static userId(Ljava/lang/Object;)I
     .registers 4
 
-    .line 584
+    .line 599
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -3846,7 +3949,7 @@
     :goto_4
     if-eqz v0, :cond_1e
 
-    .line 586
+    .line 601
     :try_start_6
     const-string v1, "mUserId"
 
@@ -3854,12 +3957,12 @@
 
     move-result-object v1
 
-    .line 587
+    .line 602
     const/4 v2, 0x1
 
     invoke-virtual {v1, v2}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 588
+    .line 603
     invoke-virtual {v1, p0}, Ljava/lang/reflect/Field;->getInt(Ljava/lang/Object;)I
 
     move-result p0
@@ -3869,28 +3972,28 @@
 
     return p0
 
-    .line 591
+    .line 606
     :catchall_15
     move-exception p0
 
-    .line 592
+    .line 607
     goto :goto_1e
 
-    .line 589
+    .line 604
     :catch_17
     move-exception v1
 
-    .line 593
+    .line 608
     nop
 
-    .line 584
+    .line 599
     invoke-virtual {v0}, Ljava/lang/Class;->getSuperclass()Ljava/lang/Class;
 
     move-result-object v0
 
     goto :goto_4
 
-    .line 595
+    .line 610
     :cond_1e
     :goto_1e
     const/4 p0, 0x0

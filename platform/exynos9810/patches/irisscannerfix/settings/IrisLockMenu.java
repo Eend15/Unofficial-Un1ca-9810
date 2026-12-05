@@ -116,7 +116,11 @@ public final class IrisLockMenu {
             final String title = irisText(ctx, "bio_iris_scanner_title", "Irises");
             Object pref = face.getClass().getConstructor(Context.class).newInstance(ctx);
             set(pref, "setKey", String.class, SETUP_IRIS_KEY);
-            set(pref, "setTitle", CharSequence.class, title);
+            // setPreferenceScreen already gave the loaded rows the setup look (row layout
+            // with a bold title, coloured title, no icon); give Irises the same look as face.
+            set(pref, "setLayoutResource", int.class, invoke(face, "getLayoutResource"));
+            set(pref, "setIconSpaceReserved", boolean.class, false);
+            set(pref, "setTitle", CharSequence.class, setupTitle(invoke(face, "getTitle"), title));
             set(pref, "setPersistent", boolean.class, false);
             set(pref, "setOrder", int.class, faceOrder + 1);
             Class<?> listener = Class.forName("androidx.preference.Preference$OnPreferenceClickListener", false, cl);
@@ -133,6 +137,17 @@ public final class IrisLockMenu {
         } catch (Throwable t) {
             Log.w(TAG, "cannot add the iris entry to the setup lock list", t);
         }
+    }
+
+    private static CharSequence setupTitle(Object faceTitle, String title) {
+        if (!(faceTitle instanceof Spanned)) return title;
+        Spanned src = (Spanned) faceTitle;
+        SpannableStringBuilder out = new SpannableStringBuilder(title);
+        for (ForegroundColorSpan span : src.getSpans(0, src.length(), ForegroundColorSpan.class)) {
+            out.setSpan(new ForegroundColorSpan(span.getForegroundColor()), 0, out.length(),
+                    Spanned.SPAN_INCLUSIVE_INCLUSIVE);
+        }
+        return out;
     }
 
     private static Intent setupIrisIntent(Context ctx, String title, int userId) {
