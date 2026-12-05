@@ -224,6 +224,51 @@ if [ -n "$LED_APK_NAME" ]; then
         LOG "- Bridging $LED_APK_NAME to One UI 9 Samsung NFC service"
         python3 "$MODPATH/ledcover/patch_led_icon_editor.py" "$LED_APK_DIR" "$MODPATH/ledcover/bridge" || ABORT "Failed to patch $LED_APK_NAME"
     fi
+
+    # Android 17 only scans system apps listed in an allowed-system-preload list;
+    # the donor's list has neither LED cover package, so both were skipped at boot.
+    mkdir -p "$WORK_DIR/system/system/etc/sysconfig"
+    cat > "$WORK_DIR/system/system/etc/sysconfig/un1ca_ledcover.xml" << 'EOF'
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <allowed-system-preload package="com.sec.android.cover.ledcover" />
+    <allowed-system-preload package="com.samsung.android.app.ledcoverdream" />
+</config>
+EOF
+    chmod 644 "$WORK_DIR/system/system/etc/sysconfig/un1ca_ledcover.xml"
+    SET_METADATA "system" "system/etc/sysconfig/un1ca_ledcover.xml" 0 0 644 "u:object_r:system_file:s0"
+
+    # One UI 9 only ships LED back covers, so the cover authenticator rewrites every
+    # NFC LED cover (type 7) to an LED back cover (type 14) and no longer lists type 7
+    # as supported. That made the stock LED View Cover stack take its back cover
+    # paths: the LEDs stayed dark and the LED Icon Editor never enabled itself. Keep
+    # the authenticated type, accept it with the NFC LED cover feature and bind
+    # LedCoverService for it, as stock does.
+    if ! grep -qs "un1ca_not_nfc_led_cover" \
+            "$APKTOOL_DIR"/system/framework/services.jar/smali*/com/android/server/sepunion/cover/CoverServiceManager.smali; then
+        SMALI_PATCH "system" "system/framework/services.jar" \
+            "smali_classes2/com/android/server/sepunion/cover/CoverServiceManager.smali" "replace" \
+            'verifySystemFeature(Landroid/content/Context;I)Z' \
+            'packed-switch p1, :pswitch_data_0' \
+            '    const/4 v0, 0x7\n\n    if-ne p1, v0, :un1ca_not_nfc_led_cover\n\n    invoke-static {p0}, Lcom/android/server/sepunion/cover/Feature;->getInstance(Landroid/content/Context;)Lcom/android/server/sepunion/cover/Feature;\n\n    sget-boolean p0, Lcom/android/server/sepunion/cover/Feature;->sIsSupportNfcLedCover:Z\n\n    return p0\n\n    :un1ca_not_nfc_led_cover\n    packed-switch p1, :pswitch_data_0' \
+            || ABORT "Failed to accept the LED View Cover type"
+        SMALI_PATCH "system" "system/framework/services.jar" \
+            "smali_classes2/com/android/server/sepunion/cover/CoverServiceManager.smali" "replace" \
+            'getPredefinedCoverServiceNameLocked(I)Landroid/content/ComponentName;' \
+            'const/16 v0, 0xe' \
+            '    const/4 v0, 0x7\n\n    if-eq p1, v0, :cond_3\n\n    const/16 v0, 0xe' \
+            || ABORT "Failed to bind LedCoverService for the LED View Cover"
+    fi
+    for COVER_AUTH_PATCH in \
+        '-$$Nest$mhandleAuthResponse(Lcom/samsung/accessory/manager/authentication/cover/CoverAuthenticator;Landroid/os/Message;)V|if-ne v11, v13, :cond_5|goto :cond_5' \
+        'setCoverVerified(ZLcom/samsung/accessory/manager/authentication/cover/CoverInfo;Lcom/samsung/accessory/manager/authentication/AuthenticationResult;)V|if-ne v9, v7, :cond_1|goto :cond_1'; do
+        IFS='|' read -r COVER_AUTH_METHOD COVER_AUTH_OLD COVER_AUTH_NEW <<< "$COVER_AUTH_PATCH"
+        SMALI_PATCH "system" "system/framework/services.jar" \
+            "smali_classes2/com/samsung/accessory/manager/authentication/cover/CoverAuthenticator.smali" "replace" \
+            "$COVER_AUTH_METHOD" "$COVER_AUTH_OLD" "$COVER_AUTH_NEW" \
+            || ABORT "Failed to keep the LED View Cover type"
+    done
+    unset COVER_AUTH_PATCH COVER_AUTH_METHOD COVER_AUTH_OLD COVER_AUTH_NEW
 fi
 unset LED_APK_NAME LED_SRC LED_PERM LED_DST_REL LED_APK_DIR
 

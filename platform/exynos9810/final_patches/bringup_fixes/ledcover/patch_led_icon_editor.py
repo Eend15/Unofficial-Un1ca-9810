@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Port the stock S9 LED Icon Editor off removed NfcAdapter.sem* methods.
 
-The One UI 8 samsungnfc Binder service still supports the legacy LED protocol.
-Our bundled Samsung LedCoverService already uses its ISamsungNfcAdapter ABI.
-Patch the editor's three legacy NFC calls to the same ABI; do not change NFC
-framework jars, cover data, or the app's other behavior.
+Route the editor's three legacy NFC calls through the NfcLegacyBridge shared
+with LedCoverService (built from ledcover/bridge-src), which talks to the One UI
+9 samsungnfc cover service. Nothing else in the app changes.
 """
 
 from __future__ import annotations
@@ -25,7 +24,6 @@ METHODS = {
     ),
 }
 BRIDGE_CLASS = "Lcom/samsung/android/app/ledcover/common/NfcLegacyBridge;"
-SERVICE_CLASSES = ("a.smali", "a$a.smali", "a$a$a.smali")
 
 
 def patch(apk_dir: Path, asset_dir: Path) -> None:
@@ -72,22 +70,15 @@ def patch(apk_dir: Path, asset_dir: Path) -> None:
     bridge_src = asset_dir / "NfcLegacyBridge.smali"
     if not bridge_src.is_file() or BRIDGE_CLASS not in bridge_src.read_text(encoding="utf-8"):
         raise RuntimeError("Missing or mismatched NFC bridge smali")
-    for cls in SERVICE_CLASSES:
-        src = asset_dir / "a" / "a" / "a" / "a" / "a" / cls
-        if not src.is_file():
-            raise RuntimeError(f"Missing tested samsungnfc AIDL proxy: {src}")
 
     # Make the change only after all expected callsites and assets are validated.
     for path, contents in changed.items():
         path.write_text(contents, encoding="utf-8")
 
-    dest = smali_roots[0] / "com/samsung/android/app/ledcover/common/NfcLegacyBridge.smali"
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(bridge_src, dest)
-    for cls in SERVICE_CLASSES:
-        dest = smali_roots[0] / "a/a/a/a/a" / cls
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(asset_dir / "a/a/a/a/a" / cls, dest)
+    dest = smali_roots[0] / "com/samsung/android/app/ledcover/common"
+    dest.mkdir(parents=True, exist_ok=True)
+    for src in sorted(asset_dir.glob("NfcLegacyBridge*.smali")):
+        shutil.copyfile(src, dest / src.name)
 
     print(f"LED Icon Editor: bridged {sum(expected.values())} Samsung NFC callsites")
 
