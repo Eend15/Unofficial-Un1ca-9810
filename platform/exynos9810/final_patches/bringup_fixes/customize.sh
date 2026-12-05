@@ -351,6 +351,3 @@ if [ -f "$WORK_DIR/system/system/lib64/libhwui.so" ]; then
     LOG_STEP_OUT
 fi
 
-DELETE_FROM_WORK_DIR "system" "system/priv-app/SamsungSmartSuggestions"
-# The paradigm mod decoded it; drop that copy too or the APK rebuild puts it back without metadata.
-rm -rf "$APKTOOL_DIR/system/priv-app/SamsungSmartSuggestions"
