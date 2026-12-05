@@ -529,5 +529,67 @@ def main(dec: Path) -> None:
         ppmb.write_text(t)
         print("  [21] ProcessingPhotoMakerBase -> always init/release PictureProcessorManager (fixes Portrait capture)")
 
+
+QR_PREVIEW_RESULT = """
+.method public onPreviewResult(Landroid/hardware/camera2/CaptureResult;Lcom/samsung/android/camera/core2/CamCapability;)V
+    .locals 1
+
+    invoke-super {p0, p1, p2}, Lcom/samsung/android/camera/core2/maker/PhotoMakerBase;->onPreviewResult(Landroid/hardware/camera2/CaptureResult;Lcom/samsung/android/camera/core2/CamCapability;)V
+
+    iget-object v0, p0, Lcom/samsung/android/camera/core2/maker/QrPhotoMaker;->mSaivQRCodeNode:Lcom/samsung/android/camera/core2/node/qrCode/SaivQRCodeNode;
+
+    if-eqz v0, :cond_unica_qr_scan
+
+    const/4 p1, 0x1
+
+    invoke-virtual {v0, p1}, Lcom/samsung/android/camera/core2/node/qrCode/SaivQRCodeNode;->enablePreviewDetection(Z)V
+
+    invoke-virtual {v0, p0}, Lcom/samsung/android/camera/core2/node/qrCode/SaivQRCodeNode;->processPreviewSurface(Lcom/samsung/android/camera/core2/maker/MakerBase;)V
+
+    :cond_unica_qr_scan
+    return-void
+.end method
+"""
+
+
+def patch_qr_scanner(dec: Path) -> None:
+    """22. QrPhotoMaker (Scan QR code app) -> PixelCopy QR like the photo mode.
+
+    The preview callback ImageReader stream is skipped on Exynos9810 (step 1),
+    so the QR scanner mode never received frames. Feed its SaivQRCodeNode from
+    the preview surface (step 5) and stop requesting the missing stream.
+    """
+    qpm = dec / "smali_classes2/com/samsung/android/camera/core2/maker/QrPhotoMaker.smali"
+    t = qpm.read_text(encoding="utf-8")
+    rep = re.compile(
+        r'(?ms)(\.method private synthetic lambda\$getSupportedRepeatingKeyExecutorMap\$\d+\(Ljava/lang/Object;\)Ljava/lang/Integer;\n'
+        r'[ \t]*\.locals \d+\n'
+        r'(?:[ \t]*\.line \d+\n|[ \t]*\n)*'
+        r'[ \t]*sget-object v0, Lcom/samsung/android/camera/core2/maker/PhotoMakerBase\$PhotoMakerRepeatingModeManager;->REPEATING_KEY_QR_CODE_DETECTION:Lcom/samsung/android/camera/core2/maker/MakerRepeatingModeManager\$RepeatingKey;\n'
+        r'.*?^\.end method)'
+    )
+    m = rep.search(t)
+    if m:
+        header = m.group(1).splitlines()[0]
+        t = t[:m.start()] + header + """
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v0
+
+    return-object v0
+.end method""" + t[m.end():]
+    if "cond_unica_qr_scan" not in t:
+        assert ".method public onPreviewResult(" not in t, "QrPhotoMaker already overrides onPreviewResult"
+        assert "processPreviewSurface" in (dec / "smali_classes2/com/samsung/android/camera/core2/node/qrCode/SaivQRCodeNode.smali").read_text(encoding="utf-8"), \
+            "SaivQRCodeNode.processPreviewSurface missing (step 5)"
+        t = t.rstrip() + "\n" + QR_PREVIEW_RESULT
+    qpm.write_text(t, encoding="utf-8")
+    print("  [22] QrPhotoMaker -> PixelCopy QR detection (Scan QR code app)")
+
 if __name__ == "__main__":
     main(Path(sys.argv[1]))
+    patch_qr_scanner(Path(sys.argv[1]))
