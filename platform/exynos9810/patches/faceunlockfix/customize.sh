@@ -1,5 +1,5 @@
 # Genuine Samsung RGB Face Unlock (FaceunlockFix) for Exynos 9810 (starlte/star2lte/crownlte).
-# Uses the stock Android 10 faced daemon isolated via libfaceunlockfix_hwredirect.so and the
+# Uses the Samsung faced daemon (bin/faced) isolated via libfaceunlockfix_hwredirect.so and the
 # V2 HIDL bridge in services.jar (with Intelligent Scan shared-camera stream support).
 [[ "$TARGET_CODENAME" =~ ^(starlte|star2lte|crownlte)$ ]] || return 0
 
@@ -11,7 +11,10 @@ LOG_STEP_IN "- Staging FaceunlockFix native runtime and V2 HIDL bridge"
 
 mkdir -p "$SYS/bin" "$SYS/lib64/faceunlockfix" "$SYS/etc/init"
 
-cp -f "$STOCK_SYS/bin/faced" "$SYS/bin/faced" || ABORT "Missing stock faced in $TARGET_FW"
+# The stock Android 10 faced links libkeystore_binder.so, which Android 17 no longer has,
+# so it never started and face registration failed. bin/faced is the same daemon in the
+# build that links libgui/libui instead; it uses the same libraries and binder interface.
+cp -f "$MODPATH/bin/faced" "$SYS/bin/faced" || ABORT "Missing faced"
 cp -f "$STOCK_SYS/lib64/hw/face.default.so" "$SYS/lib64/faceunlockfix/face.faceunlockfix.so" || ABORT "Missing stock face.default.so"
 cp -f "$STOCK_SYS/lib64/libFaceService.so" "$SYS/lib64/faceunlockfix/libFaceService.so" || ABORT "Missing stock libFaceService.so"
 cp -f "$STOCK_SYS/lib64/libsecfr_engine.so" "$SYS/lib64/faceunlockfix/libsecfr_engine.so" || ABORT "Missing stock libsecfr_engine.so"
@@ -46,6 +49,13 @@ cp "$MODPATH/faceunlockfix_bridge.dex" "$BRIDGE_TMP/classes.dex"
 rm -rf "$APKTOOL_DIR/system/framework/services.jar/smali_classes3"
 cp -a "$BRIDGE_TMP/decoded/smali" "$APKTOOL_DIR/system/framework/services.jar/smali_classes3"
 rm -rf "$BRIDGE_TMP"
+
+# One UI 9 sets the face sensor rotation at every enroll through sehSetRotation, which
+# the S9's face HIDL 2.0 does not have: the AbstractMethodError took system_server down
+# (soft reboot) as soon as face registration started. The sensor needs no rotation.
+SMALI_PATCH "system" "system/framework/services.jar" \
+    "smali/com/android/server/biometrics/sensors/face/aidl/SemFaceServiceExImpl.smali" "null" \
+    'daemonSetRotation(I)V' || ABORT "Failed to drop the face sensor rotation call"
 
 unset TARGET_FW STOCK_SYS SYS RC LIB BRIDGE_TMP
 LOG_STEP_OUT
