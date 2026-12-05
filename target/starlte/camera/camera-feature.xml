@@ -6,7 +6,7 @@
     <local name="SHOOTING_MODE_VIDEO" back="VIDEO" front="VIDEO" enable="true" more="false" order="3"/>
 
     <local name="SHOOTING_MODE_EXPERT_RAW" back="EXPERT_RAW" enable="false" more="true" order="1"/>
-    <local name="SHOOTING_MODE_PRO" back="PRO" front="PRO" enable="true" more="true" order="2"/>
+    <local name="SHOOTING_MODE_PRO" back="PRO" enable="true" more="true" order="2"/>
     <local name="SHOOTING_MODE_PRO_VIDEO" back="PRO_VIDEO" front="PRO_VIDEO" enable="true" more="true" order="3"/>
     <local name="SHOOTING_MODE_SINGLE_TAKE_PHOTO" back="SINGLE_TAKE_PHOTO" front="SINGLE_TAKE_PHOTO" enable="true" more="true" order="4" preview-size="1440x1080" info="1"/>
     <local name="SHOOTING_MODE_NIGHT" back="NIGHT" front="NIGHT" enable="true" more="true" order="5" info="3"/>
