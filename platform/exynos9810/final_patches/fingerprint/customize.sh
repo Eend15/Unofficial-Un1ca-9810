@@ -19,6 +19,13 @@ case "$DECODED_APK" in
         ;;
     *) ABORT "Refusing unexpected BiometricSetting decode path: $DECODED_APK" ;;
 esac
+
+# The One UI 8 credential view uses lockout calls Android 17 removed, so the
+# biometric prompt crashed when switching to PIN (for example when changing
+# the USB mode with face unlock set up). Decode the target app and redirect them.
+"$TOOLS_DIR/bin/apktool" d -r -j 1 -o "$DECODED_APK" "$DEST_APK" || ABORT "Failed to decode BiometricSetting"
+python3 "$MODPATH/patch_lockout_compat.py" "$DECODED_APK" "$MODPATH/LockoutCompat.smali" \
+    || ABORT "Failed to patch BiometricSetting lockout calls"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_BIOAUTH_CONFIG_FINGERPRINT_FEATURES" "rear,swipe_enroll"
 
 LOG_STEP_OUT
