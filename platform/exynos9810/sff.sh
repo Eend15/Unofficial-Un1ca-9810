@@ -18,3 +18,8 @@ SEC_FLOATING_FEATURE_FRAMEWORK_CONFIG_NAVIGATION_BAR_THEME=SupportLightNavigatio
 # (without it the scanner shows the monochrome IR preview with the "robotic" mask)
 SEC_FLOATING_FEATURE_CAMERA_CONFIG_IRIS_OPERATION=RGB
 
+# Infinity wallpapers: blue Infinity as the default wallpaper and the fullscreen AOD
+# needed for the stars transition (patches/infinity_wallpaper)
+SEC_FLOATING_FEATURE_LCD_CONFIG_AOD_FULLSCREEN=1
+SEC_FLOATING_FEATURE_LOCKSCREEN_CONFIG_WALLPAPER_STYLE=MOTION,INFINITY,VIDEO,INCONSISTENCY
+SEC_FLOATING_FEATURE_LOCKSCREEN_CONFIG_DEFAULT_WALLPAPER_STYLE=INFINITY
