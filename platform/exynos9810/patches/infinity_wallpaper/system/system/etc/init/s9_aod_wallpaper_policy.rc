@@ -1,10 +1,15 @@
+# Earlier builds left the thumbnail folder 0600; WallpaperManagerService needs to search it.
+on post-fs-data
+    chown system system /data/system/users/0/wallpaper_thumbs
+    chmod 0700 /data/system/users/0/wallpaper_thumbs
+
 on property:sys.boot_completed=1
     start s9_aod_wallpaper_policy
 
 service s9_aod_wallpaper_policy /system/bin/sh /system/bin/s9_aod_wallpaper_policy.sh
     class late_start
-    user root
-    group root system shell
+    user shell
+    group shell
     disabled
-    seclabel u:r:su:s0
-    restart_period 5
+    oneshot
+    seclabel u:r:shell:s0

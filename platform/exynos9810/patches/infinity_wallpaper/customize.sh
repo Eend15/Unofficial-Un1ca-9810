@@ -45,4 +45,25 @@ if [ -f "$WORK_DIR/system/system/priv-app/AODService_v80/AODService_v80.apk" ]; 
     LOG_STEP_OUT
 fi
 
+# Show the lock screen wallpaper on the AOD only for the Infinity videos. This ran as a root
+# app_process daemon in the su domain, which cannot start under Enforcing; system_server now
+# re-checks the lock wallpaper whenever it saves wallpaper settings or switches user.
+LOG_STEP_IN "- Adding the Infinity AOD wallpaper policy to WallpaperManagerService"
+WMS="smali_classes2/com/android/server/wallpaper/WallpaperManagerService.smali"
+SMALI_PATCH "system" "system/framework/services.jar" "$WMS" "replace" \
+    'saveSettingsLocked(II)V' \
+    'new-instance v0, Lcom/android/server/utils/TimingsTraceAndSlog;' \
+    '    iget-object v0, p0, Lcom/android/server/wallpaper/WallpaperManagerService;->mContext:Landroid/content/Context;\n\n    invoke-static {v0}, Lcom/android/server/wallpaper/UnicaAodWallpaperPolicy;->schedule(Landroid/content/Context;)V\n\n    new-instance v0, Lcom/android/server/utils/TimingsTraceAndSlog;' \
+    || ABORT "Failed to hook WallpaperManagerService.saveSettingsLocked"
+SMALI_PATCH "system" "system/framework/services.jar" "$WMS" "replace" \
+    'switchUser(ILandroid/os/IRemoteCallback;)V' \
+    'move-object/from16 v0, p0' \
+    '    move-object/from16 v0, p0\n\n    iget-object v1, v0, Lcom/android/server/wallpaper/WallpaperManagerService;->mContext:Landroid/content/Context;\n\n    invoke-static {v1}, Lcom/android/server/wallpaper/UnicaAodWallpaperPolicy;->schedule(Landroid/content/Context;)V' \
+    || ABORT "Failed to hook WallpaperManagerService.switchUser"
+cp -f "$MODPATH/services/UnicaAodWallpaperPolicy.smali" \
+    "$APKTOOL_DIR/system/framework/services.jar/smali_classes2/com/android/server/wallpaper/UnicaAodWallpaperPolicy.smali" \
+    || ABORT "Failed to add UnicaAodWallpaperPolicy"
+unset WMS
+LOG_STEP_OUT
+
 unset BLOBS CACHE

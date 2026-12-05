@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Patch One UI 9 AODService_v80.apk and SpriteWallpaper.apk for S9 Infinity AOD stars."""
 from pathlib import Path
-import shutil, sys
+import re, shutil, sys
 
 def hook_method_entry(text: str, sig: str, call: str) -> str:
     idx = text.find(sig)
@@ -39,6 +39,80 @@ def patch_aod(dec: Path, bridge_src: Path) -> None:
     )
     plugin_p.write_text(t)
     print(f"Injected InfinityAodBridge + 3 PluginAODImpl hooks in {plugin_p.parent}")
+    use_light_sensor(dec)
+    pin_version(dec)
+
+
+BRIGHTNESS_CONTROL_LOG = "registerLightSensor - need not register light sensor because of SUPPORT_BRIGHTNESS_CONTROL"
+
+
+def use_light_sensor(dec: Path) -> None:
+    """Drive the AOD brightness from the light sensor, as the S9 did.
+
+    The donor framework lists config_aodBrightnessValues, so the AOD assumes the display
+    sets its own AOD brightness from a sensorhub index and never sends a doze brightness.
+    The S9's display HAL ignores that index: the panel picked its AOD level from the last
+    normal brightness, so a bright room before locking left a bright AOD all night (burn-in,
+    battery drain). Clear the SUPPORT_BRIGHTNESS_CONTROL flag so the AOD reads the light
+    sensor and sends a low doze brightness in the dark.
+    """
+    users = [p for p in dec.glob("smali*/**/*.smali") if BRIGHTNESS_CONTROL_LOG in p.read_text(errors="ignore")]
+    if len(users) != 1:
+        raise RuntimeError(f"Expected 1 smali with the brightness control log, found {users}")
+    text = users[0].read_text()
+    before = text[: text.index(BRIGHTNESS_CONTROL_LOG)]
+    flags = re.findall(r"sget-boolean v\d+, (L[^;]+;->\w+:Z)", before[-600:])
+    if not flags:
+        raise RuntimeError("SUPPORT_BRIGHTNESS_CONTROL flag read not found")
+    flag = flags[0]
+    marker = "# UN1CA: no display-side AOD brightness control"
+    # Every store to the flag gets a false value right before it.
+    pattern = re.compile(r"^([ \t]*)sput-boolean ([vp]\d+), " + re.escape(flag) + r"$", re.M)
+    stores = 0
+    for p in dec.glob("smali*/**/*.smali"):
+        t = p.read_text(errors="ignore")
+        if f", {flag}" not in t:
+            continue
+        found = pattern.findall(t)
+        if not found:
+            continue
+        stores += len(found)
+        if marker in t:
+            continue
+        t = pattern.sub(lambda m: f"{m.group(1)}{marker}\n{m.group(1)}const/4 {m.group(2)}, 0x0\n\n{m.group(0)}", t)
+        p.write_text(t)
+        print(f"AOD light sensor brightness: {flag} forced false in {p.name} ({len(found)} store(s))")
+    if not stores:
+        raise RuntimeError(f"No store to {flag} found")
+
+
+# Above any versionCode Samsung ships (8.9.65.90 is 896590000) and below the int limit.
+PINNED_VERSION_CODE = 2100000000
+
+
+def pin_version(dec: Path) -> None:
+    """Keep Galaxy Store from replacing the patched app.
+
+    A Store update has none of the InfinityAodBridge hooks, so the Infinity stars stopped
+    after the AOD app updated itself. With a higher versionCode the Store offers no update,
+    and PackageManager drops an already installed one at boot because the system app is newer.
+    """
+    yml = dec / "apktool.yml"
+    lines = yml.read_text().splitlines(keepends=True)
+    hits = [i for i, line in enumerate(lines) if line.strip().startswith("versionCode:")]
+    if len(hits) != 1:
+        raise RuntimeError(f"Expected 1 versionCode in {yml}, found {len(hits)}")
+    i = hits[0]
+    indent = lines[i][: len(lines[i]) - len(lines[i].lstrip())]
+    current = int(lines[i].split(":", 1)[1].strip().strip("'\""))
+    if current == PINNED_VERSION_CODE:
+        print("AODService versionCode already pinned")
+        return
+    if current > PINNED_VERSION_CODE:
+        raise RuntimeError(f"AODService versionCode {current} is not below the pin {PINNED_VERSION_CODE}")
+    lines[i] = f"{indent}versionCode: {PINNED_VERSION_CODE}\n"
+    yml.write_text("".join(lines))
+    print(f"Pinned AODService versionCode {current} -> {PINNED_VERSION_CODE}")
 
 def patch_sprite(dec: Path) -> None:
     matches = list(dec.glob("smali*/com/samsung/android/wallpaper/live/infinity/stock/GalaxyWallpaperService$InfinityWallpaperEngine.smali"))
