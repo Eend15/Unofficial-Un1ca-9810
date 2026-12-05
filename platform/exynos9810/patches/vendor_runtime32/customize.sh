@@ -22,6 +22,15 @@ cp "$SRC_DIR/platform/exynos9810/patches/vendor_runtime32/un1ca_runtime32.rc" \
     "$WORK_DIR/vendor/etc/init/un1ca_runtime32.rc"
 SET_METADATA "vendor" "bin/un1ca_runtime32_linkerconfig.sh" 0 2000 755 "u:object_r:vendor_file:s0"
 SET_METADATA "vendor" "etc/init/un1ca_runtime32.rc" 0 0 644 "u:object_r:vendor_configs_file:s0"
+# The vendor OMX core (libstagefright_omx_vendor) links the vendor copy of libstagefright_foundation,
+# while the soft and Exynos OMX plugins link the staged Android 17 one. Two copies in one process
+# each have their own empty AString, so AString::append from one realloc'ed the other's static
+# string and media.codec aborted on its first component ("misaligned pointer when reallocating").
+# The staged copy exports every symbol the vendor users need; link the vendor name to it so the
+# linker finds the already loaded library by inode and keeps a single copy.
+[ -f "$WORK_DIR/vendor/lib/runtime32/libstagefright_foundation.so" ] \
+    || ABORT "runtime32 libstagefright_foundation.so missing"
+ln -sfn runtime32/libstagefright_foundation.so "$WORK_DIR/vendor/lib/libstagefright_foundation_vendor.so"
 # The script runs as init, which may not exec a shell or rewrite /linkerconfig under Enforcing.
 python3 "$SRC_DIR/platform/exynos9810/tools/add_sepolicy_rules.py" "$WORK_DIR/system/system/system_ext/etc/selinux" \
     "$SRC_DIR/platform/exynos9810/patches/vendor_runtime32/un1ca_runtime32.cil" \
