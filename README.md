@@ -118,13 +118,13 @@ The zip is written to `out/`. If a build stops halfway, `unica make_rom -z -r` c
 | Variable | Default | Use |
 |---|---|---|
 | `EXYNOS9810_TARGET_OS_FILE_SYSTEM_TYPE` | `erofs` | `ext4` for an EXT4 build (uses a 10.8 GB system partition: installing it repartitions and erases data) |
-| `EXYNOS9810_KERNEL_VARIANT` | `Permissive-KernelSU` | `Enforcing-KernelSU` for SELinux enforcing |
+| `EXYNOS9810_KERNEL_VARIANT` | `Enforcing-KernelSU` | `Permissive-KernelSU` for SELinux permissive |
 
-For example, an EXT4 build with the enforcing kernel:
+For example, an EXT4 build with the permissive kernel:
 ```bash
 source buildenv.sh star2lte
 export EXYNOS9810_TARGET_OS_FILE_SYSTEM_TYPE=ext4
-export EXYNOS9810_KERNEL_VARIANT=Enforcing-KernelSU
+export EXYNOS9810_KERNEL_VARIANT=Permissive-KernelSU
 unica make_rom -z
 ```
 
