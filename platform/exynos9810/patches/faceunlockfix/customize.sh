@@ -71,9 +71,11 @@ unset BRIDGE_HIDL
 # One UI 9 sets the face sensor rotation at every enroll through sehSetRotation, which
 # the S9's face HIDL 2.0 does not have: the AbstractMethodError took system_server down
 # (soft reboot) as soon as face registration started. The sensor needs no rotation.
-SMALI_PATCH "system" "system/framework/services.jar" \
-    "smali/com/android/server/biometrics/sensors/face/aidl/SemFaceServiceExImpl.smali" "null" \
-    'daemonSetRotation(I)V' || ABORT "Failed to drop the face sensor rotation call"
+if grep -q 'sehSetRotation' "$APKTOOL_DIR/system/framework/services.jar/smali/com/android/server/biometrics/sensors/face/aidl/SemFaceServiceExImpl.smali"; then
+    SMALI_PATCH "system" "system/framework/services.jar" \
+        "smali/com/android/server/biometrics/sensors/face/aidl/SemFaceServiceExImpl.smali" "null" \
+        'daemonSetRotation(I)V' || ABORT "Failed to drop the face sensor rotation call"
+fi
 
 unset TARGET_FW STOCK_SYS SYS RC LIB BRIDGE_TMP
 LOG_STEP_OUT
