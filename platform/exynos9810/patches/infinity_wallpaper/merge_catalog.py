@@ -65,8 +65,8 @@ def merge_catalog(catalog_path: Path) -> None:
 
     data["phone"] = merged
     data["types"] = [
-        {"which": 2, "type": 10},
-        {"which": 1, "type": 10},
+        {"which": 2, "screen": 0, "type": 10},
+        {"which": 1, "screen": 0, "type": 10},
     ]
     catalog_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     print(f"Merged {len(INFINITY_ITEMS)} S9 Infinity + {len(orig_phone)} S24 FE entries -> {len(merged)} total in {catalog_path.name}")
