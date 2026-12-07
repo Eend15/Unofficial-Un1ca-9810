@@ -56,18 +56,23 @@ This is an unofficial port. It is not affiliated with Samsung or with the upstre
 
 ### Exynos 9810 port
 - Dedicated `exynos9810` platform with S9, S9+ and Note9 targets
-- Automatic repartitioning on first install (bigger system/vendor/odm for One UI 9)
+- Automatic repartitioning built in the Installer 
 - Installer that flashes the matching DS-ACK kernel for EROFS or EXT4
 - **KernelSU Next** manager preinstalled
-- Rear fingerprint sensor with the S9 enrollment screens and swipe enrollment
-- Face unlock and iris scanner from the stock firmware, Intelligent Scan
-- Bluetooth, including audio
-- Power + Volume down screenshot, correct device names (Galaxy S9 / S9+ / Note9)
-- Camera with the S9 single and S9+/Note9 dual camera setups
-- Smooth app switching: fix for the One UI Home recents freeze on fast app switching
-- Fast lock screen and developer settings (no 5 second engineering-mode wait)
-- NFC and contactless payments settings
-- 60 Hz panel handled correctly (no broken 120 Hz option)
+- Rear fingerprint sensor with swipe enrollment support ported from stock
+- Face unlock and iris scanner from the stock firmware, Intelligent Scan fully ported for one ui 9 compatibility 
+- working Bluetooth, including audio
+- Smart View and wireless DeX working (hardware video encoder)
+- Adaptive colour tone working with the S9's own light sensor
+- One UI 9 camera adapted for the S9/S9+/Note9 sensors and HAL
+- Built-in **Dynamic Island** in SystemUI, configurable in UN1CA settings, no root needed
+- 5 original Galaxy S9 **Infinity** live wallpapers with 3D gyro motion and AOD transition stars
+- SELinux **Enforcing** by default, Permissive kernel still available
+- Hard press Home button support and Unlock with Home button ported from stock
+- Proper carrier CSC and OMC support (APN, carrier features, VoLTE/IMS)
+
+
+  
 
 Report bugs in the [Telegram group](https://t.me/+sE1dIX31j5w1OWRk) or as a [GitHub issue](https://github.com/Eend15/Unofficial-Un1ca-9810/issues), with a logcat if you can.
 
@@ -149,10 +154,12 @@ Flashing a custom ROM is at your own risk. It can void your warranty, erase your
 |---|---|
 | `Seventeen` | **One UI 9.0 / Android 17** (this branch, in development) |
 | `Android-16` | One UI 8.0 / Android 16 |
-| `Qpr2` | Reserved for Android 16 QPR2 |
 
 # Credits
 - [salvogiangri](https://github.com/salvogiangri) and all [UN1CA contributors](https://github.com/salvogiangri/UN1CA/graphs/contributors) for UN1CA and its build system
+- Big thanks to [duhansysl](https://github.com/duhansysl) for the Exynos9810 kernel this ROM's DS-ACK kernel is built on,
+- The whole Exynos9810 community and everyone who made this possible, including all kernel and device-port contributors for the Galaxy S9, Galaxy S9+ and Galaxy Note9
+- Full credits go to [sampple-korea](https://github.com/sampple-korea) for [Dynamic Island](https://github.com/sampple-korea/dynamicisland)
 - The Galaxy S9, S9+ and Note9 kernel and development community
 - Everyone who tests builds and reports bugs ❤️
 
