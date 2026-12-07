@@ -63,6 +63,12 @@ check_partition()
         echo "E9810: $name is too small: ${actual_mib}MiB < ${required_mib}MiB"
         return 1
     fi
+    # The image itself must fit completely; no tolerance here, a cut-off image
+    # does not boot.
+    if [ "$actual_mib" -lt "${3:-0}" ]; then
+        echo "E9810: $name is too small for this ROM: ${actual_mib}MiB < ${3}MiB image"
+        return 1
+    fi
 
     echo "E9810: $name ok: ${actual_mib}MiB"
     return 0
@@ -72,7 +78,12 @@ target="$(detect_target "$1")"
 # Minimum sizes the installed layout must have. ext4 test builds are uncompressed and
 # need the large layout; EROFS releases fit the common Exynos9810 community layout
 # (6700/725), so switching from such a ROM does not repartition and wipe data.
-FS_TYPE="$(sed -n 's/^fs_type=//p' "$(dirname "$0")/fs_type.prop" 2>/dev/null)"
+PROP="$(dirname "$0")/fs_type.prop"
+FS_TYPE="$(sed -n 's/^fs_type=//p' "$PROP" 2>/dev/null)"
+# Real image sizes written at build time (installer/customize.sh).
+system_image_mib="$(sed -n 's/^system_min_mib=//p' "$PROP" 2>/dev/null)"
+vendor_image_mib="$(sed -n 's/^vendor_min_mib=//p' "$PROP" 2>/dev/null)"
+odm_image_mib="$(sed -n 's/^odm_min_mib=//p' "$PROP" 2>/dev/null)"
 if [ "$FS_TYPE" = "erofs" ]; then
     system_size_mib=6700
     vendor_size_mib=725
@@ -91,7 +102,8 @@ fi
 # Exit codes: 0 = layout ready, 1 = a partition is missing or too small
 # (repartition needed), 2 = a size could not be read (do not repartition).
 ok=0
-for spec in "SYSTEM $system_size_mib" "VENDOR $vendor_size_mib" "ODM $odm_size_mib" "CACHE $cache_size_mib"; do
+for spec in "SYSTEM $system_size_mib ${system_image_mib:-0}" "VENDOR $vendor_size_mib ${vendor_image_mib:-0}" \
+    "ODM $odm_size_mib ${odm_image_mib:-0}" "CACHE $cache_size_mib 0"; do
     # shellcheck disable=SC2086
     check_partition $spec
     rc=$?

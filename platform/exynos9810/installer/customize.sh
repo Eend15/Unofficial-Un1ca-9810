@@ -46,6 +46,15 @@ fi
 LOG "- Bundling $(basename "$KERNEL_ZIP")"
 cp -a "$KERNEL_ZIP" "$E9810_OUT/kernel.zip"
 printf 'fs_type=%s\n' "$TARGET_OS_FILE_SYSTEM_TYPE" > "$E9810_OUT/fs_type.prop"
+# The installer must never write an image into a partition that is too small for it:
+# record each image's real size (line 2 of its transfer list is the block count) so
+# preflight.sh and repartition.sh size the layout from the image, not a fixed guess.
+for p in system vendor odm; do
+    [ -f "$TMP_DIR/$p.transfer.list" ] || continue
+    BLOCKS="$(sed -n 2p "$TMP_DIR/$p.transfer.list")"
+    [[ "$BLOCKS" =~ ^[0-9]+$ ]] || { LOGE "Cannot read the $p image size"; exit 1; }
+    printf '%s_min_mib=%s\n' "$p" "$(((BLOCKS * 4096 + 1048575) / 1048576))" >> "$E9810_OUT/fs_type.prop"
+done
 
 # TWRP for 9810 cannot run the upstream updater build; use the recovery-compatible one.
 cp -a "$E9810_DIR/installer/update-binary" "$TMP_DIR/META-INF/com/google/android/update-binary"
@@ -74,7 +83,7 @@ if "vendor_bootfix.sh" not in s:
     s = s[:i + len(marker)] + fix + s[i + len(marker):]
 pat = re.compile(r'(?P<c>block_image_update\("[^"]+/by-name/(?P<p>[A-Z]+)", [^\n]*\)) \|\|\n(?P<i>[ \t]*)abort\((?P<m>"E\d+: Failed to update \w+ image\.")\);')
 if "retrying once" not in s:
-    s, n = pat.subn(lambda m: f'{m["c"]} ||\n{m["i"]}(ui_print("Read error while writing {m["p"]}, retrying once...");\n{m["i"]} {m["c"]}) ||\n{m["i"]}abort({m["m"]});', s)
+    s, n = pat.subn(lambda m: f'{m["c"]} ||\n{m["i"]}(ui_print("Writing {m["p"]} failed, retrying once...");\n{m["i"]} {m["c"]}) ||\n{m["i"]}abort({m["m"]});', s)
     if not n: raise SystemExit("block_image_update calls not found")
 s = s.replace('"/tmp/exynos9810/kernel.zip", "META-INF/com/google/android/*", "-d"', '"/tmp/exynos9810/kernel.zip", "-d"')
 p.write_text(s)

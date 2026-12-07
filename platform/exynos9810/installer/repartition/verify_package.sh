@@ -37,8 +37,27 @@ if [ ! -x "$UNZIP" ]; then
 fi
 
 echo "E9810: testing $ZIP"
+# The check reads the whole ~6.5 GB zip. From a slow microSD card that can take
+# longer than the user is willing to wait, and it showed nothing meanwhile: print
+# a line every minute and give up on the check (not on the install) after 10.
+LIMIT=600
 # shellcheck disable=SC2086
-"$UNZIP" -t "$ZIP" $ENTRIES > "$LOG" 2>&1
+"$UNZIP" -t "$ZIP" $ENTRIES > "$LOG" 2>&1 &
+PID=$!
+waited=0
+while kill -0 "$PID" 2>/dev/null; do
+    sleep 5
+    waited=$((waited + 5))
+    if [ "$waited" -ge "$LIMIT" ]; then
+        kill "$PID" 2>/dev/null
+        wait "$PID" 2>/dev/null
+        ui_print "E9810: the zip check takes too long (slow SD card?); skipping it."
+        ui_print "E9810: next time copy the zip to internal storage first."
+        exit 0
+    fi
+    [ $((waited % 60)) -eq 0 ] && ui_print "  still checking ($((waited / 60)) of max $((LIMIT / 60)) min)..."
+done
+wait "$PID"
 RC=$?
 
 if grep -q -e "bad CRC" -e "At least one error was detected" "$LOG"; then

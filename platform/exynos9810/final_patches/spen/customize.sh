@@ -22,12 +22,23 @@ SET_METADATA "system" "system/etc/permissions/com.sec.feature.spen_usp_level40.x
 
 # unica/patches/spen copies b0qxxx's libandroid_runtime.so, which is built for
 # Android 16. Its JNI registrations do not match the Android 17 framework, so
-# keep the donor's own runtime.
+# keep the donor's own runtime. Zygote cannot start with the Android 16 one, so
+# a missing donor file must stop the build instead of being skipped. The firmware
+# folder is MODEL_CSC (SOURCE_FIRMWARE also carries an IMEI part).
+SOURCE_FW_PATH="$FW_DIR/$(cut -d "/" -f 1 -s <<< "$SOURCE_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$SOURCE_FIRMWARE")"
+[ -f "$SOURCE_FW_PATH/system/system/lib64/libandroid_runtime.so" ] \
+    || ABORT "Missing the donor libandroid_runtime.so in $SOURCE_FW_PATH"
 for LIB in lib lib64; do
-    if [ -f "$FW_DIR/${SOURCE_FIRMWARE/\//_}/system/system/$LIB/libandroid_runtime.so" ]; then
+    if [ -f "$SOURCE_FW_PATH/system/system/$LIB/libandroid_runtime.so" ]; then
         ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "system" "system/$LIB/libandroid_runtime.so" 0 0 644 "u:object_r:system_lib_file:s0"
+        cmp -s "$SOURCE_FW_PATH/system/system/$LIB/libandroid_runtime.so" "$SPEN_SYS/$LIB/libandroid_runtime.so" \
+            || ABORT "system/$LIB/libandroid_runtime.so is not the donor's"
+    elif [ -f "$SPEN_SYS/$LIB/libandroid_runtime.so" ]; then
+        # The donor has no 32-bit framework: drop the Android 16 leftover.
+        DELETE_FROM_WORK_DIR "system" "system/$LIB/libandroid_runtime.so"
     fi
 done
+unset SOURCE_FW_PATH
 
 # FactoryAirCommandManager carries the silo insert/eject events. It runs as
 # android.uid.system, so it must be signed with the ROM platform key or

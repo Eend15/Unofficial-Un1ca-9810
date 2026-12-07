@@ -46,6 +46,22 @@ else
     vendorsize=1300
 fi
 
+# Never create a partition smaller than its image: grow it to the image size
+# (written at build time) rounded up to 64 MiB, plus 128 MiB headroom for updates.
+fit_image()
+{
+    image_mib="$(sed -n "s/^$1_min_mib=//p" "$SELF_DIR/fs_type.prop" 2>/dev/null)"
+    if [ -n "$image_mib" ]; then
+        needed=$(( (image_mib + 63) / 64 * 64 + 128 ))
+        [ "$needed" -gt "$2" ] && { echo "$needed"; return; }
+    fi
+    echo "$2"
+}
+systemsize="$(fit_image system "$systemsize")"
+vendorsize="$(fit_image vendor "$vendorsize")"
+odmsize="$(fit_image odm "$odmsize")"
+echo "E9810: new layout: system ${systemsize}MiB, vendor ${vendorsize}MiB, odm ${odmsize}MiB, cache ${cachesize}MiB"
+
 partno()
 {
     "$SGDISK" --print "$DISK" | awk -v name="$1" '$NF == name { print $1; exit }'
