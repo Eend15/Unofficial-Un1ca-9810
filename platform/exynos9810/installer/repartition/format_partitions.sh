@@ -110,7 +110,10 @@ case "$mode" in
         format_ext4 cache "$BY_NAME/CACHE" /cache optional || true
         format_ext4 omr "$BY_NAME/OMR" /omr optional || true
         format_ext4 preload "$BY_NAME/HIDDEN" /preload optional || true
-        if [ "$(sed -n 's/^repartitioned=//p' "$SELF_DIR/layout.prop" 2>/dev/null)" = "1" ]; then
+        # Only a full repartition moves USERDATA; a resize that kept it (data_kept=1)
+        # must leave data alone so a dirty flash stays possible.
+        if [ "$(sed -n 's/^repartitioned=//p' "$SELF_DIR/layout.prop" 2>/dev/null)" = "1" ] &&
+           [ "$(sed -n 's/^data_kept=//p' "$SELF_DIR/layout.prop" 2>/dev/null)" = "0" ]; then
             # The repartition recreated USERDATA at a new offset, so it holds no
             # filesystem and Android would reboot straight back to recovery. This runs
             # last, after every image is written, because the ROM zip itself may live

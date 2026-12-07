@@ -75,9 +75,9 @@ check_partition()
 }
 
 target="$(detect_target "$1")"
-# Minimum sizes the installed layout must have. ext4 test builds are uncompressed and
-# need the large layout; EROFS releases fit the common Exynos9810 community layout
-# (6700/725), so switching from such a ROM does not repartition and wipe data.
+# Minimum sizes for zips that do not record their image sizes. ext4 test builds are
+# uncompressed and need the large layout; EROFS releases fit the common Exynos9810
+# community layout (SYSTEM 7000, VENDOR 725).
 PROP="$(dirname "$0")/fs_type.prop"
 FS_TYPE="$(sed -n 's/^fs_type=//p' "$PROP" 2>/dev/null)"
 # Real image sizes written at build time (installer/customize.sh).
@@ -85,7 +85,7 @@ system_image_mib="$(sed -n 's/^system_min_mib=//p' "$PROP" 2>/dev/null)"
 vendor_image_mib="$(sed -n 's/^vendor_min_mib=//p' "$PROP" 2>/dev/null)"
 odm_image_mib="$(sed -n 's/^odm_min_mib=//p' "$PROP" 2>/dev/null)"
 if [ "$FS_TYPE" = "erofs" ]; then
-    system_size_mib=6700
+    system_size_mib=7000
     vendor_size_mib=725
 else
     system_size_mib=10800
@@ -97,6 +97,18 @@ odm_size_mib=700
 if [ "$target" = "crownlte" ]; then
     odm_size_mib=860
     cache_size_mib=520
+fi
+
+# Repartition only when it is needed: with the real image sizes known, a partition
+# is too small only when its image does not fit, so an update over an existing
+# layout keeps it (and the data). The fixed sizes above remain the layout
+# repartition.sh creates when it does have to resize, and the check for zips that
+# do not record their image sizes.
+if [ -n "$system_image_mib" ] && [ -n "$vendor_image_mib" ]; then
+    system_size_mib=0
+    vendor_size_mib=0
+    odm_size_mib=0
+    cache_size_mib=0
 fi
 
 # Exit codes: 0 = layout ready, 1 = a partition is missing or too small

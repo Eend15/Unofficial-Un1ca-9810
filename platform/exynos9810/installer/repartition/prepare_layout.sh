@@ -23,9 +23,11 @@ find_sgdisk()
     return 1
 }
 
+# repartitioned=1: the layout changed (new partitions need formatting).
+# data_kept=1: USERDATA kept its sectors, so data must not be formatted.
 write_state()
 {
-    echo "repartitioned=$1" > "$STATE_FILE"
+    printf 'repartitioned=%s\ndata_kept=%s\n' "$1" "${2:-1}" > "$STATE_FILE"
     sync
 }
 
@@ -89,13 +91,21 @@ if [ "$rc" -ne 1 ]; then
     exit 1
 fi
 
-ui_print "E9810: partition layout is too small for this ROM (first install)."
-ui_print "E9810: repartitioning: this erases data and internal storage."
+ui_print "E9810: system/vendor are too small for this ROM; resizing them."
+ui_print "E9810: data is kept when there is room before it, else it is erased."
 sync
 
-if /sbin/sh "$SELF_DIR/repartition.sh" "$TARGET"; then
+/sbin/sh "$SELF_DIR/repartition.sh" "$TARGET"
+rc=$?
+if [ "$rc" -eq 0 ] || [ "$rc" -eq 3 ]; then
     sync
-    write_state 1
+    if [ "$rc" -eq 3 ]; then
+        write_state 1 1
+        ui_print "E9810: partitions resized, data and internal storage kept"
+    else
+        write_state 1 0
+        ui_print "E9810: full repartition: data and internal storage will be erased"
+    fi
     echo "E9810: repartition completed"
     echo "E9810: refreshing partition table"
     if wait_for_layout; then
