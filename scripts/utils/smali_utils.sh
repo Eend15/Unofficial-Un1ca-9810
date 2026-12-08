@@ -398,7 +398,11 @@ SMALI_PATCH()
 
         AFTER="$(sha1sum "$FILE_PATH/$SMALI")"
         if [[ "$BEFORE" == "$AFTER" ]]; then
-            if ${UNICA_RESUME:-false} && [ -n "$REPLACEMENT" ] && grep -qF -- "$REPLACEMENT" "$FILE_PATH/$SMALI"; then
+            # Resumed build: the step already ran if its replacement is there, or, for a
+            # replacement that removes the value, if the value is gone.
+            if ${UNICA_RESUME:-false} && { { [ -n "$REPLACEMENT" ] && grep -qF -- "$REPLACEMENT" "$FILE_PATH/$SMALI"; } || \
+                    { [ -z "$REPLACEMENT" ] && ! awk -v FN="$METHOD" '/^\.method/ && index($0, FN) { p = 1 } p; p && /^\.end method/ { p = 0 }' \
+                        "$FILE_PATH/$SMALI" | grep -qF -- "\"$VALUE\""; }; }; then
                 LOG "  (already applied, resumed build)"
                 return 0
             fi
