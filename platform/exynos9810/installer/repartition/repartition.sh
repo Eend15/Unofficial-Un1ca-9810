@@ -34,10 +34,11 @@ case "$1" in
         exit 1
         ;;
 esac
-# EROFS releases use the common Exynos9810 community layout: SYSTEM 7000, VENDOR 725,
-# ODM 700 (Note9 860) and CACHE 600 (Note9 520) MiB, the partition order unchanged.
-# Phones already on it never need a repartition. Uncompressed ext4 test builds
-# need the large layout.
+# EROFS releases use the common Exynos9810 community layout (VENDOR 725, ODM 700
+# (Note9 860), CACHE 600 (Note9 520) MiB, the partition order unchanged), with SYSTEM
+# 7000 instead of its 6700: One UI 9 system images are larger than 6700 MiB. Phones
+# on that layout only get SYSTEM grown, out of HIDDEN, with data kept. Uncompressed
+# ext4 test builds need the large layout.
 FS_TYPE="$(sed -n 's/^fs_type=//p' "$SELF_DIR/fs_type.prop" 2>/dev/null)"
 if [ "$FS_TYPE" = "erofs" ]; then
     systemsize=7000
@@ -47,7 +48,7 @@ else
     vendorsize=1300
 fi
 
-# Keep the community size whenever the image (size written at build time) fits;
+# Keep the sizes above whenever the image (size written at build time) fits;
 # only an image that does not fit grows its partition, to the image size rounded
 # up to 64 MiB plus 128 MiB headroom for updates.
 fit_image()

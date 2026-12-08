@@ -76,8 +76,8 @@ check_partition()
 
 target="$(detect_target "$1")"
 # Minimum sizes for zips that do not record their image sizes. ext4 test builds are
-# uncompressed and need the large layout; EROFS releases fit the common Exynos9810
-# community layout (SYSTEM 7000, VENDOR 725).
+# uncompressed and need the large layout; EROFS releases need SYSTEM 7000 and
+# VENDOR 725 (the common Exynos9810 community layout has SYSTEM 6700).
 PROP="$(dirname "$0")/fs_type.prop"
 FS_TYPE="$(sed -n 's/^fs_type=//p' "$PROP" 2>/dev/null)"
 # Real image sizes written at build time (installer/customize.sh).
