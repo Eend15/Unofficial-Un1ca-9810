@@ -1,0 +1,41 @@
+diff --git a/smali/R2/b.smali b/smali/R2/b.smali
+index 6ecaf7f..7dd39b0 100644
+--- a/smali/R2/b.smali
++++ b/smali/R2/b.smali
+@@ -192,6 +192,9 @@
+ 
+     invoke-direct {p6}, Landroid/bluetooth/le/ScanFilter$Builder;-><init>()V
+ 
++    # UN1CA_CROWN_PASSIVE_SCAN_V11: v3 = 1 when the Crown discovery filter is used.
++    const/4 v3, 0x0
++
+     if-eqz p4, :cond_8
+ 
+     iget-object p4, p4, LD0/c;->g:Ljava/lang/Object;
+@@ -220,8 +223,9 @@
+ 
+     invoke-virtual {p6, v0}, Landroid/bluetooth/le/ScanFilter$Builder;->setServiceUuid(Landroid/os/ParcelUuid;)Landroid/bluetooth/le/ScanFilter$Builder;
+ 
+-    # UN1CA_CROWN_PASSIVE_SCAN_V10: Crown never answers SCAN_REQ; deliver its ADV_IND directly.
+-    invoke-virtual {p6}, Landroid/bluetooth/le/ScanFilter$Builder;->semEnablePassiveScan()Landroid/bluetooth/le/ScanFilter$Builder;
++    # UN1CA_CROWN_PASSIVE_SCAN_V11: Crown never answers SCAN_REQ; deliver its ADV_IND directly.
++    # Android 17 has no ScanFilter passive flag; the scan type is set on ScanSettings below.
++    const/4 v3, 0x1
+ 
+     const/4 p4, 0x1
+ 
+@@ -262,6 +266,14 @@
+ 
+     invoke-direct {p1}, Landroid/bluetooth/le/ScanSettings$Builder;-><init>()V
+ 
++    # UN1CA_CROWN_PASSIVE_SCAN_V11: ScanSettings.SCAN_TYPE_PASSIVE
++    if-eqz v3, :unica_crown_active_scan
++
++    const/4 v0, 0x1
++
++    invoke-virtual {p1, v0}, Landroid/bluetooth/le/ScanSettings$Builder;->setScanType(I)Landroid/bluetooth/le/ScanSettings$Builder;
++
++    :unica_crown_active_scan
+     # UN1CA_CROWN_STANDARD_SCAN_V6: public scan path for the Crown service only.
+     if-eqz p3, :unica_vendor_scan
+     invoke-virtual {p3}, Landroid/os/ParcelUuid;->toString()Ljava/lang/String;

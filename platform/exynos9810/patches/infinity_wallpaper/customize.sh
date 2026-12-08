@@ -60,6 +60,21 @@ SMALI_PATCH "system" "system/framework/services.jar" "$WMS" "replace" \
     'move-object/from16 v0, p0' \
     '    move-object/from16 v0, p0\n\n    iget-object v1, v0, Lcom/android/server/wallpaper/WallpaperManagerService;->mContext:Landroid/content/Context;\n\n    invoke-static {v1}, Lcom/android/server/wallpaper/UnicaAodWallpaperPolicy;->schedule(Landroid/content/Context;)V' \
     || ABORT "Failed to hook WallpaperManagerService.switchUser"
+# The merged catalog pairs the lock screen with the home live wallpaper. For a paired
+# lock wallpaper the factory default sets a null component, which Android 17's
+# WallpaperData.setDescription rejects: system_server then crashes on every first boot
+# (wiped data). A paired lock wallpaper has no component of its own, so skip that call.
+SWMS="smali_classes2/com/samsung/android/server/wallpaper/SemWallpaperManagerService.smali"
+SMALI_PATCH "system" "system/framework/services.jar" "$SWMS" "replace" \
+    'setFactoryDefaultWallpaper(IILcom/android/server/wallpaper/WallpaperData;Lcom/android/server/wallpaper/WallpaperData;)V' \
+    'invoke-virtual {p3, p4}, Lcom/android/server/wallpaper/WallpaperData;->setWallpaperComponent(Landroid/content/ComponentName;)V' \
+    'nop' \
+    || ABORT "Failed to patch SemWallpaperManagerService.setFactoryDefaultWallpaper"
+SWMS_FILE="$(find "$APKTOOL_DIR/system/framework/services.jar" -path "*/com/samsung/android/server/wallpaper/SemWallpaperManagerService.smali" | head -n 1)"
+! awk '/^\.method.*setFactoryDefaultWallpaper\(IIL/,/^\.end method/' "$SWMS_FILE" \
+    | grep -q 'invoke-virtual {p3, p4}, Lcom/android/server/wallpaper/WallpaperData;->setWallpaperComponent' \
+    || ABORT "SemWallpaperManagerService still sets a null lock wallpaper component"
+unset SWMS SWMS_FILE
 cp -f "$MODPATH/services/UnicaAodWallpaperPolicy.smali" \
     "$APKTOOL_DIR/system/framework/services.jar/smali_classes2/com/android/server/wallpaper/UnicaAodWallpaperPolicy.smali" \
     || ABORT "Failed to add UnicaAodWallpaperPolicy"

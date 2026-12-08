@@ -7,8 +7,6 @@ unica/patches/fs
 # BRING-UP: copies the Android 10 stock NFC JNI libs, which do not match the Android 17
 # NFC service (nfcservices apex). S3NRN82 NFC is ported separately (docs/DEFERRED.md).
 unica/patches/nfc
-# Hide Sensitive Props requires AVB vbmeta key data; Exynos9810 S9+ has no vbmeta partition.
-unica/mods/prophide
 
 # Exynos9810 uses Infinity wallpapers + S24 FE donor wallpapers instead of UN1CA/Paradigm pack.
 unica/mods/wallpaper
