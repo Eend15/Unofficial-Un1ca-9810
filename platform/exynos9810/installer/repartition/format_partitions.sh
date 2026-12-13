@@ -68,14 +68,16 @@ format_data()
     [ -b "$block" ] || { ui_print "E9810: USERDATA block missing: $block"; return 1; }
     unmount_path /sdcard
     unmount_path /data
-    bytes="$(blockdev --getsize64 "$block" 2>/dev/null || busybox blockdev --getsize64 "$block" 2>/dev/null)"
-    [ -n "$bytes" ] || { ui_print "E9810: cannot read the USERDATA size"; return 1; }
-    blocks=$(( (bytes - 20480) / 4096 ))
+    # Count in 512-byte sectors: recovery's sh has 32-bit arithmetic, so a size in bytes
+    # overflows there.
+    sectors="$(blockdev --getsz "$block" 2>/dev/null || busybox blockdev --getsz "$block" 2>/dev/null)"
+    [ -n "$sectors" ] || { ui_print "E9810: cannot read the USERDATA size"; return 1; }
+    blocks=$(( (sectors - 40) / 8 ))
     ui_print "E9810: formatting data"
     # shellcheck disable=SC2086
     $MKE2FS -t ext4 -b 4096 -F -L data "$block" "$blocks" >/tmp/format_data.log 2>&1 && return 0
     if command -v make_ext4fs >/dev/null 2>&1; then
-        make_ext4fs -l $((blocks * 4096)) "$block" >>/tmp/format_data.log 2>&1 && return 0
+        make_ext4fs -l "$((blocks * 4))K" "$block" >>/tmp/format_data.log 2>&1 && return 0
     fi
     cat /tmp/format_data.log || true
     return 1

@@ -20,6 +20,11 @@ SGDISK="$(find_sgdisk)" || {
     exit 1
 }
 
+# $2: empty = make room for the images, keeping data when possible;
+# "reclaim" = always rebuild the whole layout (erases data);
+# "check" = change nothing, only print reclaimable_mib=<space a rebuild returns to data>.
+MODE="${2:-}"
+
 case "$1" in
     crownlte)
         odmsize=860
@@ -63,7 +68,33 @@ fit_image()
 systemsize="$(fit_image system "$systemsize")"
 vendorsize="$(fit_image vendor "$vendorsize")"
 odmsize="$(fit_image odm "$odmsize")"
-echo "E9810: new layout: system ${systemsize}MiB, vendor ${vendorsize}MiB, odm ${odmsize}MiB, cache ${cachesize}MiB"
+[ "$MODE" = "check" ] || echo "E9810: new layout: system ${systemsize}MiB, vendor ${vendorsize}MiB, odm ${odmsize}MiB, cache ${cachesize}MiB"
+
+TABLE_RAW="$("$SGDISK" --print "$DISK")"
+sector="$(echo "$TABLE_RAW" | sed -n 's/^Sector size (logical[^:]*): \([0-9]*\).*/\1/p')"
+last_usable="$(echo "$TABLE_RAW" | sed -n 's/.*last usable sector is \([0-9]*\).*/\1/p')"
+case "$sector:$last_usable" in
+    :*|*:|*[!0-9:]*) echo "E9810: cannot read the partition table"; exit 1 ;;
+esac
+spm=$((1048576 / sector))
+# number, first sector, last sector, name
+table="$(echo "$TABLE_RAW" | awk '$1 ~ /^[0-9]+$/ && NF >= 7 { print $1, $2, $3, $NF }')"
+diskcode="$(echo "$TABLE_RAW" | awk '$NF == "SYSTEM" { print $6; exit }')"
+field() { echo "$table" | awk -v n="$1" -v f="$2" '$4 == n { print $f; exit }'; }
+sectors_of() { echo $(( $(field "$1" 3) - $(field "$1" 2) + 1 )); }
+# Every partition keeps its number, so recovery's by-name links stay valid.
+add()
+{
+    plan="$plan --new=$(field "$1" 1):$next:$((next + $2 - 1)) --typecode=$(field "$1" 1):$diskcode --change-name=$(field "$1" 1):$1"
+    next=$((next + $2))
+}
+
+for name in SYSTEM USERDATA CACHE; do
+    if [ -z "$(field "$name" 1)" ] || [ -z "$diskcode" ]; then
+        echo "E9810: required partition metadata missing"
+        exit 1
+    fi
+done
 
 # Dirty flash must keep working, so first try to resize without touching USERDATA:
 # everything between the start of SYSTEM and the start of USERDATA is rewritten or
@@ -72,11 +103,6 @@ echo "E9810: new layout: system ${systemsize}MiB, vendor ${vendorsize}MiB, odm $
 HIDDEN_MIN_MIB=32
 resize_keep_data()
 {
-    sector="$("$SGDISK" --print "$DISK" | sed -n 's/^Sector size (logical[^:]*): \([0-9]*\).*/\1/p')"
-    case "$sector" in ''|*[!0-9]*) return 1 ;; esac
-    spm=$((1048576 / sector))
-    table="$("$SGDISK" --print "$DISK" | awk '$1 ~ /^[0-9]+$/ && NF >= 7 { print $1, $2, $3, $NF }')"
-    field() { echo "$table" | awk -v n="$1" -v f="$2" '$4 == n { print $f; exit }'; }
     sys_start="$(field SYSTEM 2)"
     data_start="$(field USERDATA 2)"
     data_end="$(field USERDATA 3)"
@@ -101,7 +127,6 @@ resize_keep_data()
     done
     [ "$has_vendor" -eq 1 ] && [ "$has_cache" -eq 1 ] || return 1
 
-    sectors_of() { echo $(( $(field "$1" 3) - $(field "$1" 2) + 1 )); }
     omr_sec=0; [ "$has_omr" -eq 1 ] && omr_sec="$(sectors_of OMR)"
     cpd_sec=0; [ "$has_cpdebug" -eq 1 ] && cpd_sec="$(sectors_of CP_DEBUG)"
     odm_mib=0; [ "$has_odm" -eq 1 ] && odm_mib="$odmsize"
@@ -120,15 +145,14 @@ resize_keep_data()
         set -- "$@" --delete="$(field "$name" 1)"
     done
     next="$sys_start"
-    add() { set_add="--new=0:$next:$((next + $2 - 1)) --typecode=0:$diskcode --change-name=0:$1"; next=$((next + $2)); }
     plan=""
-    add SYSTEM $((systemsize * spm)); plan="$plan $set_add"
-    add VENDOR $((vendorsize * spm)); plan="$plan $set_add"
-    [ "$has_odm" -eq 1 ] && { add ODM $((odm_mib * spm)); plan="$plan $set_add"; }
-    add CACHE $((cachesize * spm)); plan="$plan $set_add"
-    [ "$has_hidden" -eq 1 ] && { add HIDDEN $((hidden_min + spare)); plan="$plan $set_add"; }
-    [ "$has_omr" -eq 1 ] && { add OMR "$omr_sec"; plan="$plan $set_add"; }
-    [ "$has_cpdebug" -eq 1 ] && { add CP_DEBUG "$cpd_sec"; plan="$plan $set_add"; }
+    add SYSTEM $((systemsize * spm))
+    add VENDOR $((vendorsize * spm))
+    [ "$has_odm" -eq 1 ] && add ODM $((odm_mib * spm))
+    add CACHE $((cachesize * spm))
+    [ "$has_hidden" -eq 1 ] && add HIDDEN $((hidden_min + spare))
+    [ "$has_omr" -eq 1 ] && add OMR "$omr_sec"
+    [ "$has_cpdebug" -eq 1 ] && add CP_DEBUG "$cpd_sec"
     [ "$next" -le "$data_start" ] || return 1
     # shellcheck disable=SC2086
     set -- "$@" $plan
@@ -145,81 +169,68 @@ resize_keep_data()
     exit 3
 }
 
-partno()
+# Full layout: every partition this ROM rewrites is laid out again from the first free
+# sector after the partitions that stay. PRODUCT has to be part of it: it is not used
+# (product is inside the system image), and leaving it in place between the old SYSTEM
+# and USERDATA made sgdisk put SYSTEM behind it, which lost all space in front of it.
+PRODUCT_MIB=8
+DATA_MIN_MIB=8192
+plan_full()
 {
-    "$SGDISK" --print "$DISK" | awk -v name="$1" '$NF == name { print $1; exit }'
+    sys_no="$(field SYSTEM 1)"
+    sys_start="$(field SYSTEM 2)"
+    rewrite=" SYSTEM CACHE USERDATA "
+    [ -n "$(field VENDOR 1)" ] && rewrite="$rewrite VENDOR "
+    for name in PRODUCT ODM HIDDEN OMR CP_DEBUG; do
+        no="$(field "$name" 1)"
+        [ -n "$no" ] || continue
+        if [ "$no" -gt "$sys_no" ] || [ "$(field "$name" 2)" -gt "$sys_start" ]; then
+            rewrite="$rewrite $name "
+        fi
+    done
+
+    next="$(echo "$table" | awk -v r="$rewrite" 'index(r, " " $4 " ") == 0 && $3 >= m { m = $3 + 1 } END { print m + 0 }')"
+    next=$(( (next + spm - 1) / spm * spm ))
+    [ "$next" -gt 0 ] && [ "$next" -lt "$(field USERDATA 2)" ] || return 1
+
+    plan="--set-alignment=1"
+    for name in $rewrite; do
+        plan="$plan --delete=$(field "$name" 1)"
+    done
+    add SYSTEM $((systemsize * spm))
+    for name in VENDOR ODM CACHE PRODUCT HIDDEN OMR CP_DEBUG; do
+        case "$rewrite" in *" $name "*) ;; *) continue ;; esac
+        case "$name" in
+            VENDOR) add VENDOR $((vendorsize * spm)) ;;
+            ODM) add ODM $((odmsize * spm)) ;;
+            CACHE) add CACHE $((cachesize * spm)) ;;
+            PRODUCT) add PRODUCT $((PRODUCT_MIB * spm)) ;;
+            HIDDEN) add HIDDEN $((HIDDEN_MIN_MIB * spm)) ;;
+            *) add "$name" "$(sectors_of "$name")" ;;
+        esac
+    done
+    [ $((last_usable - next)) -ge $((DATA_MIN_MIB * spm)) ] || return 1
+    gain_mib=$(( ($(field USERDATA 2) - next) / spm ))
+    add USERDATA $((last_usable - next + 1))
 }
 
-partsize()
-{
-    "$SGDISK" --print "$DISK" | awk -v name="$1" '$NF == name { print $4 $5; exit }' | sed 's/\.[0-9]*//g'
-}
-
-cp_debug="$(partno CP_DEBUG)"
-hidden="$(partno HIDDEN)"
-odm="$(partno ODM)"
-omr="$(partno OMR)"
-vendor="$(partno VENDOR)"
-
-syspart="$(partno SYSTEM)"
-datapart="$(partno USERDATA)"
-cachepart="$(partno CACHE)"
-diskcode="$("$SGDISK" --print "$DISK" | awk '$NF == "SYSTEM" { print $6; exit }')"
-
-if [ -z "$syspart" ] || [ -z "$datapart" ] || [ -z "$cachepart" ] || [ -z "$diskcode" ]; then
-    echo "E9810: required partition metadata missing"
-    exit 1
+if [ "$MODE" = "check" ]; then
+    plan_full || gain_mib=0
+    echo "reclaimable_mib=$gain_mib"
+    exit 0
 fi
 
-if [ -n "$vendor" ]; then
-    vendorpart="$(partno VENDOR)"
-fi
-if [ -n "$odm" ]; then
-    odmpart="$(partno ODM)"
-fi
-if [ -n "$omr" ]; then
-    omrpart="$(partno OMR)"
-    if [ "$omrpart" -gt "$syspart" ]; then
-        omrsize="$(partsize OMR)"
-    fi
-fi
-if [ -n "$hidden" ]; then
-    hiddenpart="$(partno HIDDEN)"
-    if [ "$hiddenpart" -gt "$syspart" ]; then
-        hiddensize="$(partsize HIDDEN)"
-    fi
-fi
-if [ -n "$cp_debug" ]; then
-    cpdebugpart="$(partno CP_DEBUG)"
-    if [ "$cpdebugpart" -gt "$syspart" ]; then
-        cpdebugsize="$(partsize CP_DEBUG)"
-    fi
+if [ "$MODE" != "reclaim" ]; then
+    resize_keep_data
+    echo "E9810: cannot resize without moving USERDATA; full repartition"
 fi
 
-resize_keep_data
-echo "E9810: cannot resize without moving USERDATA; full repartition"
+plan_full || { echo "E9810: no valid layout for this partition table; disk unchanged"; exit 1; }
 
-# Keep all changes in one sgdisk transaction. Separate invocations previously
-# wrote an incomplete GPT after every deletion and ignored intermediate errors.
-set -- --delete="$syspart"
-[ -n "$vendor" ] && set -- "$@" --delete="$vendorpart"
-[ -n "$odm" ] && [ "$odmpart" -gt "$syspart" ] && set -- "$@" --delete="$odmpart"
-set -- "$@" --delete="$cachepart"
-[ -n "$omr" ] && [ "$omrpart" -gt "$syspart" ] && set -- "$@" --delete="$omrpart"
-[ -n "$hidden" ] && [ "$hiddenpart" -gt "$syspart" ] && set -- "$@" --delete="$hiddenpart"
-[ -n "$cp_debug" ] && [ "$cpdebugpart" -gt "$syspart" ] && set -- "$@" --delete="$cpdebugpart"
-set -- "$@" --delete="$datapart"
-
-set -- "$@" --new=0:0:+"${systemsize}"Mib --typecode=0:"$diskcode" --change-name=0:SYSTEM
-set -- "$@" --new=0:0:+"${vendorsize}"Mib --typecode=0:"$diskcode" --change-name=0:VENDOR
-[ -n "$odm" ] && [ "$odmpart" -gt "$syspart" ] && set -- "$@" --new=0:0:+"${odmsize}"Mib --typecode=0:"$diskcode" --change-name=0:ODM
-set -- "$@" --new=0:0:+"${cachesize}"Mib --typecode=0:"$diskcode" --change-name=0:CACHE
-[ -n "$hidden" ] && [ "$hiddenpart" -gt "$syspart" ] && set -- "$@" --new=0:0:+"$hiddensize" --typecode=0:"$diskcode" --change-name=0:HIDDEN
-[ -n "$omr" ] && [ "$omrpart" -gt "$syspart" ] && set -- "$@" --new=0:0:+"$omrsize" --typecode=0:"$diskcode" --change-name=0:OMR
-[ -n "$cp_debug" ] && [ "$cpdebugpart" -gt "$syspart" ] && set -- "$@" --new=0:0:+"$cpdebugsize" --typecode=0:"$diskcode" --change-name=0:CP_DEBUG
-set -- "$@" --new=0:0:0 --typecode=0:"$diskcode" --change-name=0:USERDATA
-
-# --pretend executes the same geometry operations in memory without writing.
+# Keep all changes in one sgdisk transaction, and execute the same geometry in memory
+# first (--pretend) without writing.
+# shellcheck disable=SC2086
+set -- $plan
 if ! "$SGDISK" --pretend "$@" "$DISK"; then
     echo "E9810: invalid repartition plan; disk unchanged"
     exit 1

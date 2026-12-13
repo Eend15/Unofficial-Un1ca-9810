@@ -146,6 +146,9 @@ unica make_rom -z
 4. Coming from One UI 8 or older, or seeing encryption/mount errors: **Wipe > Format Data**, type `yes`.
 5. **Reboot > System**. The first boot can take several minutes.
 
+### Clean install and storage
+Phones that were repartitioned by an older build can have up to 20 GB that no partition uses; Settings counts it as "System". A clean install gives it back automatically: put the ROM zip on a microSD card or USB OTG drive, go to **Wipe > Format Data** in TWRP (**this erases all data and internal storage**), type `yes`, and flash the zip. An update without Format Data keeps your data and only tells you how much storage is unused.
+
 ### Disclaimer
 Flashing a custom ROM is at your own risk. It can void your warranty, erase your data or make your phone unusable. The maintainers are not responsible for any damage.
 
