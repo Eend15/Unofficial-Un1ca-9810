@@ -2,14 +2,21 @@
 
 The ROM defaults to the enforcing KernelSU-Next DS-ACK V1.14 release in this
 directory (`EXYNOS9810_KERNEL_VARIANT` in `../config.sh`):
-- `DS-ACK-V1.14-05.12.2026-Enforcing-KernelSU-erofs-dtb.zip`
-  SHA-256 `8f827f62db38c6e31756abc934aea0034fdf38fd1b80d9eaaf78ed157ad21fe1`
-- `DS-ACK-V1.14-05.12.2026-Enforcing-KernelSU-ext4-dtb.zip`
-  SHA-256 `6ebbc8039ba950144b4a6fdfe67d41ba13a8e887347efddc0e345976602b347a`
-- `DS-ACK-V1.14-05.12.2026-Permissive-KernelSU-erofs-dtb.zip`
-  SHA-256 `c7c6d467966618b0dbeb1287e2229c789b0e1ef0c58c2a5d0f5a04a55f5ff2cd`
-- `DS-ACK-V1.14-05.12.2026-Permissive-KernelSU-ext4-dtb.zip`
-  SHA-256 `642b5f35c90503a87629c3a66ad47f2a6f90c99241e0f2199cb627086cc7f036`
+- `DS-ACK-V1.14-13.12.2026-Enforcing-KernelSU-erofs-dtb.zip`
+  SHA-256 `c057a2314952947e475a01f25dfe16e2455c5ec86f1cf63aaaf6663ad8fd83bf`
+- `DS-ACK-V1.14-13.12.2026-Enforcing-KernelSU-ext4-dtb.zip`
+  SHA-256 `9c4af1ee043c8b5d4a4cd06615f21141ee00fe2795d5c6d86f3225810c79cef5`
+- `DS-ACK-V1.14-13.12.2026-Permissive-KernelSU-erofs-dtb.zip`
+  SHA-256 `6e4cb5d0263d3410d8f7d8c368d954dcaf90ba4970dfe32b8b78dbeffc7619dc`
+- `DS-ACK-V1.14-13.12.2026-Permissive-KernelSU-ext4-dtb.zip`
+  SHA-256 `1cb70dc7b4e716ae04f6e49bd6d1b6a2bcec0a86bfcc6e25a83ae480caad5839`
+
+December13 V1.14 (kernel d14849a): binder freeze notifications with the
+`/dev/binderfs/features` files, so sensor, display and audio clients no longer
+fail to register with -38. The CPU frequency goes up after 1 ms instead of 5,
+and a single tap works next to double tap to wake. The touch booster now gets
+the touch events, which halves the janky frames in the notification panel.
+Tested on the S9+ only.
 
 December5 V1.14 (kernel 30c8f26): KernelSU-Next sees fstat results again
 through the init.rc proxy, so modules activate. The S9/S9+ panel applies the
