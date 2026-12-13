@@ -278,7 +278,13 @@
 
     const-string v3, "/system/app/UnicaDynamicIsland/UnicaDynamicIsland.apk"
 
-    invoke-direct {v2, v3, v1}, Ldalvik/system/PathClassLoader;-><init>(Ljava/lang/String;Ljava/lang/ClassLoader;)V
+    const-class v4, Landroid/app/Application;
+
+    invoke-virtual {v4}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
+
+    move-result-object v4
+
+    invoke-direct {v2, v3, v4}, Ldalvik/system/PathClassLoader;-><init>(Ljava/lang/String;Ljava/lang/ClassLoader;)V
 
     .line 15
     const-string v3, "dev.android.dynamicisland.nativebridge.NativeRuntime"

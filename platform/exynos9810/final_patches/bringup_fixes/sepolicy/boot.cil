@@ -1,0 +1,20 @@
+;; UN1CA boot: init has no transition for a plain shell script, so under Enforcing an
+;; "exec - root root -- /system/bin/sh" line is refused and the script never runs. This domain
+;; may only copy the swcodec libraries to a tmpfs directory in /dev and bind it over the apex.
+(type un1ca_boot)
+(roletype object_r un1ca_boot)
+(typeattributeset domain (un1ca_boot))
+(typeattributeset coredomain (un1ca_boot))
+(allow init un1ca_boot (process (transition noatsecure rlimitinh siginh)))
+(allow un1ca_boot init (fd (use)))
+(allow un1ca_boot init (process (sigchld)))
+(allow un1ca_boot un1ca_boot (capability (chown fowner fsetid sys_admin)))
+(allow un1ca_boot shell_exec (file (read open getattr map execute entrypoint)))
+(allow un1ca_boot toolbox_exec (file (read open getattr map execute execute_no_trans)))
+(allow un1ca_boot system_file (file (read open getattr map execute execute_no_trans)))
+(allow un1ca_boot system_file (dir (read open getattr search mounton)))
+(allow un1ca_boot system_lib_file (file (read open getattr map execute setattr relabelto)))
+(allow un1ca_boot system_lib_file (dir (read open getattr search setattr relabelto)))
+(allow un1ca_boot device (dir (read open getattr setattr search write create add_name remove_name relabelfrom)))
+(allow un1ca_boot device (file (read open getattr setattr write append create relabelfrom)))
+(allow system_lib_file tmpfs (filesystem (associate)))

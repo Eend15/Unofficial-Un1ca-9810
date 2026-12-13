@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The panel corners are rounded in hardware: stock S9/S9+/Note9 draw no software
+         rounded corners. The donor's 128px/40dp corners showed as thick black borders. -->
+    <dimen name="rounded_corner_radius">0.0px</dimen>
+    <dimen name="rounded_corner_radius_bottom">0.0dp</dimen>
+    <dimen name="rounded_corner_radius_top">0.0dp</dimen>
+</resources>

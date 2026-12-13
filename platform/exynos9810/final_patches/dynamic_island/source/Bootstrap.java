@@ -11,7 +11,9 @@ public final class Bootstrap {
  public static void start(Application app){
   try{
    ClassLoader cl=app.getClassLoader();
-   PathClassLoader payload=new PathClassLoader("/system/app/UnicaDynamicIsland/UnicaDynamicIsland.apk",cl);
+   // ART only accepts the companion's compiled code when the loader matches the one it was compiled
+   // for: the boot class loader alone. With SystemUI's loader as parent it all ran interpreted.
+   PathClassLoader payload=new PathClassLoader("/system/app/UnicaDynamicIsland/UnicaDynamicIsland.apk",Application.class.getClassLoader());
    Class<?> r=Class.forName("dev.android.dynamicisland.nativebridge.NativeRuntime",true,payload);
    dispatch=r.getMethod("invoke",Object.class,Class.class,String.class,Object[].class);
    constructor=r.getMethod("constructed",Object.class,Class.class,String.class,Object[].class);

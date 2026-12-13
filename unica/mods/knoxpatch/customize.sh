@@ -35,6 +35,12 @@ SMALI_PATCH "system" "system/framework/services.jar" \
     "smali/com/android/server/knox/dar/DarManagerService.smali" "return" \
     'checkDeviceIntegrity([Ljava/security/cert/Certificate;)Z' 'true'
 
+# A tripped Knox fuse makes the TEE refuse the SAK attestation, so the check above is
+# never reached and Secure Folder reports "Unauthorized software is installed"
+SMALI_PATCH "system" "system/framework/services.jar" \
+    "smali/com/android/server/knox/dar/DarManagerService.smali" "return" \
+    'isKnoxKeyInstallable()Z' 'true'
+
 # Disable DRK in DarManagerService
 SMALI_PATCH "system" "system/framework/services.jar" \
     "smali/com/android/server/knox/dar/DarManagerService.smali" "return" \

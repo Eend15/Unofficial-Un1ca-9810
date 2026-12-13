@@ -1,0 +1,4 @@
+id=usb_mtp
+name=Exynos9810 USB file transfer at boot
+author=UN1CA Exynos9810
+description=Starts USB in file transfer (MTP) + adb mode instead of charging only.

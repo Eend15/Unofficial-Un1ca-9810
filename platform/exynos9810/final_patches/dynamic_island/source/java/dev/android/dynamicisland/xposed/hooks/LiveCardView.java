@@ -35,8 +35,8 @@ final class LiveCardView extends FrameLayout {
 
     private final String key;
     private final CardRowState owner;
-    private final IslandView renderer;
-    private final RemoteCardContent remote;
+    private IslandView renderer;
+    private RemoteCardContent remote;
     private final Runnable redraw = this::redrawIfVisible;
     private final float slop;
     private final FramePacer framePacer = new FramePacer();
@@ -147,6 +147,12 @@ final class LiveCardView extends FrameLayout {
             owner.fail(new IllegalStateException("live activity gone: " + key));
         } else {
             current = latest;
+        }
+        IslandView fitting = IslandView.forCurrentDensity(renderer);
+        if (fitting != renderer) {
+            renderer = fitting;
+            remote.clear();
+            remote = new RemoteCardContent(this);
         }
         if (current.remoteView != null) {
             desiredHeight = remote.heightFor(current.remoteView, width);

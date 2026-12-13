@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <privapp-permissions package="com.sec.android.service.health">
+        <permission name="com.samsung.permission.SSENSOR"/>
+        <permission name="com.samsung.permission.SSENSOR_HRM_RAW_PPG"/>
+        <permission name="com.sec.android.SAMSUNG_AASASERVICE"/>
+    </privapp-permissions>
+</permissions>

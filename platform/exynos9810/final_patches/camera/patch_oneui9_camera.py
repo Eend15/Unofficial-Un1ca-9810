@@ -2,9 +2,9 @@
 """Adapt One UI 9.0 SamsungCamera.apk (SM-S721B_EUX) for Exynos9810 hardware.
 
 Applies all 17 verified Exynos9810 adaptation patches (idempotent):
-  1. CamDeviceImpl.n0(PreviewCbConfigCollector)V -> skip incompatible preview-cb stream
+  1. (dropped) CamDeviceImpl preview-cb stream stays: Portrait needs its frames
   2. CamDeviceImpl -> guard all 4 NO_PREVIEW_IMAGE_READER checks
-  3. MakerRepeatingModeManager -> route PRIVATE_PREVIEW_SURFACE to PREVIEW_SURFACE
+  3. (dropped) PRIVATE_PREVIEW_SURFACE stays on the preview callback for Portrait
   4. AutoBeautyPhotoMaker -> REPEATING_KEY_QR_CODE_DETECTION returns 0
   5. AutoBeautyPhotoMaker.lambda$onPreviewResult$12 + SaivQRCodeNode -> PixelCopy QR
   6. CommonEngine (n8/e0) -> Front dynamic FOV fallback returns 1000 (0x3e8)
@@ -37,27 +37,9 @@ def replace_method(text: str, signature: str, body: str) -> str:
 
 
 def main(dec: Path) -> None:
-    # 1 & 2. CamDeviceImpl
+    # 2. CamDeviceImpl
     camdev = dec / "smali_classes2/com/samsung/android/camera/core2/device/CamDeviceImpl.smali"
     s = camdev.read_text(encoding="utf-8")
-    if "Exynos9810 camera: skip preview callback ImageReader stream" not in s:
-        m = re.search(
-            r"(?ms)^\.method[^\n]* n0\(Lcom/samsung/android/camera/core2/container/SessionConfig\$PreviewCbConfigCollector;\)V\n.*?^\.end method",
-            s,
-        )
-        assert m, "CamDeviceImpl.n0 not found"
-        n0_stub = """.method public final n0(Lcom/samsung/android/camera/core2/container/SessionConfig$PreviewCbConfigCollector;)V
-    .locals 2
-
-    const-string v0, "UN1CA"
-
-    const-string v1, "Exynos9810 camera: skip preview callback ImageReader stream"
-
-    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-
-    return-void
-.end method"""
-        s = s[:m.start()] + n0_stub + s[m.end():]
     guard_pat = re.compile(
         r'(if-lez \w+, :(cond_\w+)\n'
         r'(?:[ \t]*\.line \d+\n|[ \t]*\n)*'
@@ -77,25 +59,6 @@ def main(dec: Path) -> None:
         s, n_guards = guard_pat.subn(lambda mo: mo.group(1) + f"\n    if-eqz {mo.group(3)}, :{mo.group(2)}\n", s)
         assert n_guards == 4, f"Expected 4 NO_PREVIEW_IMAGE_READER guards, got {n_guards}"
     camdev.write_text(s, encoding="utf-8")
-
-    # 3. MakerRepeatingModeManager
-    mrm = dec / "smali_classes2/com/samsung/android/camera/core2/maker/MakerRepeatingModeManager.smali"
-    ms = mrm.read_text(encoding="utf-8")
-    mrm_pat = re.compile(
-        r'(sget-object v1, Lcom/samsung/android/camera/core2/maker/MakerRepeatingModeManager\$RepeatingMode;->MAIN_PREVIEW_CALLBACK_ONLY:Lcom/samsung/android/camera/core2/maker/MakerRepeatingModeManager\$RepeatingMode;\n'
-        r'(?:[ \t]*\.line \d+\n|[ \t]*\n)*'
-        r'[ \t]*const-string v2, "PRIVATE_PREVIEW_SURFACE"\n'
-        r'(?:[ \t]*\.line \d+\n|[ \t]*\n)*)'
-        r'[ \t]*invoke-direct \{v0, v2, v1\}, Lcom/samsung/android/camera/core2/maker/MakerRepeatingModeManager\$RepeatingKey;-><init>\(Ljava/lang/String;Lcom/samsung/android/camera/core2/maker/MakerRepeatingModeManager\$RepeatingMode;\)V'
-    )
-    ms, _ = mrm_pat.subn(
-        lambda mo: mo.group(1) +
-        "    sget-object v3, Lcom/samsung/android/camera/core2/maker/MakerRepeatingModeManager$RepeatingMode;->PREVIEW_SURFACE:Lcom/samsung/android/camera/core2/maker/MakerRepeatingModeManager$RepeatingMode;\n\n"
-        "    invoke-direct {v0, v2, v3}, Lcom/samsung/android/camera/core2/maker/MakerRepeatingModeManager$RepeatingKey;-><init>(Ljava/lang/String;Lcom/samsung/android/camera/core2/maker/MakerRepeatingModeManager$RepeatingMode;)V",
-        ms,
-        count=1,
-    )
-    mrm.write_text(ms, encoding="utf-8")
 
     # 4 & 5. AutoBeautyPhotoMaker + SaivQRCodeNode
     abpm = dec / "smali_classes2/com/samsung/android/camera/core2/maker/AutoBeautyPhotoMaker.smali"

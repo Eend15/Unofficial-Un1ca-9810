@@ -7,17 +7,32 @@
 
 PKG=com.sec.android.app.shealth
 
-pm path "$PKG" >/dev/null 2>&1 || exit 0
+# The package manager can still be busy right after boot (first boot most of all).
+N=0
+until pm path "$PKG" >/dev/null 2>&1; do
+    N=$((N + 1))
+    [ "$N" -ge 12 ] && exit 0
+    sleep 10
+done
 
 for PERM in \
     android.permission.BODY_SENSORS \
     android.permission.BODY_SENSORS_BACKGROUND \
     android.permission.ACTIVITY_RECOGNITION \
+    android.permission.POST_NOTIFICATIONS \
     android.permission.health.READ_HEART_RATE \
     android.permission.health.WRITE_HEART_RATE \
     android.permission.health.READ_OXYGEN_SATURATION \
     android.permission.health.WRITE_OXYGEN_SATURATION; do
-    pm grant "$PKG" "$PERM" >/dev/null 2>&1
+    for TRY in 1 2 3; do
+        OUT="$(pm grant "$PKG" "$PERM" 2>&1)" && break
+        case "$OUT" in
+            # Samsung Health does not ask for every one of these in each version.
+            *"has not requested"*|*"not a changeable"*|*"Unknown permission"*) break ;;
+        esac
+        sleep 5
+    done
+    log -t unica_health "$PERM: ${OUT:-granted}"
 done
 
 exit 0

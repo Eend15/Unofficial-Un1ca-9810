@@ -9,7 +9,7 @@ final class Metrics {
     /** Gap in dp between a window's content and its bottom edge. */
     private static final float WINDOW_MARGIN_DP = 40.0f;
 
-    private final float density;
+    final float density;
 
     float pillH;
     final float padding;

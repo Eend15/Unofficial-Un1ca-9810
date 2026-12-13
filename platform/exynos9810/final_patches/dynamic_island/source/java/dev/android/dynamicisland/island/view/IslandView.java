@@ -236,6 +236,17 @@ public final class IslandView extends View implements Choreographer.FrameCallbac
         setWillNotDraw(false);
     }
 
+    /**
+     * For the cards in the shade, which keep a view only to draw with: the same one while the display density is
+     * what it was built for, otherwise a new one. All sizes are fixed when the view is made.
+     */
+    public static IslandView forCurrentDensity(IslandView renderer) {
+        Context context = renderer.getContext();
+        if (renderer.metrics.density == context.getResources().getDisplayMetrics().density) return renderer;
+        renderer.clearShadeMaterial();
+        return new IslandView(context, null);
+    }
+
     // ---- wiring used by the helper classes -----------------------------------------------------------------------
 
     BodyFactory bodies() {

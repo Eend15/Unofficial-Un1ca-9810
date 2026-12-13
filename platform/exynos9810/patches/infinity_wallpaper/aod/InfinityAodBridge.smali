@@ -1,7 +1,9 @@
 .class public final Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;
 .super Ljava/lang/Object;
 .implements Landroid/view/ViewTreeObserver$OnPreDrawListener;
+.implements Ljava/lang/Runnable;
 .field private static instance:Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;
+.field private played:Z
 .field private root:Landroid/view/View;
 .field private scrim:Landroid/view/View;
 .field private originalAlpha:F
@@ -27,13 +29,6 @@
     if-eqz p0, :exit
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
     move-result-object v0
-    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
-    move-result-object v1
-    const-string v2, "aod_show_lockscreen_wallpaper"
-    const/4 v3, 0x0
-    invoke-static {v1, v2, v3}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
-    move-result v1
-    if-eqz v1, :exit
     invoke-static {v0}, Landroid/app/WallpaperManager;->getInstance(Landroid/content/Context;)Landroid/app/WallpaperManager;
     move-result-object v1
     const/4 v2, 0x6
@@ -82,19 +77,33 @@
 .end method
 
 .method public static amount(F)V
-    .locals 2
+    .locals 4
     sget-object v0, Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;->instance:Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;
     if-eqz v0, :exit
     const/high16 v1, 0x3f800000
     cmpl-float v1, p0, v1
     if-ltz v1, :restore
+    # The stars play once per AOD session, as a transition: the scrim comes back after
+    # the animation so the AOD itself stays the normal black AOD (no fullscreen AOD).
+    iget-boolean v1, v0, Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;->played:Z
+    if-nez v1, :exit
     const/4 v1, 0x1
+    iput-boolean v1, v0, Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;->played:Z
     iput-boolean v1, v0, Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;->active:Z
     invoke-virtual {v0}, Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;->onPreDraw()Z
+    iget-object v1, v0, Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;->root:Landroid/view/View;
+    const-wide/16 v2, 0xbb8
+    invoke-virtual {v1, v0, v2, v3}, Landroid/view/View;->postDelayed(Ljava/lang/Runnable;J)Z
     goto :exit
     :restore
     invoke-direct {v0}, Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;->restore()V
     :exit
+    return-void
+.end method
+
+.method public run()V
+    .locals 0
+    invoke-direct {p0}, Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;->restore()V
     return-void
 .end method
 

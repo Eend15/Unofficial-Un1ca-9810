@@ -36,7 +36,6 @@ system/priv-app/BixbyVisionFramework3.5
 system/priv-app/HealthService
 system/priv-app/LinkToWindowsService
 system/priv-app/MultiControl
-system/priv-app/SamsungCloudClient
 system/priv-app/StickerFaceARAvatar
 system/priv-app/YourPhone_Stub
 product/overlay/NotesRoleEnabled

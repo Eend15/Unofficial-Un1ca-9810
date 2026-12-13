@@ -58,6 +58,13 @@ while IFS= read -r f; do
             LOG "- Disabling camera cutout protection"
             EVAL "sed -i \"/config_enableDisplayCutoutProtection/d\" \"$APKTOOL_DIR/product/overlay/${f//$SOURCE_PRODUCT_NAME/$TARGET_PRODUCT_NAME}/res/values/bools.xml\""
         fi
+        # Exynos9810 panels are rounded in hardware; the donor's software corners only add
+        # thick black borders (the framework radius is zeroed in the target overlay).
+        if [[ "$TARGET_PLATFORM" == "exynos9810" ]] && \
+                grep -q "config_enableRoundedCorner\">true" "$APKTOOL_DIR/product/overlay/${f//$SOURCE_PRODUCT_NAME/$TARGET_PRODUCT_NAME}/res/values/bools.xml" 2> /dev/null; then
+            LOG "- Disabling software rounded corners"
+            EVAL "sed -i \"s/\\(config_enableRoundedCorner\\\">\\)true/\\1false/\" \"$APKTOOL_DIR/product/overlay/${f//$SOURCE_PRODUCT_NAME/$TARGET_PRODUCT_NAME}/res/values/bools.xml\""
+        fi
     fi
 
     LOG_STEP_OUT

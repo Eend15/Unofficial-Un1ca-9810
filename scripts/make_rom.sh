@@ -38,6 +38,21 @@ BUILD_APKS()
     fi
 }
 
+# ART ignores the boot image profile for every jar that was rebuilt, so it must follow the final jars.
+REMAP_BOOT_PROFILE()
+{
+    local STOCK="$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system"
+    local PROFILE="system/system/etc/boot-image.prof"
+
+    if [ -f "$WORK_DIR/$PROFILE" ]; then
+        LOG_STEP_IN true "Remapping the boot image profile"
+        "$SRC_DIR/scripts/internal/remap_boot_profile.py" --profile "$STOCK/etc/boot-image.prof" \
+            --stock "$STOCK/framework" --rom "$WORK_DIR/system/system/framework" \
+            --output "$WORK_DIR/$PROFILE" || exit 1
+        LOG_STEP_OUT
+    fi
+}
+
 GET_WORK_DIR_HASH()
 {
     if [ "${TARGET_PLATFORM//none/}" ] && [ -d "$SRC_DIR/platform/$TARGET_PLATFORM" ]; then
@@ -180,6 +195,7 @@ if $BUILD_ROM; then
     fi
 
     BUILD_APKS
+    REMAP_BOOT_PROFILE
 
     echo -n "$(GET_WORK_DIR_HASH)" > "$WORK_DIR/.completed"
 fi

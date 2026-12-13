@@ -32,7 +32,7 @@ final class MediaPlayerBinding {
     private static final long IDLE_REDRAW_MS = 250L;
 
     private final WeakReference<Object> panel;
-    private final IslandView renderer;
+    private IslandView renderer;
     private final float slop;
     private final MediaRowBackground background = new MediaRowBackground();
     private final ShadeMaterialAppearance materialAppearance=new ShadeMaterialAppearance();
@@ -70,6 +70,7 @@ final class MediaPlayerBinding {
 
     /** Height in pixels the card needs at {@code width}. */
     int cardHeight(IslandItem item, int width) {
+        renderer = IslandView.forCurrentDensity(renderer);
         return (int) Math.ceil(renderer.shadeCardHeight(item, width));
     }
 
@@ -137,6 +138,7 @@ final class MediaPlayerBinding {
 
     /** Draws the card scaled down to fit the player's height, centred horizontally and vertically. */
     void draw(View player, Canvas canvas, IslandItem item) {
+        renderer = IslandView.forCurrentDensity(renderer);
         framePacer.allow(false, false, System.nanoTime());
         float cardHeight = renderer.shadeCardHeight(item, player.getWidth());
         scale = Math.min(1.0f, player.getHeight() / Math.max(1.0f, cardHeight));

@@ -57,12 +57,12 @@ final class IslandPlacement {
     private static final float FALLBACK_CENTER_Y_LANDSCAPE_DP = 15.0f;
 
     private final Context ctx;
-    private final float density;
+    private float density;
     private final Handler main;
     private final IslandHost host;
     private final IslandWindow.Listener windowListener;
     private final ExitAnimationBridge exit;
-    private final StatusBarIconFader fader;
+    private StatusBarIconFader fader;
     private final AudioLevels audio;
 
     // Null until the status bar exists.
@@ -193,6 +193,25 @@ final class IslandPlacement {
             window = null;
             view = null;
         }
+    }
+
+    /** The display density changed: replaces the window and everything that keeps sizes in pixels. */
+    void rebuildForDensity() {
+        if (disposed) return;
+        density = ctx.getResources().getDisplayMetrics().density;
+        fader.detach();
+        fader = new StatusBarIconFader(density);
+        if (statusBarView != null) fader.attach(statusBarView);
+        neededHeight = 0;
+        centerYPortrait = -1.0f;
+        centerYLandscape = -1.0f;
+        if (window == null) return;
+        window.hideReply();
+        window.setShown(false);
+        window.detach();
+        window = null;
+        view = null;
+        ensureWindow(true);
     }
 
     /** Remove the old root before SystemUI is recreated; late hooks cannot reattach it. */

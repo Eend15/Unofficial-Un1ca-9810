@@ -1,0 +1,4 @@
+id=exynos9810_objectcapture
+name=Exynos9810 object capture engine
+author=UN1CA Exynos9810
+description=Ships the ArcSoft object capture build that has OpenCL kernels for the Mali-G72, so Clip, stickers, the lock screen depth effect and the adaptive clock work.

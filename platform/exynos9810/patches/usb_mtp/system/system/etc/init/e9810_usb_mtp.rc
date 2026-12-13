@@ -1,0 +1,10 @@
+on property:sys.boot_completed=1
+    start e9810_usb_mtp
+
+service e9810_usb_mtp /system/bin/sh /system/bin/e9810_usb_mtp.sh
+    class late_start
+    user shell
+    group shell
+    disabled
+    oneshot
+    seclabel u:r:shell:s0

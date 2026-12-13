@@ -41,7 +41,7 @@ DST="/dev/un1ca_swcodec_lib64"
 [ -d "$SRC" ] || exit 0
 [ -f "/system/lib64/libui.so" ] || exit 0
 mkdir -p "$DST"
-cp -a "$SRC/"* "$DST/" 2>/dev/null
+cp "$SRC/"* "$DST/"
 cp -f /system/lib64/libui.so "$DST/libui.so"
 [ -f /system/lib64/libui_shim.so ] && cp -f /system/lib64/libui_shim.so "$DST/libui_shim.so"
 # Smart View / wireless DeX: the WFD source runs on c2.android.avc.encoder (no HW Codec2 on 9810),
@@ -63,81 +63,74 @@ SET_METADATA "system" "system/bin/un1ca_swcodec_gralloc2.sh" 0 2000 755 "u:objec
 
 cat > "$WORK_DIR/system/system/etc/init/un1ca_swcodec_gralloc2.rc" <<'RC'
 on post-fs-data
-    exec - root root -- /system/bin/sh /system/bin/un1ca_swcodec_gralloc2.sh
+    exec u:r:un1ca_boot:s0 root root -- /system/bin/sh /system/bin/un1ca_swcodec_gralloc2.sh
 RC
 chmod 644 "$WORK_DIR/system/system/etc/init/un1ca_swcodec_gralloc2.rc"
 SET_METADATA "system" "system/etc/init/un1ca_swcodec_gralloc2.rc" 0 0 644 "u:object_r:system_file:s0"
+python3 "$SRC_DIR/platform/exynos9810/tools/add_sepolicy_rules.py" "$WORK_DIR/system/system/system_ext/etc/selinux" \
+    "$MODPATH/sepolicy/boot.cil" || ABORT "Failed to add the boot script SELinux rules"
 
-# 6. Exynos9810 boot-completed I/O, cgroup, scheduler & VM smoothness tuning (previously only in addon.d)
-cat > "$WORK_DIR/system/system/bin/un1ca_exynos9810_perf.sh" <<'SH'
-#!/system/bin/sh
-# UFS 2.1 flash storage tuning (noop scheduler instead of rotational cfq)
-for disk in /sys/block/sd* /sys/block/mmc*; do
-    [ -d "$disk/queue" ] || continue
-    if [ -f "$disk/queue/scheduler" ]; then
-        if grep -q 'noop' "$disk/queue/scheduler" 2>/dev/null; then
-            echo "noop" > "$disk/queue/scheduler" 2>/dev/null
-        elif grep -q 'none' "$disk/queue/scheduler" 2>/dev/null; then
-            echo "none" > "$disk/queue/scheduler" 2>/dev/null
-        fi
-    fi
-    echo 256 > "$disk/queue/read_ahead_kb" 2>/dev/null
-    echo 0 > "$disk/queue/iostats" 2>/dev/null
-    echo 0 > "$disk/queue/add_random" 2>/dev/null
-done
-
-# Prioritize active UI/SystemUI/Launcher over background tasks
-if [ -f /dev/cpuctl/top-app/cpu.shares ]; then
-    echo 10240 > /dev/cpuctl/top-app/cpu.shares 2>/dev/null
-    echo 1024 > /dev/cpuctl/foreground/cpu.shares 2>/dev/null
-    echo 256 > /dev/cpuctl/background/cpu.shares 2>/dev/null
-fi
-
-# schedutil: ramp up within 1 ms of a frame's load, drop after 10 ms (kernel default 5/5 ms).
-# Sticks on the LITTLE cluster; hotplug re-initialises the big cluster's governor.
-for policy in /sys/devices/system/cpu/cpufreq/policy*/schedutil; do
-    echo 1000 > "$policy/up_rate_limit_us" 2>/dev/null
-    echo 10000 > "$policy/down_rate_limit_us" 2>/dev/null
-done
-
-# Android 17 no longer configures schedtune. Restore Android 10's EAS hint: place
-# top-app/foreground wakeups on idle CPUs instead of packing them onto busy ones.
-for group in top-app foreground; do
-    echo 1 > /dev/stune/$group/schedtune.prefer_idle 2>/dev/null
-done
-
-# Keep SystemUI, One UI Home and Samsung Keyboard compiled with "speed" against the
-# current boot image. No-op when already compiled; recompiles after a framework change.
-(
-    for pkg in com.android.systemui com.sec.android.app.launcher com.samsung.android.honeyboard; do
-        cmd package compile -m speed "$pkg" >/dev/null 2>&1
-    done
-) &
-
-# ZRAM-friendly VM tuning
-echo 100 > /proc/sys/vm/swappiness 2>/dev/null
-echo 15 > /proc/sys/vm/dirty_ratio 2>/dev/null
-echo 5 > /proc/sys/vm/dirty_background_ratio 2>/dev/null
-echo 80 > /proc/sys/vm/vfs_cache_pressure 2>/dev/null
-echo 10 > /proc/sys/vm/stat_interval 2>/dev/null
-echo 0 > /proc/sys/vm/page-cluster 2>/dev/null
-
-# Sync default_device_name with target brand name (fixes dirty-flash SM-S721B / Galaxy S24 FE)
-BRAND="$(sed -n 's/.*<SEC_FLOATING_FEATURE_SETTINGS_CONFIG_BRAND_NAME>\([^<]*\)<.*/\1/p' /system/etc/floating_feature.xml | head -n 1)"
-CUR_DEF="$(settings get global default_device_name 2>/dev/null)"
-if [ -n "$BRAND" ] && { [ -z "$CUR_DEF" ] || [ "$CUR_DEF" = "null" ] || [ "$CUR_DEF" = "SM-S721B" ] || [ "$CUR_DEF" = "Galaxy S24 FE" ]; }; then
-    settings put global default_device_name "$BRAND" 2>/dev/null
-fi
-SH
-chmod 755 "$WORK_DIR/system/system/bin/un1ca_exynos9810_perf.sh"
-SET_METADATA "system" "system/bin/un1ca_exynos9810_perf.sh" 0 2000 755 "u:object_r:system_file:s0"
-
+# 6. Exynos9810 boot-completed I/O, cgroup and scheduler tuning. Plain init writes: init may write
+#    these nodes under Enforcing, a root shell script may not even start. The schedutil rate limits
+#    are in the kernel's device tree, which re-applies them on every frequency change.
 cat > "$WORK_DIR/system/system/etc/init/un1ca_exynos9810_perf.rc" <<'RC'
 on property:sys.boot_completed=1
-    exec - root root -- /system/bin/sh /system/bin/un1ca_exynos9810_perf.sh
+    # UFS storage: no rotational queueing
+    write /sys/block/sda/queue/scheduler noop
+    write /sys/block/sda/queue/iostats 0
+    write /sys/block/sda/queue/add_random 0
+    # Reading ahead in zram only costs CPU time
+    write /proc/sys/vm/page-cluster 0
+    # The app on screen goes before background work
+    write /dev/cpuctl/top-app/cpu.shares 10240
+    write /dev/cpuctl/foreground/cpu.shares 1024
+    write /dev/cpuctl/background/cpu.shares 256
+    # Android 17 no longer configures schedtune. Restore Android 10's EAS hint: wake
+    # foreground tasks on idle CPUs instead of packing them onto busy ones.
+    write /dev/stune/top-app/schedtune.prefer_idle 1
+    write /dev/stune/foreground/schedtune.prefer_idle 1
+    start un1ca_perf_apps
+
+service un1ca_perf_apps /system/bin/sh /system/bin/un1ca_perf_apps.sh
+    user shell
+    group shell
+    disabled
+    oneshot
+    seclabel u:r:shell:s0
 RC
 chmod 644 "$WORK_DIR/system/system/etc/init/un1ca_exynos9810_perf.rc"
 SET_METADATA "system" "system/etc/init/un1ca_exynos9810_perf.rc" 0 0 644 "u:object_r:system_file:s0"
+
+cat > "$WORK_DIR/system/system/bin/un1ca_perf_apps.sh" <<'SH'
+#!/system/bin/sh
+# Sync default_device_name with target brand name (fixes dirty-flash SM-S721B / Galaxy S24 FE)
+BRAND="$(sed -n 's/.*<SEC_FLOATING_FEATURE_SETTINGS_CONFIG_BRAND_NAME>\([^<]*\)<.*/\1/p' /system/etc/floating_feature.xml | head -n 1)"
+case "$(settings get global default_device_name 2>/dev/null)" in
+    ""|null|SM-S721B|"Galaxy S24 FE") [ -n "$BRAND" ] && settings put global default_device_name "$BRAND" ;;
+esac
+
+# Keep the code that draws SystemUI, One UI Home and the keyboard fully compiled. The island runs
+# inside SystemUI. No-op when already compiled; recompiles after a framework change.
+for PKG in com.android.systemui io.mesalabs.unica.dynamicisland com.sec.android.app.launcher \
+        com.samsung.android.honeyboard; do
+    cmd package compile -m speed "$PKG" >/dev/null 2>&1
+done
+
+# The ROM ships without precompiled apps, so a new install runs all of them uncompiled until ART's
+# nightly job. Once per build, compile the daily apps right away, limited to the hot code in the
+# profiles that come with them. This takes well under a minute and little storage.
+BUILD="$(getprop ro.unica.timestamp)"
+if [ "$(settings get global unica_compiled_build 2>/dev/null)" != "$BUILD" ]; then
+    for PKG in com.samsung.android.dialer com.samsung.android.app.contacts com.samsung.android.incallui \
+            com.sec.android.gallery3d com.sec.android.app.myfiles com.sec.android.app.camera \
+            com.android.settings com.google.android.webview com.android.vending com.google.android.gms; do
+        cmd package compile -m speed-profile "$PKG" >/dev/null 2>&1
+    done
+    settings put global unica_compiled_build "$BUILD"
+fi
+SH
+chmod 755 "$WORK_DIR/system/system/bin/un1ca_perf_apps.sh"
+SET_METADATA "system" "system/bin/un1ca_perf_apps.sh" 0 2000 755 "u:object_r:system_file:s0"
 
 # 7. Samsung Health heart rate / SpO2 with the MAX86915 sensor
 # Samsung Health only measures through Samsung's HealthService, which the S24 FE does not ship.
@@ -146,10 +139,32 @@ SET_METADATA "system" "system/etc/init/un1ca_exynos9810_perf.rc" 0 0 644 "u:obje
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/priv-app/HealthService" 0 0 755 "u:object_r:system_file:s0"
 for REL in \
     "etc/permissions/android.hardware.sensor.heartrate.xml" \
-    "etc/permissions/privapp-permissions-com.sec.android.app.shealth.xml" \
-    "etc/permissions/privapp-permissions-com.sec.android.service.health.xml"; do
+    "etc/permissions/privapp-permissions-com.sec.android.app.shealth.xml"; do
     ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/$REL" 0 0 644 "u:object_r:system_file:s0"
 done
+# The stock APK also carries a 32-bit library. This ROM has no 32-bit apps, so the package manager
+# refused to install it. Hide that entry under a name of the same length (a rebuilt APK would lose
+# Samsung's signature and with it the sensor permissions); the 64-bit library sits next to the APK.
+python3 - "$WORK_DIR/system/system/priv-app/HealthService" <<'PY' || ABORT "HealthService patch failed"
+from pathlib import Path
+import sys
+
+app = Path(sys.argv[1])
+if not (app / "lib/arm64/libPlatformStrings.so").is_file():
+    sys.exit("HealthService has no 64-bit library")
+apk = app / "HealthService.apk"
+data = apk.read_bytes()
+if data.count(b"lib/armeabi/") != 2:
+    sys.exit("unexpected HealthService.apk")
+apk.write_bytes(data.replace(b"lib/armeabi/", b"xib/armeabi/"))
+PY
+# Android 17 only scans system apps on an allowed-system-preload list and refuses to boot
+# a privileged app that asks for a permission missing from its allowlist.
+install -D -m 644 "$MODPATH/health/un1ca_health.xml" "$WORK_DIR/system/system/etc/sysconfig/un1ca_health.xml"
+SET_METADATA "system" "system/etc/sysconfig/un1ca_health.xml" 0 0 644 "u:object_r:system_file:s0"
+REL="etc/permissions/privapp-permissions-com.sec.android.service.health.xml"
+install -D -m 644 "$MODPATH/health/$(basename "$REL")" "$WORK_DIR/system/system/$REL"
+SET_METADATA "system" "system/$REL" 0 0 644 "u:object_r:system_file:s0"
 COMMON_BLOBS="$SRC_DIR/platform/exynos9810/blobs/device/common/system"
 for REL in \
     "etc/permissions/com.samsung.permission.HRM_EXT.xml" \

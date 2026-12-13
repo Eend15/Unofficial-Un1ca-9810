@@ -83,10 +83,11 @@ public final class IslandController implements IslandHost, IslandWindow.Listener
     private Map<String, String> lastItems = new LinkedHashMap<>();
 
     // Every size is fixed in pixels from the density the island was built with. Samsung's screen
-    // resolution switch (HD+/FHD+/WQHD+) and display zoom change the density without restarting
-    // SystemUI, which would leave the island drawn at the old scale (smaller on WQHD+).
-    private final int builtDensityDpi;
-    private boolean densityRestartPending;
+    // resolution switch (HD+/FHD+/WQHD+) and display zoom change the density while SystemUI keeps
+    // running, so the window is built again then; otherwise the island stays at the old scale.
+    private static final long DENSITY_SETTLE_MS = 300L;
+    private int builtDensityDpi;
+    private boolean densityRebuildPending;
 
     private IslandController(Context ctx, ClassLoader classLoader) {
         this.ctx = ctx;
@@ -621,15 +622,13 @@ public final class IslandController implements IslandHost, IslandWindow.Listener
 
     @Override
     public void onWindowConfigurationChanged() {
-        IslandWindow window = placement.window();
-        int dpi = (window != null ? window.view.getResources() : ctx.getResources())
-                .getConfiguration().densityDpi;
-        if (dpi != builtDensityDpi && dpi > 0 && !densityRestartPending) {
-            // Rebuild SystemUI once (as the settings toggle does) so every size, text and paint
-            // is made again for the new resolution; wait for the switch to settle first.
-            densityRestartPending = true;
-            XLog.i("display density " + builtDensityDpi + " -> " + dpi + ", recreating SystemUI");
-            main.postDelayed(() -> android.os.Process.killProcess(android.os.Process.myPid()), 1500);
+        if (densityRebuildPending) return;
+        int dpi = currentDensityDpi();
+        if (dpi != builtDensityDpi && dpi > 0) {
+            // a switch reports several configurations in a row: wait for it to settle
+            densityRebuildPending = true;
+            XLog.i("display density " + builtDensityDpi + " -> " + dpi + ", rebuilding the island window");
+            main.postDelayed(this::rebuildForDensity, DENSITY_SETTLE_MS);
             return;
         }
         main.post(placement::updateGeometry);
@@ -637,6 +636,26 @@ public final class IslandController implements IslandHost, IslandWindow.Listener
         main.post(() -> {
             if (ModuleSettings.accentSystem() && ModuleSettings.refreshSystemAccent(ctx)) requestRefresh();
         });
+    }
+
+    private int currentDensityDpi() {
+        IslandWindow window = placement.window();
+        return (window != null ? window.view.getResources() : ctx.getResources()).getConfiguration().densityDpi;
+    }
+
+    /** Makes the window, its view and every size in them again for the current density. */
+    private void rebuildForDensity() {
+        densityRebuildPending = false;
+        if (disabled) return;
+        recordingInput.setTarget(null);
+        placement.rebuildForDensity();
+        builtDensityDpi = currentDensityDpi();
+        IslandView view = placement.view();
+        Float shade = dev.android.dynamicisland.xposed.hooks.SystemUiHooks.shadeFraction();
+        if (view != null && shade != null) view.setShadeFraction(shade);
+        ShadeMediaPlayer.refreshVisiblePlayers();
+        dev.android.dynamicisland.xposed.hooks.ShadeLiveCards.refreshVisibleCards(true);
+        requestRefresh();
     }
 
     @Override
