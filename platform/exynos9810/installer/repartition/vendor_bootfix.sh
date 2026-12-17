@@ -2,7 +2,14 @@
 set -u
 umask 022
 
-BY_NAME=/dev/block/platform/11120000.ufs/by-name
+BY_NAME="${E9810_BY_NAME:-/dev/block/platform/11120000.ufs/by-name}"
+SELF_DIR="$(dirname "$0")"
+if [ -f "$SELF_DIR/installer_ui.sh" ]; then
+    # shellcheck source=/dev/null
+    . "$SELF_DIR/installer_ui.sh"
+else
+    ui_print() { echo "$1"; }
+fi
 VENDOR_MNT=/tmp/mnt_vendor_bootfix
 SYSTEM_MNT=/tmp/mnt_system_bootfix
 SYSTEM_TEMP_MOUNTED=false
@@ -12,6 +19,40 @@ EFS_TEMP_MOUNTED=false
 log()
 {
     echo "E9810 vendorfix: $*"
+}
+
+# Shown on the recovery screen, not only in the log.
+warn()
+{
+    ui_print "E9810 vendorfix: $*"
+}
+
+# Unmount every place a block device is mounted. Recovery (or a flash started from
+# its UI) can keep VENDOR or SYSTEM mounted read-only, and then a second read-write
+# mount of the same filesystem fails.
+unmount_block()
+{
+    _dev="$(readlink -f "$1" 2>/dev/null)"
+    [ -n "$_dev" ] || return 0
+    awk '{ print $1, $2 }' /proc/mounts 2>/dev/null | while read -r _src _mp; do
+        if [ "$(readlink -f "$_src" 2>/dev/null)" = "$_dev" ]; then
+            umount "$_mp" 2>/dev/null || umount -l "$_mp" 2>/dev/null || true
+        fi
+    done
+}
+
+# Mount read-write; keep the error text so a failure says why.
+mount_rw()
+{
+    _err=/tmp/e9810_mount_$$.log
+    unmount_block "$1"
+    mkdir -p "$2"
+    mount -t ext4 -o rw "$1" "$2" 2>"$_err" || mount -o rw "$1" "$2" 2>>"$_err" || {
+        log "mount $1: $(tr '\n' ' ' < "$_err")"
+        rm -f "$_err"
+        return 1
+    }
+    rm -f "$_err"
 }
 
 run_quiet()
@@ -69,9 +110,7 @@ find_system_prop()
         }
     done
 
-    mkdir -p "$SYSTEM_MNT"
-    if mount -t ext4 -o rw "$BY_NAME/SYSTEM" "$SYSTEM_MNT" 2>/dev/null || \
-        mount -o rw "$BY_NAME/SYSTEM" "$SYSTEM_MNT" 2>/dev/null; then
+    if mount_rw "$BY_NAME/SYSTEM" "$SYSTEM_MNT"; then
         SYSTEM_TEMP_MOUNTED=true
         for _system_prop in \
             "$SYSTEM_MNT/system/build.prop" \
@@ -97,9 +136,10 @@ if mount -t erofs -o ro "$BY_NAME/VENDOR" "$VENDOR_MNT" 2>/dev/null; then
     exit 0
 fi
 
-if ! mount -t ext4 -o rw "$BY_NAME/VENDOR" "$VENDOR_MNT"; then
-    if ! mount -o rw "$BY_NAME/VENDOR" "$VENDOR_MNT"; then
-        log "cannot mount vendor rw"
+if ! mount_rw "$BY_NAME/VENDOR" "$VENDOR_MNT"; then
+    sleep 2
+    if ! mount_rw "$BY_NAME/VENDOR" "$VENDOR_MNT"; then
+        warn "cannot mount vendor read-write (see recovery log)"
         exit 1
     fi
 fi
@@ -143,6 +183,8 @@ if [ -f "$VENDOR_MNT/build.prop" ]; then
     sed -i '/^ro.security.keystore.keytype=/d' "$VENDOR_MNT/build.prop"
     sed -i '/^ro.hardware.keystore=/d' "$VENDOR_MNT/build.prop"
     sed -i '/^ro.hardware.keystore_desede=/d' "$VENDOR_MNT/build.prop"
+    sed -i '/^# Exynos9810 Android 16 keystore compat$/d' "$VENDOR_MNT/build.prop"
+    sed -i -e :a -e '/^\n*$/{$d;N;ba' -e '}' "$VENDOR_MNT/build.prop"
     {
         echo ''
         echo '# Exynos9810 Android 16 keystore compat'
@@ -162,11 +204,30 @@ get_prop()
 
 DEVICE_MODEL="$(get_prop ro.boot.em.model)"
 [ -n "$DEVICE_MODEL" ] || DEVICE_MODEL="$(get_prop ro.product.model)"
-FACTORY_PROP=/efs/imei/factory.prop
+FACTORY_PROP=
+
+# EFS keeps the SIM topology in factory.prop at its root. Vendor init copies it to
+# imei/factory.prop on every boot, and that copy can be left empty by a reboot at
+# the wrong moment: only take a file that really holds the SIM keys.
+has_sim_keys()
+{
+    [ -s "$1" ] && grep -qE '^(ro\.multisim\.simslotcount|persist\.radio\.multisim\.config)=' "$1" 2>/dev/null
+}
+
+find_factory_prop()
+{
+    for _efs_prop in "$@"; do
+        if has_sim_keys "$_efs_prop"; then
+            FACTORY_PROP="$_efs_prop"
+            return 0
+        fi
+    done
+    return 1
+}
 
 mount_efs_factory_prop()
 {
-    [ -f "$FACTORY_PROP" ] && return 0
+    find_factory_prop /efs/factory.prop /mnt/vendor/efs/factory.prop /efs/imei/factory.prop && return 0
 
     mkdir -p "$EFS_MNT"
     for _efs_block in \
@@ -177,14 +238,7 @@ mount_efs_factory_prop()
         if mount -t ext4 -o ro "$_efs_block" "$EFS_MNT" 2>/dev/null || \
             mount -o ro "$_efs_block" "$EFS_MNT" 2>/dev/null; then
             EFS_TEMP_MOUNTED=true
-            for _efs_prop in \
-                "$EFS_MNT/imei/factory.prop" \
-                "$EFS_MNT/factory.prop"; do
-                if [ -f "$_efs_prop" ]; then
-                    FACTORY_PROP="$_efs_prop"
-                    return 0
-                fi
-            done
+            find_factory_prop "$EFS_MNT/factory.prop" "$EFS_MNT/imei/factory.prop" && return 0
             run_quiet umount "$EFS_MNT" || true
             EFS_TEMP_MOUNTED=false
         fi
@@ -206,30 +260,35 @@ case "$MULTISIM_CONFIG:$SIM_SLOTS" in
             SM-G960N*|SM-G965N*|SM-N960N*)
                 SIM_SLOTS=1; MULTISIM_CONFIG=ss; SIM_SOURCE=korean_model ;;
             *)
-                log "cannot safely determine SIM topology from EFS: $DEVICE_MODEL"
-                exit 1 ;;
+                SIM_SOURCE= ;;
         esac
         ;;
 esac
-log "radio topology: model=$DEVICE_MODEL slots=$SIM_SLOTS mode=$MULTISIM_CONFIG source=$SIM_SOURCE"
 
+# The ROM is already written at this point: a missing SIM setting must not abort the
+# install (that leaves the phone without its kernel), it only keeps the ROM defaults.
 VENDOR_PROP="$VENDOR_MNT/build.prop"
-set_prop_file "$VENDOR_PROP" ro.multisim.simslotcount "$SIM_SLOTS" || exit 1
-set_prop_file "$VENDOR_PROP" ro.vendor.multisim.simslotcount "$SIM_SLOTS" || exit 1
-set_prop_file "$VENDOR_PROP" persist.radio.multisim.config "$MULTISIM_CONFIG" || exit 1
-set_prop_file "$VENDOR_PROP" ro.telephony.sim_slots.count "$SIM_SLOTS" || exit 1
-set_prop_file "$VENDOR_PROP" ro.config.show4gforlte true || exit 1
-
 SYSTEM_PROP=
-find_system_prop || true
-if [ -z "$SYSTEM_PROP" ]; then
-    log "cannot locate system build.prop"
-    exit 1
+if [ -n "$SIM_SOURCE" ]; then
+    log "radio topology: model=$DEVICE_MODEL slots=$SIM_SLOTS mode=$MULTISIM_CONFIG source=$SIM_SOURCE"
+    for _key in ro.multisim.simslotcount ro.vendor.multisim.simslotcount ro.telephony.sim_slots.count; do
+        set_prop_file "$VENDOR_PROP" "$_key" "$SIM_SLOTS" || warn "cannot set $_key in vendor"
+    done
+    set_prop_file "$VENDOR_PROP" persist.radio.multisim.config "$MULTISIM_CONFIG" || warn "cannot set the SIM mode in vendor"
+    set_prop_file "$VENDOR_PROP" ro.config.show4gforlte true || true
+
+    find_system_prop || true
+    if [ -n "$SYSTEM_PROP" ]; then
+        set_prop_file "$SYSTEM_PROP" ro.telephony.sim_slots.count "$SIM_SLOTS" || warn "cannot set the SIM count in system"
+        set_prop_file "$SYSTEM_PROP" ro.multisim.simslotcount "$SIM_SLOTS" || true
+        set_prop_file "$SYSTEM_PROP" persist.radio.multisim.config "$MULTISIM_CONFIG" || true
+        set_prop_file "$SYSTEM_PROP" ro.config.show4gforlte true || true
+    else
+        warn "system build.prop not found; SIM settings only set in vendor"
+    fi
+else
+    warn "cannot read the SIM count from EFS ($DEVICE_MODEL); ROM defaults kept"
 fi
-set_prop_file "$SYSTEM_PROP" ro.telephony.sim_slots.count "$SIM_SLOTS" || exit 1
-set_prop_file "$SYSTEM_PROP" ro.multisim.simslotcount "$SIM_SLOTS" || exit 1
-set_prop_file "$SYSTEM_PROP" persist.radio.multisim.config "$MULTISIM_CONFIG" || exit 1
-set_prop_file "$SYSTEM_PROP" ro.config.show4gforlte true || exit 1
 
 CHCON=
 for candidate in /system/bin/chcon /sbin/chcon /vendor/bin/chcon; do
@@ -245,16 +304,16 @@ if [ -f "$VENDOR_MNT/etc/init/init.samsungexynos9810.rc" ]; then
 fi
 
 PANEL_WAKE_RC="$VENDOR_MNT/etc/init/exynos9810-panel-wake.rc"
-cat > "$PANEL_WAKE_RC" <<'EOF'
-on property:sys.boot_completed=1
-    write /sys/class/lcd/panel/alpm 0
-
-on property:debug.tracing.screen_state=2
-    write /sys/class/lcd/panel/alpm 0
-EOF
+# printf, not a heredoc: recovery's sh cannot always create the temporary file a heredoc needs.
+printf '%s\n' \
+    'on property:sys.boot_completed=1' \
+    '    write /sys/class/lcd/panel/alpm 0' \
+    '' \
+    'on property:debug.tracing.screen_state=2' \
+    '    write /sys/class/lcd/panel/alpm 0' > "$PANEL_WAKE_RC" || warn "cannot write $PANEL_WAKE_RC"
 
 fix_path "$VENDOR_MNT/build.prop" 0644 u:object_r:vendor_file:s0
-fix_path "$SYSTEM_PROP" 0644 u:object_r:system_file:s0
+[ -n "$SYSTEM_PROP" ] && fix_path "$SYSTEM_PROP" 0644 u:object_r:system_file:s0
 fix_path "$RC3" 0644 u:object_r:vendor_configs_file:s0
 fix_path "$VENDOR_MNT/etc/init/hw" 0755 u:object_r:vendor_configs_file:s0
 fix_path "$VENDOR_MNT/etc/init/hw/init.samsungexynos9810.rc" 0644 u:object_r:vendor_configs_file:s0

@@ -65,6 +65,15 @@ while IFS= read -r f; do
             LOG "- Disabling software rounded corners"
             EVAL "sed -i \"s/\\(config_enableRoundedCorner\\\">\\)true/\\1false/\" \"$APKTOOL_DIR/product/overlay/${f//$SOURCE_PRODUCT_NAME/$TARGET_PRODUCT_NAME}/res/values/bools.xml\""
         fi
+        # The donor's 128px corner drawables are drawn over the screen corners even with
+        # config_enableRoundedCorner off (Note9 showed thick black corners); use SystemUI's own.
+        if [[ "$TARGET_PLATFORM" == "exynos9810" ]]; then
+            for d in "$APKTOOL_DIR/product/overlay/${f//$SOURCE_PRODUCT_NAME/$TARGET_PRODUCT_NAME}/res/drawable"*/rounded*.xml; do
+                [ -f "$d" ] || continue
+                LOG "- Removing software rounded corner drawable $(basename "$d")"
+                EVAL "rm -f \"$d\""
+            done
+        fi
     fi
 
     LOG_STEP_OUT

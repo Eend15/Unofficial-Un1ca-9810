@@ -1,5 +1,7 @@
 APPLY_PATCH "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" \
     "$MODPATH/TouchWizHome_2017.apk/0001-Run-catch-operation-when-gesture-scope-is-cancelled.patch"
+APPLY_PATCH "system" "system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk" \
+    "$MODPATH/TouchWizHome_2017.apk/0002-Ignore-end-of-a-replaced-launch-animator-set.patch"
 
 # Set default homescreen layout (4x6: Weather 2x2, Store/Play Store/Gallery/Google folder, Phone/Messages/Camera dock)
 _WS_SRC="$MODPATH/TouchWizHome_2017.apk/res/xml/default_workspace.xml"

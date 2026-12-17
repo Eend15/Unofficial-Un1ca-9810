@@ -1,4 +1,4 @@
 id=exynos9810_play_autoinstall_block
 name=Exynos9810 Play auto-install block
 author=UN1CA Exynos9810
-description=Ships an empty android.autoinstalls.config.samsung at the highest version code, so Play Store cannot pull the OEM list and install Microsoft, LinkedIn, Spotify and Google extras after Wi-Fi is connected in setup.
+description=Ships an empty android.autoinstalls.config.samsung at the highest version code and skips the Play "additional apps" step of the setup wizard, so Play Store does not install Microsoft, LinkedIn, Spotify, Drive, Photos, YouTube Music or Google TV after Wi-Fi is connected.

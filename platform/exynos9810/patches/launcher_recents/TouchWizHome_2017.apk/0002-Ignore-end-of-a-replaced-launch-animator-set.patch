@@ -1,0 +1,101 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Eend15 <Eend15@users.noreply.github.com>
+Subject: [PATCH] Ignore the end of a replaced launch animator set
+
+When an app is opened and the user swipes home again before its launch
+animation ends, the close spring takes over the player with new input
+data. The old launch set kept running and its end still ran the player
+end logic: it reset the player and removed every listener from the
+running close set. The close animation then never reported its end, the
+recents transition was never finished and every later app launch merged
+into it, so the screen froze on a half-open app window until home was
+pressed. Only run the end logic for the animator set the player
+currently uses.
+
+---
+diff --git a/smali_classes3/com/honeyspace/transition/anim/floating/PlayerImpl.smali b/smali_classes3/com/honeyspace/transition/anim/floating/PlayerImpl.smali
+--- a/smali_classes3/com/honeyspace/transition/anim/floating/PlayerImpl.smali
++++ b/smali_classes3/com/honeyspace/transition/anim/floating/PlayerImpl.smali
+@@ -11962,3 +11962,26 @@
+     :cond_7
+     return-void
+ .end method
++
++.method public static final isStaleAnimSet(Lcom/honeyspace/transition/anim/floating/PlayerImpl;Landroid/animation/AnimatorSet;)Z
++    .locals 1
++
++    iget-object v0, p0, Lcom/honeyspace/transition/anim/floating/PlayerImpl;->inputData:Lcom/honeyspace/transition/anim/floating/entity/FloatingInputData;
++
++    if-eqz v0, :cond_current
++
++    invoke-virtual {v0}, Lcom/honeyspace/transition/anim/floating/entity/FloatingInputData;->getAnimatorSet()Landroid/animation/AnimatorSet;
++
++    move-result-object v0
++
++    if-eq v0, p1, :cond_current
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_current
++    const/4 v0, 0x0
++
++    return v0
++.end method
+diff --git a/smali_classes3/com/honeyspace/transition/anim/floating/PlayerImpl$start$lambda$0$$inlined$doOnEnd$1.smali b/smali_classes3/com/honeyspace/transition/anim/floating/PlayerImpl$start$lambda$0$$inlined$doOnEnd$1.smali
+--- a/smali_classes3/com/honeyspace/transition/anim/floating/PlayerImpl$start$lambda$0$$inlined$doOnEnd$1.smali
++++ b/smali_classes3/com/honeyspace/transition/anim/floating/PlayerImpl$start$lambda$0$$inlined$doOnEnd$1.smali
+@@ -109,6 +109,24 @@
+ 
+     invoke-static {p1, v1}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+ 
++    iget-object v1, p0, Lcom/honeyspace/transition/anim/floating/PlayerImpl$start$lambda$0$$inlined$doOnEnd$1;->this$0:Lcom/honeyspace/transition/anim/floating/PlayerImpl;
++
++    iget-object v2, p0, Lcom/honeyspace/transition/anim/floating/PlayerImpl$start$lambda$0$$inlined$doOnEnd$1;->$this_apply$inlined:Landroid/animation/AnimatorSet;
++
++    invoke-static {v1, v2}, Lcom/honeyspace/transition/anim/floating/PlayerImpl;->isStaleAnimSet(Lcom/honeyspace/transition/anim/floating/PlayerImpl;Landroid/animation/AnimatorSet;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_set_current
++
++    const-string v2, "replaced animator set ended, keep current animation"
++
++    invoke-static {v1, v2}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
++
++    return-void
++
++    :cond_set_current
++
+     iget-object p1, p0, Lcom/honeyspace/transition/anim/floating/PlayerImpl$start$lambda$0$$inlined$doOnEnd$1;->this$0:Lcom/honeyspace/transition/anim/floating/PlayerImpl;
+ 
+     invoke-static {p1}, Lcom/honeyspace/transition/anim/floating/PlayerImpl;->access$isSkipLaunchDoOnEnd$p(Lcom/honeyspace/transition/anim/floating/PlayerImpl;)Z
+diff --git a/smali_classes3/com/honeyspace/transition/anim/floating/PlayerImpl$delayLaunchEnd$lambda$0$$inlined$doOnEnd$1.smali b/smali_classes3/com/honeyspace/transition/anim/floating/PlayerImpl$delayLaunchEnd$lambda$0$$inlined$doOnEnd$1.smali
+--- a/smali_classes3/com/honeyspace/transition/anim/floating/PlayerImpl$delayLaunchEnd$lambda$0$$inlined$doOnEnd$1.smali
++++ b/smali_classes3/com/honeyspace/transition/anim/floating/PlayerImpl$delayLaunchEnd$lambda$0$$inlined$doOnEnd$1.smali
+@@ -109,6 +109,24 @@
+ 
+     invoke-static {p1, v0}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
+ 
++    iget-object v1, p0, Lcom/honeyspace/transition/anim/floating/PlayerImpl$delayLaunchEnd$lambda$0$$inlined$doOnEnd$1;->this$0:Lcom/honeyspace/transition/anim/floating/PlayerImpl;
++
++    iget-object v2, p0, Lcom/honeyspace/transition/anim/floating/PlayerImpl$delayLaunchEnd$lambda$0$$inlined$doOnEnd$1;->$this_apply$inlined:Landroid/animation/AnimatorSet;
++
++    invoke-static {v1, v2}, Lcom/honeyspace/transition/anim/floating/PlayerImpl;->isStaleAnimSet(Lcom/honeyspace/transition/anim/floating/PlayerImpl;Landroid/animation/AnimatorSet;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_set_current
++
++    const-string v2, "replaced animator set ended, keep current animation"
++
++    invoke-static {v1, v2}, Lcom/honeyspace/common/log/LogTagBuildersKt;->info(Lcom/honeyspace/common/log/LogTag;Ljava/lang/String;)V
++
++    return-void
++
++    :cond_set_current
++
+     iget-object p1, p0, Lcom/honeyspace/transition/anim/floating/PlayerImpl$delayLaunchEnd$lambda$0$$inlined$doOnEnd$1;->this$0:Lcom/honeyspace/transition/anim/floating/PlayerImpl;
+ 
+     invoke-static {p1}, Lcom/honeyspace/transition/anim/floating/PlayerImpl;->access$consumeAnimSetEndRunnable(Lcom/honeyspace/transition/anim/floating/PlayerImpl;)V
