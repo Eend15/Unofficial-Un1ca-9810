@@ -24,14 +24,14 @@ cp -a "$E9810_DIR/installer/ramdisk.img" "$E9810_OUT/ramdisk.img"
 # EXYNOS9810_KERNEL_VARIANT (platform config): Permissive-KernelSU (bring-up) or Enforcing-KernelSU.
 : "${EXYNOS9810_KERNEL_VARIANT:=$(. "$E9810_DIR/config.sh" > /dev/null 2>&1; echo "$EXYNOS9810_KERNEL_VARIANT")}"
 case "$EXYNOS9810_KERNEL_VARIANT:$TARGET_OS_FILE_SYSTEM_TYPE" in
-    Enforcing-KernelSU:erofs) KERNEL_SHA256="c057a2314952947e475a01f25dfe16e2455c5ec86f1cf63aaaf6663ad8fd83bf" ;;
-    Enforcing-KernelSU:ext4) KERNEL_SHA256="9c4af1ee043c8b5d4a4cd06615f21141ee00fe2795d5c6d86f3225810c79cef5" ;;
-    Permissive-KernelSU:erofs) KERNEL_SHA256="6e4cb5d0263d3410d8f7d8c368d954dcaf90ba4970dfe32b8b78dbeffc7619dc" ;;
-    Permissive-KernelSU:ext4) KERNEL_SHA256="1cb70dc7b4e716ae04f6e49bd6d1b6a2bcec0a86bfcc6e25a83ae480caad5839" ;;
+    Enforcing-KernelSU:erofs) KERNEL_SHA256="f9c45abba008999c619dd42a6181af16fcd998c51d901b4dca942595fd668ae5" ;;
+    Enforcing-KernelSU:ext4) KERNEL_SHA256="4f1e70d88f3da97d3949718f6d0931e11c76b2b15809efa0890a05e6f139903d" ;;
+    Permissive-KernelSU:erofs) KERNEL_SHA256="612075f97a3c7a856ad6cf2b79e9c79cb4b5cf5569d8cd5cae58fcb820d9cb3b" ;;
+    Permissive-KernelSU:ext4) KERNEL_SHA256="90e36eadba28601a40ef028dacb397d2adaadccb5cb669d3d2587d6e52436e0a" ;;
     *) LOGE "Unsupported kernel variant/filesystem: $EXYNOS9810_KERNEL_VARIANT/$TARGET_OS_FILE_SYSTEM_TYPE"; exit 1 ;;
 esac
 KERNEL_NAME="$EXYNOS9810_KERNEL_VARIANT-$TARGET_OS_FILE_SYSTEM_TYPE"
-KERNEL_ZIP="${EXYNOS9810_KERNEL_ZIP:-$E9810_DIR/prebuilt/DS-ACK-V1.14-13.12.2026-$KERNEL_NAME-dtb.zip}"
+KERNEL_ZIP="${EXYNOS9810_KERNEL_ZIP:-$E9810_DIR/prebuilt/DS-ACK-V1.16-18.12.2026-$KERNEL_NAME-dtb.zip}"
 [ -n "${EXYNOS9810_KERNEL_ZIP:-}" ] || CHECK_SHA256 "$KERNEL_ZIP" "$KERNEL_SHA256" "DS-ACK kernel"
 unzip -tq "$KERNEL_ZIP" > /dev/null || { LOGE "Kernel zip is damaged"; exit 1; }
 for m in G960F G960N G965F G965N N960F N960N; do

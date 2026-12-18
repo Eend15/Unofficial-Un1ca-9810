@@ -1,15 +1,20 @@
 # Exynos9810 kernel prebuilt
 
-The ROM defaults to the enforcing KernelSU-Next DS-ACK V1.14 release in this
+The ROM defaults to the enforcing KernelSU-Next DS-ACK V1.16 release in this
 directory (`EXYNOS9810_KERNEL_VARIANT` in `../config.sh`):
-- `DS-ACK-V1.14-13.12.2026-Enforcing-KernelSU-erofs-dtb.zip`
-  SHA-256 `c057a2314952947e475a01f25dfe16e2455c5ec86f1cf63aaaf6663ad8fd83bf`
-- `DS-ACK-V1.14-13.12.2026-Enforcing-KernelSU-ext4-dtb.zip`
-  SHA-256 `9c4af1ee043c8b5d4a4cd06615f21141ee00fe2795d5c6d86f3225810c79cef5`
-- `DS-ACK-V1.14-13.12.2026-Permissive-KernelSU-erofs-dtb.zip`
-  SHA-256 `6e4cb5d0263d3410d8f7d8c368d954dcaf90ba4970dfe32b8b78dbeffc7619dc`
-- `DS-ACK-V1.14-13.12.2026-Permissive-KernelSU-ext4-dtb.zip`
-  SHA-256 `1cb70dc7b4e716ae04f6e49bd6d1b6a2bcec0a86bfcc6e25a83ae480caad5839`
+- `DS-ACK-V1.16-18.12.2026-Enforcing-KernelSU-erofs-dtb.zip`
+  SHA-256 `f9c45abba008999c619dd42a6181af16fcd998c51d901b4dca942595fd668ae5`
+- `DS-ACK-V1.16-18.12.2026-Enforcing-KernelSU-ext4-dtb.zip`
+  SHA-256 `4f1e70d88f3da97d3949718f6d0931e11c76b2b15809efa0890a05e6f139903d`
+- `DS-ACK-V1.16-18.12.2026-Permissive-KernelSU-erofs-dtb.zip`
+  SHA-256 `612075f97a3c7a856ad6cf2b79e9c79cb4b5cf5569d8cd5cae58fcb820d9cb3b`
+- `DS-ACK-V1.16-18.12.2026-Permissive-KernelSU-ext4-dtb.zip`
+  SHA-256 `90e36eadba28601a40ef028dacb397d2adaadccb5cb669d3d2587d6e52436e0a`
+
+December18 V1.16 (kernel c5f7761): FUSE passthrough fix. O_SYNC and
+O_DSYNC writes to /sdcard failed with EOPNOTSUPP because the IOCB flags were
+passed on as RWF flags, so Photo Editor saved empty JPEGs. Checked on all six
+models in each zip.
 
 December13 V1.14 (kernel d14849a): binder freeze notifications with the
 `/dev/binderfs/features` files, so sensor, display and audio clients no longer

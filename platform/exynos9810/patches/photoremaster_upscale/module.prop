@@ -1,0 +1,4 @@
+id=exynos9810_photoremaster_upscale
+name=Exynos9810 Photo Remaster upscale skip
+author=UN1CA Exynos9810
+description=Skips the AI upscale step of Photo Remaster Service. Its native upscaler fails to initialise on Exynos 9810 and aborts the service, which crashes Photo Editor after Galaxy AI edits.

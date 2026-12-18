@@ -17,6 +17,8 @@
     <string name="unica_hma_summary">Prevent apps from detecting other installed apps.</string>
     <string name="unica_hma_title">Hide installed apps</string>
     <string name="unica_hide_dev_title">Hide developer status</string>
+    <string name="unica_hide_imei_title">Hide IMEI</string>
+    <string name="unica_hide_imei_summary">Show the IMEI as ******** in Settings</string>
     <string name="unica_keybox_clear_title">Delete keybox data</string>
     <string name="unica_keybox_load_title">Import keybox XML file</string>
     <string name="unica_keybox_status_checking">Checking validity…</string>

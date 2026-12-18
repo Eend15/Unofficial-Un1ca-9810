@@ -8,6 +8,8 @@
 .field private scrim:Landroid/view/View;
 .field private originalAlpha:F
 .field private active:Z
+.field private behind:Landroid/view/View;
+.field private behindAlpha:F
 
 .method public constructor <init>(Landroid/view/View;Landroid/view/View;)V
     .locals 1
@@ -53,11 +55,11 @@
     invoke-virtual {p0}, Landroid/view/View;->getRootView()Landroid/view/View;
     move-result-object p0
     invoke-virtual {p0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
-    move-result-object v0
+    move-result-object v4
     const-string v1, "light_reveal_scrim"
     const-string v2, "id"
     const-string v3, "com.android.systemui"
-    invoke-virtual {v0, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    invoke-virtual {v4, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
     move-result v0
     if-eqz v0, :exit
     invoke-virtual {p0, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -65,6 +67,21 @@
     if-eqz v1, :exit
     new-instance v2, Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;
     invoke-direct {v2, p0, v1}, Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;-><init>(Landroid/view/View;Landroid/view/View;)V
+    # Without a fullscreen AOD the behind scrim turns fully black in AOD and covers the
+    # wallpaper, so it is cleared for the transition as well.
+    const-string v1, "scrim_behind"
+    const-string v0, "id"
+    invoke-virtual {v4, v1, v0, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    move-result v0
+    if-eqz v0, :no_behind
+    invoke-virtual {p0, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+    move-result-object v1
+    if-eqz v1, :no_behind
+    iput-object v1, v2, Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;->behind:Landroid/view/View;
+    invoke-virtual {v1}, Landroid/view/View;->getAlpha()F
+    move-result v0
+    iput v0, v2, Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;->behindAlpha:F
+    :no_behind
     sput-object v2, Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;->instance:Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;
     invoke-virtual {p0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
     move-result-object v0
@@ -116,6 +133,10 @@
     iget-object v0, p0, Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;->scrim:Landroid/view/View;
     iget v1, p0, Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;->originalAlpha:F
     invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
+    iget-object v0, p0, Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;->behind:Landroid/view/View;
+    if-eqz v0, :exit
+    iget v1, p0, Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;->behindAlpha:F
+    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
     :exit
     return-void
 .end method
@@ -146,6 +167,9 @@
     if-eqz v0, :exit
     iget-object v0, p0, Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;->scrim:Landroid/view/View;
     const/4 v1, 0x0
+    invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
+    iget-object v0, p0, Lcom/samsung/android/app/aodservice/plugin/InfinityAodBridge;->behind:Landroid/view/View;
+    if-eqz v0, :exit
     invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
     :exit
     const/4 v0, 0x1

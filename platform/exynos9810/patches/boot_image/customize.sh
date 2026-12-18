@@ -11,7 +11,7 @@ case "$TARGET_CODENAME" in
 esac
 : "${EXYNOS9810_KERNEL_VARIANT:=$(. "$SRC_DIR/platform/exynos9810/config.sh" > /dev/null 2>&1; echo "$EXYNOS9810_KERNEL_VARIANT")}"
 KERNEL_NAME="$EXYNOS9810_KERNEL_VARIANT-$TARGET_OS_FILE_SYSTEM_TYPE"
-KERNEL_ZIP="${EXYNOS9810_KERNEL_ZIP:-$SRC_DIR/platform/exynos9810/prebuilt/DS-ACK-V1.14-13.12.2026-$KERNEL_NAME-dtb.zip}"
+KERNEL_ZIP="${EXYNOS9810_KERNEL_ZIP:-$SRC_DIR/platform/exynos9810/prebuilt/DS-ACK-V1.16-18.12.2026-$KERNEL_NAME-dtb.zip}"
 [ -f "$KERNEL_ZIP" ] || ABORT "Kernel zip not found: $KERNEL_ZIP"
 
 T="$(mktemp -d)"

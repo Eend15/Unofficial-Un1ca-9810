@@ -39,7 +39,7 @@ This is an unofficial port. It is not affiliated with Samsung or with the upstre
 - **One UI 9.0 / Android 17 QPR1**, from the Galaxy S24 FE (`SM-S721B/EUX`, S721BXXSGEZK1)
 - Extra parts (dynamic resolution, Adaptive colour tone) from the Galaxy S24+ (`SM-S926B/EUX`, S926BXXSJEZK1)
 - Stock S9/S9+/Note9 firmware for the device-specific files
-- DS-ACK V1.14 kernel with KernelSU Next and SuSFS
+- DS-ACK V1.16 kernel with KernelSU Next and SuSFS
 - EROFS by default, EXT4 optional
 
 # Features

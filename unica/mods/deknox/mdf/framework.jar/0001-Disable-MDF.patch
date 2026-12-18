@@ -1,0 +1,65 @@
+Subject: [PATCH] Disable MDF
+
+---
+diff --git a/smali_classes6/com/samsung/android/security/mdf/MdfUtils.smali b/smali_classes6/com/samsung/android/security/mdf/MdfUtils.smali
+--- a/smali_classes6/com/samsung/android/security/mdf/MdfUtils.smali
++++ b/smali_classes6/com/samsung/android/security/mdf/MdfUtils.smali
+@@ -1297,22 +1297,52 @@
+     return v1
+ .end method
+ 
+-.method public static native blacklist isMdfApplied()Z
++.method public static blacklist isMdfApplied()Z
++    .locals 1
++
++    const/4 v0, 0x0
++
++    return v0
+ .end method
+ 
+-.method public static native blacklist isMdfDisabled()Z
++.method public static blacklist isMdfDisabled()Z
++    .locals 1
++
++    const/4 v0, 0x0
++
++    return v0
+ .end method
+ 
+-.method public static native blacklist isMdfEnabled()Z
++.method public static blacklist isMdfEnabled()Z
++    .locals 1
++
++    const/4 v0, 0x0
++
++    return v0
+ .end method
+ 
+-.method public static native blacklist isMdfEnforced()Z
++.method public static blacklist isMdfEnforced()Z
++    .locals 1
++
++    const/4 v0, 0x0
++
++    return v0
+ .end method
+ 
+-.method public static native blacklist isMdfReady()Z
++.method public static blacklist isMdfReady()Z
++    .locals 1
++
++    const/4 v0, 0x0
++
++    return v0
+ .end method
+ 
+-.method public static native blacklist isMdfSupported()Z
++.method public static blacklist isMdfSupported()Z
++    .locals 1
++
++    const/4 v0, 0x0
++
++    return v0
+ .end method
+ 
+ .method public static blacklist logMdf(Ljava/lang/String;Ljava/lang/String;ZILjava/lang/String;)V

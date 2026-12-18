@@ -1,0 +1,35 @@
+Subject: [PATCH] Nuke SemService
+
+---
+diff --git a/smali/com/android/server/SystemServer$$ExternalSyntheticLambda11.smali b/smali/com/android/server/SystemServer$$ExternalSyntheticLambda11.smali
+--- a/smali/com/android/server/SystemServer$$ExternalSyntheticLambda11.smali
++++ b/smali/com/android/server/SystemServer$$ExternalSyntheticLambda11.smali
+@@ -26,28 +26,6 @@
+ 
+     move-result-object v1
+ 
+-    const-string/jumbo v2, "SemService"
+-
+-    invoke-virtual {v1, v2}, Lcom/android/server/utils/TimingsTraceAndSlog;->traceBegin(Ljava/lang/String;)V
+-
+-    :try_start_0
+-    const-class v3, Lcom/android/server/SemService;
+-
+-    invoke-static {v2, v3}, Landroid/os/ServiceManager;->addService(Ljava/lang/String;Ljava/lang/Class;)V
+-    :try_end_0
+-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+-
+-    goto :goto_0
+-
+-    :catchall_0
+-    move-exception v2
+-
+-    const-string v3, "Failure starting SemService"
+-
+-    invoke-static {v3, v2}, Lcom/android/server/SystemServer;->reportWtf(Ljava/lang/String;Ljava/lang/Throwable;)V
+-
+-    :goto_0
+-    invoke-virtual {v1}, Landroid/util/TimingsTraceLog;->traceEnd()V
+ 
+     const-string/jumbo v2, "VideoTranscodingService"
+ 

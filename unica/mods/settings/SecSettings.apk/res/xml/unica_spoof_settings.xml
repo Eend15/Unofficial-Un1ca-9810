@@ -11,4 +11,5 @@
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
     <SecSwitchPreferenceScreen android:title="@string/unica_hma_title" android:key="unica_hma" android:fragment="io.mesalabs.unica.settings.hma.HideMyApplistFragment" settings:controller="io.mesalabs.unica.settings.hma.HideMyApplistPreferenceController" />
     <SecSwitchPreferenceScreen android:title="@string/unica_hide_dev_title" android:key="unica_hide_dev" android:fragment="io.mesalabs.unica.settings.spoof.HideDeveloperStatusFragment" settings:controller="io.mesalabs.unica.settings.spoof.HideDeveloperStatusPreferenceController" />
+    <SecSwitchPreference android:title="@string/unica_hide_imei_title" android:key="unica_hide_imei" android:summary="@string/unica_hide_imei_summary" settings:controller="io.mesalabs.unica.settings.spoof.HideImeiPreferenceController" />
 </PreferenceScreen>
