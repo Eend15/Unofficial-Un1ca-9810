@@ -14,9 +14,9 @@
     </PreferenceCategory>
     <PreferenceCategory android:title="Sound" android:key="unica_bixby_group_2">
         <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="Sound mode" android:summary="Switch between sound, vibrate and mute" android:key="unica_bixby_action_6" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
-        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="Do not disturb" android:summary="Turn Do not disturb on or off" android:key="unica_bixby_action_10" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
+        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="Do not disturb" android:summary="Turn Do not disturb on or off" android:key="unica_bixby_action_7" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
     </PreferenceCategory>
     <PreferenceCategory android:title="Off" android:key="unica_bixby_group_3">
-        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="Do nothing" android:summary="The Bixby button is ignored" android:key="unica_bixby_action_12" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
+        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="Do nothing" android:summary="The Bixby button is ignored" android:key="unica_bixby_action_8" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
     </PreferenceCategory>
 </PreferenceScreen>

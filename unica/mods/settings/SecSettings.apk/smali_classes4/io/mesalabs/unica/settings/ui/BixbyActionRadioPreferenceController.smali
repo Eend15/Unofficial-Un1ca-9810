@@ -58,7 +58,7 @@
 
     if-ltz v0, :reset
 
-    const/16 v1, 0xd
+    const/16 v1, 0x9
 
     if-lt v0, v1, :ok
 
@@ -302,7 +302,7 @@
     const/4 v2, 0x0
 
     :loop
-    const/16 v3, 0xd
+    const/16 v3, 0x9
 
     if-ge v2, v3, :done
 

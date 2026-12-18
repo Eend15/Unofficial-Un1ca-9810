@@ -1,9 +1,9 @@
 diff --git a/b/smali_classes2/com/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable.smali b/smali_classes2/com/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable.smali
 new file mode 100644
-index 0000000..2d7a5eb
+index 0000000..be43acc
 --- /dev/null
 +++ b/smali_classes2/com/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable.smali
-@@ -0,0 +1,319 @@
+@@ -0,0 +1,263 @@
 +.class final Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;
 +.super Ljava/lang/Object;
 +.source "PhoneWindowManager.java"
@@ -204,53 +204,7 @@ index 0000000..2d7a5eb
 +
 +    goto :done
 +
-+    # 7: notification panel
-+    :action_notifications
-+    const-string v4, "statusbar"
-+
-+    invoke-virtual {v3, v4}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-+
-+    move-result-object v4
-+
-+    check-cast v4, Landroid/app/StatusBarManager;
-+
-+    if-eqz v4, :done
-+
-+    invoke-virtual {v4}, Landroid/app/StatusBarManager;->expandNotificationsPanel()V
-+
-+    goto :done
-+
-+    # 8: quick settings panel
-+    :action_quick_settings
-+    const-string v4, "statusbar"
-+
-+    invoke-virtual {v3, v4}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
-+
-+    move-result-object v4
-+
-+    check-cast v4, Landroid/app/StatusBarManager;
-+
-+    if-eqz v4, :done
-+
-+    invoke-virtual {v4}, Landroid/app/StatusBarManager;->expandSettingsPanel()V
-+
-+    goto :done
-+
-+    # 9: turn the screen off
-+    :action_screen_off
-+    iget-object v4, v2, Lcom/android/server/policy/PhoneWindowManager;->mPowerManager:Landroid/os/PowerManager;
-+
-+    if-eqz v4, :done
-+
-+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
-+
-+    move-result-wide v5
-+
-+    invoke-virtual {v4, v5, v6}, Landroid/os/PowerManager;->goToSleep(J)V
-+
-+    goto :done
-+
-+    # 10: toggle Do not disturb
++    # 7: toggle Do not disturb
 +    :action_dnd
 +    const-class v4, Landroid/app/NotificationManager;
 +
@@ -281,13 +235,7 @@ index 0000000..2d7a5eb
 +
 +    goto :done
 +
-+    # 11: recent apps
-+    :action_recents
-+    invoke-virtual {v2}, Lcom/android/server/policy/PhoneWindowManager;->toggleRecentApps()V
-+
-+    goto :done
-+
-+    # 12: do nothing, the key is disabled
++    # 8: do nothing, the key is disabled
 +    :action_none
 +    :try_end_0
 +    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
@@ -315,11 +263,7 @@ index 0000000..2d7a5eb
 +        :action_screenshot
 +        :action_media
 +        :action_ringer
-+        :action_notifications
-+        :action_quick_settings
-+        :action_screen_off
 +        :action_dnd
-+        :action_recents
 +        :action_none
 +    .end packed-switch
 +.end method

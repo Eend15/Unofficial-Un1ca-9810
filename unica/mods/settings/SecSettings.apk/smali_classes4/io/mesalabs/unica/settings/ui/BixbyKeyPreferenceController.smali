@@ -154,7 +154,7 @@
 .method public getSummary()Ljava/lang/CharSequence;
     .locals 3
 
-    const/16 v0, 0xd
+    const/16 v0, 0x9
 
     new-array v0, v0, [Ljava/lang/CharSequence;
 
@@ -200,39 +200,15 @@
 
     aput-object v1, v0, v2
 
-    const-string v1, "Notification panel"
+    const-string v1, "Do not disturb"
 
     const/16 v2, 0x7
 
     aput-object v1, v0, v2
 
-    const-string v1, "Quick settings"
-
-    const/16 v2, 0x8
-
-    aput-object v1, v0, v2
-
-    const-string v1, "Turn screen off"
-
-    const/16 v2, 0x9
-
-    aput-object v1, v0, v2
-
-    const-string v1, "Do not disturb"
-
-    const/16 v2, 0xa
-
-    aput-object v1, v0, v2
-
-    const-string v1, "Recent apps"
-
-    const/16 v2, 0xb
-
-    aput-object v1, v0, v2
-
     const-string v1, "Do nothing"
 
-    const/16 v2, 0xc
+    const/16 v2, 0x8
 
     aput-object v1, v0, v2
 
