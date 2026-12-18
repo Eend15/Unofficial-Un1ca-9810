@@ -49,8 +49,8 @@
         <mi-virtualizer-binaural-steering-enable value="false" />
         <peak-value value="256" />
         <surround-decoder-enable value="true" />
-        <surround-boost value="80" />
-        <volmax-boost value="0" />
+        <surround-boost value="90" />
+        <volmax-boost value="3" />
         <volume-leveler-enable value="true" />
         <volume-leveler-amount value="0" />
         <volume-leveler-in-target value="-256" />
@@ -257,7 +257,7 @@
         <mi-virtualizer-binaural-steering-enable value="false" />
         <peak-value value="256" />
         <surround-decoder-enable value="true" />
-        <surround-boost value="80" />
+        <surround-boost value="90" />
         <volmax-boost value="0" />
         <volume-leveler-enable value="true" />
         <volume-leveler-amount value="0" />
@@ -277,15 +277,15 @@
         <advanced-headphone-virtualizer-rendering-config value="103,32568,11164,5090,0,3,3,3" />
       </endpoint_type>
       <endpoint_type id="headphone">
-        <system-gain value ="-32" />
+        <system-gain value ="-16" />
         <calibration-boost value="0" />
         <dialog-enhancer-enable value="true" />
-        <dialog-enhancer-amount value="4" />
-        <dialog-enhancer-ducking value="4" />
+        <dialog-enhancer-amount value="2" />
+        <dialog-enhancer-ducking value="2" />
         <mi-virtualizer-binaural-steering-enable value="false" />
         <peak-value value="256" />
         <surround-decoder-enable value="true" />
-        <surround-boost value="58" />
+        <surround-boost value="0" />
         <volmax-boost value="0" />
         <volume-leveler-enable value="true" />
         <volume-leveler-amount value="5" />
@@ -305,15 +305,15 @@
         <advanced-headphone-virtualizer-rendering-config value="103,32568,11164,5090,0,3,3,3" />
       </endpoint_type>
       <endpoint_type id="bluetooth">
-        <system-gain value ="-32" />
+        <system-gain value ="-16" />
         <calibration-boost value="0" />
         <dialog-enhancer-enable value="true" />
-        <dialog-enhancer-amount value="4" />
-        <dialog-enhancer-ducking value="4" />
+        <dialog-enhancer-amount value="2" />
+        <dialog-enhancer-ducking value="2" />
         <mi-virtualizer-binaural-steering-enable value="false" />
         <peak-value value="256" />
         <surround-decoder-enable value="true" />
-        <surround-boost value="58" />
+        <surround-boost value="0" />
         <volmax-boost value="0" />
         <volume-leveler-enable value="true" />
         <volume-leveler-amount value="5" />
@@ -333,15 +333,15 @@
         <advanced-headphone-virtualizer-rendering-config value="103,32568,11164,5090,0,3,3,3" />
       </endpoint_type>
       <endpoint_type id="usb">
-        <system-gain value ="-32" />
+        <system-gain value ="-16" />
         <calibration-boost value="0" />
         <dialog-enhancer-enable value="true" />
-        <dialog-enhancer-amount value="4" />
-        <dialog-enhancer-ducking value="4" />
+        <dialog-enhancer-amount value="2" />
+        <dialog-enhancer-ducking value="2" />
         <mi-virtualizer-binaural-steering-enable value="false" />
         <peak-value value="256" />
         <surround-decoder-enable value="true" />
-        <surround-boost value="58" />
+        <surround-boost value="0" />
         <volmax-boost value="0" />
         <volume-leveler-enable value="true" />
         <volume-leveler-amount value="5" />
@@ -417,7 +417,7 @@
         <advanced-headphone-virtualizer-rendering-config value="103,32568,11164,5090,0,3,3,3" />
       </endpoint_type>
       <endpoint_type id="default">
-        <system-gain value ="0" />
+        <system-gain value ="-16" />
         <calibration-boost value="0" />
         <dialog-enhancer-enable value="true" />
         <dialog-enhancer-amount value="2" />
@@ -488,22 +488,22 @@
         <advanced-headphone-virtualizer-rendering-config value="103,32568,11164,5090,0,3,3,3" />
       </endpoint_type>
       <endpoint_type id="headphone">
-        <system-gain value ="-24" />
+        <system-gain value ="0" />
         <calibration-boost value="0" />
-        <dialog-enhancer-enable value="true" />
-        <dialog-enhancer-amount value="2" />
-        <dialog-enhancer-ducking value="2" />
+        <dialog-enhancer-enable value="false" />
+        <dialog-enhancer-amount value="0" />
+        <dialog-enhancer-ducking value="0" />
         <mi-virtualizer-binaural-steering-enable value="false" />
         <peak-value value="256" />
         <surround-decoder-enable value="true" />
-        <surround-boost value="58" />
+        <surround-boost value="0" />
         <volmax-boost value="0" />
         <volume-leveler-enable value="true" />
         <volume-leveler-amount value="5" />
         <volume-leveler-in-target value="-256" />
         <volume-leveler-out-target value="-224" />
         <graphic-equalizer-enable value="false" />
-        <virtualizer-enable value="true" />
+        <virtualizer-enable value="false" />
         <headtracking-enable value="false" />
         <headphone-virtualizer-steerer-source-distance value="4"/>
         <bass-mbdrc-enable value="false" />
@@ -516,22 +516,22 @@
         <advanced-headphone-virtualizer-rendering-config value="103,32568,11164,5090,0,3,3,3" />
       </endpoint_type>
       <endpoint_type id="bluetooth">
-        <system-gain value ="-24" />
+        <system-gain value ="0" />
         <calibration-boost value="0" />
-        <dialog-enhancer-enable value="true" />
-        <dialog-enhancer-amount value="2" />
-        <dialog-enhancer-ducking value="2" />
+        <dialog-enhancer-enable value="false" />
+        <dialog-enhancer-amount value="0" />
+        <dialog-enhancer-ducking value="0" />
         <mi-virtualizer-binaural-steering-enable value="false" />
         <peak-value value="256" />
         <surround-decoder-enable value="true" />
-        <surround-boost value="58" />
+        <surround-boost value="0" />
         <volmax-boost value="0" />
         <volume-leveler-enable value="true" />
         <volume-leveler-amount value="5" />
         <volume-leveler-in-target value="-256" />
         <volume-leveler-out-target value="-224" />
         <graphic-equalizer-enable value="false" />
-        <virtualizer-enable value="true" />
+        <virtualizer-enable value="false" />
         <headtracking-enable value="false" />
         <headphone-virtualizer-steerer-source-distance value="4"/>
         <bass-mbdrc-enable value="false" />
@@ -544,22 +544,22 @@
         <advanced-headphone-virtualizer-rendering-config value="103,32568,11164,5090,0,3,3,3" />
       </endpoint_type>
       <endpoint_type id="usb">
-        <system-gain value ="-24" />
+        <system-gain value ="0" />
         <calibration-boost value="0" />
-        <dialog-enhancer-enable value="true" />
-        <dialog-enhancer-amount value="2" />
-        <dialog-enhancer-ducking value="2" />
+        <dialog-enhancer-enable value="false" />
+        <dialog-enhancer-amount value="0" />
+        <dialog-enhancer-ducking value="0" />
         <mi-virtualizer-binaural-steering-enable value="false" />
         <peak-value value="256" />
         <surround-decoder-enable value="true" />
-        <surround-boost value="58" />
+        <surround-boost value="0" />
         <volmax-boost value="0" />
         <volume-leveler-enable value="true" />
         <volume-leveler-amount value="5" />
         <volume-leveler-in-target value="-256" />
         <volume-leveler-out-target value="-224" />
         <graphic-equalizer-enable value="false" />
-        <virtualizer-enable value="true" />
+        <virtualizer-enable value="false" />
         <headtracking-enable value="false" />
         <headphone-virtualizer-steerer-source-distance value="4"/>
         <bass-mbdrc-enable value="false" />
@@ -2026,12 +2026,12 @@
       <virtualizer-height-speaker-angle value="10" />
       <virtualizer-surround-speaker-angle value="10" />
       <volume-modeler-calibration value="0" />
-      <audio-optimizer-enable value="true" />
+      <audio-optimizer-enable value="false" />
       <volume-leveler-compressor-enable value="false" />
       <bass-extraction-enable value="false" />
-      <complex-equalizer-enable value="true" />
-      <regulator-enable value="true" />
-      <regulator-speaker-dist-enable value="true" />
+      <complex-equalizer-enable value="false" />
+      <regulator-enable value="false" />
+      <regulator-speaker-dist-enable value="false" />
       <regulator-sibilance-suppress-enable value="false" />
     </data>
   </tuning>
