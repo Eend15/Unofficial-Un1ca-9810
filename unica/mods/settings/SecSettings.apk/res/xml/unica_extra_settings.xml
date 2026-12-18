@@ -11,5 +11,5 @@
     <SecSwitchPreference android:title="@string/unica_gphotos_title" android:key="unica_gphotos" settings:controller="io.mesalabs.unica.settings.extra.GooglePhotosPreferenceController" />
     <SecSwitchPreference android:title="@string/unica_games_spoof_title" android:key="unica_games_spoof" settings:controller="io.mesalabs.unica.settings.extra.GamesPropsPreferenceController" />
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
-    <SecPreference android:title="Bixby button" android:key="unica_bixby_action" android:fragment="io.mesalabs.unica.settings.ui.BixbyKeySettingsFragment" settings:controller="io.mesalabs.unica.settings.ui.BixbyKeyPreferenceController" />
+    <SecPreference android:title="@string/unica_bixby_title" android:key="unica_bixby_action" android:fragment="io.mesalabs.unica.settings.ui.BixbyKeySettingsFragment" settings:controller="io.mesalabs.unica.settings.ui.BixbyKeyPreferenceController" />
 </PreferenceScreen>

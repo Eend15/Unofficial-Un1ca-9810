@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Botão Bixby</string>
+    <string name="unica_bixby_intro">Escolha o que o botão Bixby faz ao ser pressionado ou mantido pressionado.</string>
+    <string name="unica_bixby_press">Pressionar</string>
+    <string name="unica_bixby_hold">Manter pressionado</string>
+    <string name="unica_bixby_press_intro">Escolha o que acontece ao pressionar o botão Bixby.</string>
+    <string name="unica_bixby_hold_intro">Escolha o que acontece ao manter o botão Bixby pressionado. Um toque normal será executado ao soltar.</string>
+    <string name="unica_bixby_cat_assistants">Assistentes</string>
+    <string name="unica_bixby_cat_quick">Ações rápidas</string>
+    <string name="unica_bixby_cat_sound">Som</string>
+    <string name="unica_bixby_cat_off">Desativado</string>
+    <string name="unica_bixby_summary_0">Abrir o Bixby, como o botão original</string>
+    <string name="unica_bixby_summary_1">Abrir a janela do Gemini</string>
+    <string name="unica_bixby_name_2">Câmera</string>
+    <string name="unica_bixby_summary_2">Abrir a câmera</string>
+    <string name="unica_bixby_name_3">Lanterna</string>
+    <string name="unica_bixby_summary_3">Ligar ou desligar a lanterna</string>
+    <string name="unica_bixby_name_4">Captura de tela</string>
+    <string name="unica_bixby_summary_4">Capturar a tela inteira</string>
+    <string name="unica_bixby_name_5">Reproduzir ou pausar mídia</string>
+    <string name="unica_bixby_summary_5">Pausar ou retomar o que está tocando</string>
+    <string name="unica_bixby_name_6">Modo de som</string>
+    <string name="unica_bixby_summary_6">Alternar entre som, vibração e silencioso</string>
+    <string name="unica_bixby_name_7">Não perturbe</string>
+    <string name="unica_bixby_summary_7">Ativar ou desativar o Não perturbe</string>
+    <string name="unica_bixby_name_8">Não fazer nada</string>
+    <string name="unica_bixby_summary_8">O botão Bixby é ignorado</string>
+    <string name="unica_bixby_summary_8_hold">Manter pressionado não faz nada a mais</string>
+</resources>

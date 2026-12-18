@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Butoni Bixby</string>
+    <string name="unica_bixby_intro">Zgjidhni çfarë bën butoni Bixby kur e shtypni ose e mbani të shtypur.</string>
+    <string name="unica_bixby_press">Shtypja</string>
+    <string name="unica_bixby_hold">Mbajtja e shtypur</string>
+    <string name="unica_bixby_press_intro">Zgjidhni çfarë ndodh kur shtypni butonin Bixby.</string>
+    <string name="unica_bixby_hold_intro">Zgjidhni çfarë ndodh kur mbani të shtypur butonin Bixby. Shtypja normale atëherë kryhet kur e lëshoni.</string>
+    <string name="unica_bixby_cat_assistants">Asistentët</string>
+    <string name="unica_bixby_cat_quick">Veprime të shpejta</string>
+    <string name="unica_bixby_cat_sound">Zëri</string>
+    <string name="unica_bixby_cat_off">Joaktiv</string>
+    <string name="unica_bixby_summary_0">Hap Bixby, si butoni origjinal</string>
+    <string name="unica_bixby_summary_1">Hap dritaren e Gemini</string>
+    <string name="unica_bixby_name_2">Kamera</string>
+    <string name="unica_bixby_summary_2">Hap kamerën</string>
+    <string name="unica_bixby_name_3">Elektriku</string>
+    <string name="unica_bixby_summary_3">Ndiz ose fik elektrikun</string>
+    <string name="unica_bixby_name_4">Pamje ekrani</string>
+    <string name="unica_bixby_summary_4">Kap të gjithë ekranin</string>
+    <string name="unica_bixby_name_5">Luaj ose ndalo mediat</string>
+    <string name="unica_bixby_summary_5">Ndalo ose vazhdo atë që po luhet</string>
+    <string name="unica_bixby_name_6">Modaliteti i zërit</string>
+    <string name="unica_bixby_summary_6">Kalo mes zërit, dridhjes dhe heshtjes</string>
+    <string name="unica_bixby_name_7">Mos shqetëso</string>
+    <string name="unica_bixby_summary_7">Aktivizo ose çaktivizo Mos shqetëso</string>
+    <string name="unica_bixby_name_8">Mos bëj asgjë</string>
+    <string name="unica_bixby_summary_8">Butoni Bixby shpërfillet</string>
+    <string name="unica_bixby_summary_8_hold">Mbajtja e shtypur nuk bën asgjë shtesë</string>
+</resources>

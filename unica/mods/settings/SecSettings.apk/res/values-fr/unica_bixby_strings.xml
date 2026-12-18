@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Touche Bixby</string>
+    <string name="unica_bixby_intro">Choisissez l\'action de la touche Bixby lorsque vous appuyez dessus ou la maintenez enfoncée.</string>
+    <string name="unica_bixby_press">Appuyer</string>
+    <string name="unica_bixby_hold">Maintenir appuyé</string>
+    <string name="unica_bixby_press_intro">Choisissez ce qui se passe lorsque vous appuyez sur la touche Bixby.</string>
+    <string name="unica_bixby_hold_intro">Choisissez ce qui se passe lorsque vous maintenez la touche Bixby. Un appui normal s\'exécute alors au relâchement.</string>
+    <string name="unica_bixby_cat_assistants">Assistants</string>
+    <string name="unica_bixby_cat_quick">Actions rapides</string>
+    <string name="unica_bixby_cat_sound">Son</string>
+    <string name="unica_bixby_cat_off">Désactivé</string>
+    <string name="unica_bixby_summary_0">Ouvrir Bixby, comme la touche d\'origine</string>
+    <string name="unica_bixby_summary_1">Ouvrir la fenêtre Gemini</string>
+    <string name="unica_bixby_name_2">Appareil photo</string>
+    <string name="unica_bixby_summary_2">Ouvrir l\'appareil photo</string>
+    <string name="unica_bixby_name_3">Lampe de poche</string>
+    <string name="unica_bixby_summary_3">Allumer ou éteindre la lampe de poche</string>
+    <string name="unica_bixby_name_4">Capture d\'écran</string>
+    <string name="unica_bixby_summary_4">Capturer tout l\'écran</string>
+    <string name="unica_bixby_name_5">Lecture ou pause</string>
+    <string name="unica_bixby_summary_5">Mettre en pause ou reprendre la lecture</string>
+    <string name="unica_bixby_name_6">Mode son</string>
+    <string name="unica_bixby_summary_6">Basculer entre son, vibreur et silencieux</string>
+    <string name="unica_bixby_name_7">Ne pas déranger</string>
+    <string name="unica_bixby_summary_7">Activer ou désactiver Ne pas déranger</string>
+    <string name="unica_bixby_name_8">Ne rien faire</string>
+    <string name="unica_bixby_summary_8">La touche Bixby est ignorée</string>
+    <string name="unica_bixby_summary_8_hold">Maintenir la touche ne fait rien de plus</string>
+</resources>

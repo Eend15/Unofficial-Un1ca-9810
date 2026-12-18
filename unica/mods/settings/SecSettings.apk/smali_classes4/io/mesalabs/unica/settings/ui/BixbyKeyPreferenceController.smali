@@ -2,7 +2,7 @@
 .super Lcom/android/settings/core/BasePreferenceController;
 .source "BixbyKeyPreferenceController.java"
 
-# Entry in the extra settings that opens the Bixby button page and shows the chosen action.
+# Bixby button entries that open a selection page and show the chosen action.
 
 
 # direct methods
@@ -152,71 +152,43 @@
 .end method
 
 .method public getSummary()Ljava/lang/CharSequence;
-    .locals 3
+    .locals 4
 
-    const/16 v0, 0x9
+    invoke-virtual {p0}, Lcom/android/settings/core/BasePreferenceController;->getPreferenceKey()Ljava/lang/String;
 
-    new-array v0, v0, [Ljava/lang/CharSequence;
+    move-result-object v0
 
-    const-string v1, "Bixby"
+    invoke-static {v0}, Lio/mesalabs/unica/settings/ui/BixbyActionRadioPreferenceController;->isLong(Ljava/lang/String;)Z
 
-    const/16 v2, 0x0
+    move-result v0
 
-    aput-object v1, v0, v2
+    invoke-static {v0}, Lio/mesalabs/unica/settings/ui/BixbyActionRadioPreferenceController;->currentAction(Z)I
 
-    const-string v1, "Google Gemini"
+    move-result v0
 
-    const/16 v2, 0x1
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    aput-object v1, v0, v2
+    const-string v2, "unica_bixby_name_"
 
-    const-string v1, "Camera"
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    const/16 v2, 0x2
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    aput-object v1, v0, v2
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    const-string v1, "Flashlight"
+    move-result-object v1
 
-    const/16 v2, 0x3
+    const-string v2, "string"
 
-    aput-object v1, v0, v2
+    invoke-static {v2, v1}, Lio/mesalabs/unica/utils/Utils;->getResourceId(Ljava/lang/String;Ljava/lang/String;)I
 
-    const-string v1, "Screenshot"
+    move-result v2
 
-    const/16 v2, 0x4
+    iget-object v3, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
 
-    aput-object v1, v0, v2
+    invoke-virtual {v3, v2}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 
-    const-string v1, "Play or pause media"
-
-    const/16 v2, 0x5
-
-    aput-object v1, v0, v2
-
-    const-string v1, "Sound mode"
-
-    const/16 v2, 0x6
-
-    aput-object v1, v0, v2
-
-    const-string v1, "Do not disturb"
-
-    const/16 v2, 0x7
-
-    aput-object v1, v0, v2
-
-    const-string v1, "Do nothing"
-
-    const/16 v2, 0x8
-
-    aput-object v1, v0, v2
-
-    invoke-static {}, Lio/mesalabs/unica/settings/ui/BixbyActionRadioPreferenceController;->currentAction()I
-
-    move-result v1
-
-    aget-object v0, v0, v1
+    move-result-object v0
 
     return-object v0
 .end method

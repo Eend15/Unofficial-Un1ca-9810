@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Bixby-knop</string>
+    <string name="unica_bixby_intro">Kies wat de Bixby-knop doet als je erop drukt of hem ingedrukt houdt.</string>
+    <string name="unica_bixby_press">Indrukken</string>
+    <string name="unica_bixby_hold">Ingedrukt houden</string>
+    <string name="unica_bixby_press_intro">Kies wat er gebeurt als je op de Bixby-knop drukt.</string>
+    <string name="unica_bixby_hold_intro">Kies wat er gebeurt als je de Bixby-knop ingedrukt houdt. Een gewone druk werkt dan bij het loslaten van de knop.</string>
+    <string name="unica_bixby_cat_assistants">Assistenten</string>
+    <string name="unica_bixby_cat_quick">Snelle acties</string>
+    <string name="unica_bixby_cat_sound">Geluid</string>
+    <string name="unica_bixby_cat_off">Uit</string>
+    <string name="unica_bixby_summary_0">Bixby openen, zoals de standaardknop</string>
+    <string name="unica_bixby_summary_1">De Gemini-overlay openen</string>
+    <string name="unica_bixby_name_2">Camera</string>
+    <string name="unica_bixby_summary_2">De camera openen</string>
+    <string name="unica_bixby_name_3">Zaklamp</string>
+    <string name="unica_bixby_summary_3">De zaklamp aan- of uitzetten</string>
+    <string name="unica_bixby_name_4">Schermafbeelding</string>
+    <string name="unica_bixby_summary_4">Het hele scherm vastleggen</string>
+    <string name="unica_bixby_name_5">Media afspelen of pauzeren</string>
+    <string name="unica_bixby_summary_5">Pauzeren of hervatten wat er speelt</string>
+    <string name="unica_bixby_name_6">Geluidsmodus</string>
+    <string name="unica_bixby_summary_6">Wisselen tussen geluid, trillen en dempen</string>
+    <string name="unica_bixby_name_7">Niet storen</string>
+    <string name="unica_bixby_summary_7">Niet storen aan- of uitzetten</string>
+    <string name="unica_bixby_name_8">Niets doen</string>
+    <string name="unica_bixby_summary_8">De Bixby-knop wordt genegeerd</string>
+    <string name="unica_bixby_summary_8_hold">Ingedrukt houden doet niets extra</string>
+</resources>

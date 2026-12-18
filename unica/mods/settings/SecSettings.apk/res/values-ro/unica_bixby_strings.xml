@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Butonul Bixby</string>
+    <string name="unica_bixby_intro">Alegeți ce face butonul Bixby când îl apăsați sau îl țineți apăsat.</string>
+    <string name="unica_bixby_press">Apăsare</string>
+    <string name="unica_bixby_hold">Apăsare lungă</string>
+    <string name="unica_bixby_press_intro">Alegeți ce se întâmplă când apăsați butonul Bixby.</string>
+    <string name="unica_bixby_hold_intro">Alegeți ce se întâmplă când țineți apăsat butonul Bixby. O apăsare normală se execută atunci la eliberare.</string>
+    <string name="unica_bixby_cat_assistants">Asistenți</string>
+    <string name="unica_bixby_cat_quick">Acțiuni rapide</string>
+    <string name="unica_bixby_cat_sound">Sunet</string>
+    <string name="unica_bixby_cat_off">Dezactivat</string>
+    <string name="unica_bixby_summary_0">Deschide Bixby, ca butonul original</string>
+    <string name="unica_bixby_summary_1">Deschide fereastra Gemini</string>
+    <string name="unica_bixby_name_2">Cameră</string>
+    <string name="unica_bixby_summary_2">Deschide camera</string>
+    <string name="unica_bixby_name_3">Lanternă</string>
+    <string name="unica_bixby_summary_3">Pornește sau oprește lanterna</string>
+    <string name="unica_bixby_name_4">Captură de ecran</string>
+    <string name="unica_bixby_summary_4">Capturează tot ecranul</string>
+    <string name="unica_bixby_name_5">Redare sau pauză</string>
+    <string name="unica_bixby_summary_5">Pune pauză sau reia redarea</string>
+    <string name="unica_bixby_name_6">Mod sunet</string>
+    <string name="unica_bixby_summary_6">Comută între sunet, vibrații și silențios</string>
+    <string name="unica_bixby_name_7">Nu deranjați</string>
+    <string name="unica_bixby_summary_7">Activează sau dezactivează Nu deranjați</string>
+    <string name="unica_bixby_name_8">Nu face nimic</string>
+    <string name="unica_bixby_summary_8">Butonul Bixby este ignorat</string>
+    <string name="unica_bixby_summary_8_hold">Apăsarea lungă nu face nimic în plus</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">ปุ่ม Bixby</string>
+    <string name="unica_bixby_intro">เลือกสิ่งที่ปุ่ม Bixby ทำเมื่อกดหรือกดค้าง</string>
+    <string name="unica_bixby_press">กด</string>
+    <string name="unica_bixby_hold">กดค้าง</string>
+    <string name="unica_bixby_press_intro">เลือกสิ่งที่จะเกิดขึ้นเมื่อกดปุ่ม Bixby</string>
+    <string name="unica_bixby_hold_intro">เลือกสิ่งที่จะเกิดขึ้นเมื่อกดปุ่ม Bixby ค้างไว้ การกดปกติจะทำงานเมื่อปล่อยปุ่ม</string>
+    <string name="unica_bixby_cat_assistants">ผู้ช่วย</string>
+    <string name="unica_bixby_cat_quick">การทำงานด่วน</string>
+    <string name="unica_bixby_cat_sound">เสียง</string>
+    <string name="unica_bixby_cat_off">ปิด</string>
+    <string name="unica_bixby_summary_0">เปิด Bixby เหมือนปุ่มเดิม</string>
+    <string name="unica_bixby_summary_1">เปิดหน้าต่าง Gemini</string>
+    <string name="unica_bixby_name_2">กล้อง</string>
+    <string name="unica_bixby_summary_2">เปิดกล้อง</string>
+    <string name="unica_bixby_name_3">ไฟฉาย</string>
+    <string name="unica_bixby_summary_3">เปิดหรือปิดไฟฉาย</string>
+    <string name="unica_bixby_name_4">ภาพหน้าจอ</string>
+    <string name="unica_bixby_summary_4">จับภาพทั้งหน้าจอ</string>
+    <string name="unica_bixby_name_5">เล่นหรือหยุดสื่อชั่วคราว</string>
+    <string name="unica_bixby_summary_5">หยุดชั่วคราวหรือเล่นต่อ</string>
+    <string name="unica_bixby_name_6">โหมดเสียง</string>
+    <string name="unica_bixby_summary_6">สลับระหว่างเสียง สั่น และปิดเสียง</string>
+    <string name="unica_bixby_name_7">ห้ามรบกวน</string>
+    <string name="unica_bixby_summary_7">เปิดหรือปิดห้ามรบกวน</string>
+    <string name="unica_bixby_name_8">ไม่ต้องทำอะไร</string>
+    <string name="unica_bixby_summary_8">ปุ่ม Bixby จะถูกละเว้น</string>
+    <string name="unica_bixby_summary_8_hold">การกดค้างไม่ทำอะไรเพิ่มเติม</string>
+</resources>

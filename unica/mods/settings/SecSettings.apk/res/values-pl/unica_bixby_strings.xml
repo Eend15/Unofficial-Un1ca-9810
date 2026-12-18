@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Przycisk Bixby</string>
+    <string name="unica_bixby_intro">Wybierz, co robi przycisk Bixby po naciśnięciu lub przytrzymaniu.</string>
+    <string name="unica_bixby_press">Naciśnięcie</string>
+    <string name="unica_bixby_hold">Przytrzymanie</string>
+    <string name="unica_bixby_press_intro">Wybierz, co się dzieje po naciśnięciu przycisku Bixby.</string>
+    <string name="unica_bixby_hold_intro">Wybierz, co się dzieje po przytrzymaniu przycisku Bixby. Zwykłe naciśnięcie zadziała wtedy po puszczeniu przycisku.</string>
+    <string name="unica_bixby_cat_assistants">Asystenci</string>
+    <string name="unica_bixby_cat_quick">Szybkie akcje</string>
+    <string name="unica_bixby_cat_sound">Dźwięk</string>
+    <string name="unica_bixby_cat_off">Wyłączone</string>
+    <string name="unica_bixby_summary_0">Otwórz Bixby, jak oryginalny przycisk</string>
+    <string name="unica_bixby_summary_1">Otwórz nakładkę Gemini</string>
+    <string name="unica_bixby_name_2">Aparat</string>
+    <string name="unica_bixby_summary_2">Otwórz aparat</string>
+    <string name="unica_bixby_name_3">Latarka</string>
+    <string name="unica_bixby_summary_3">Włącz lub wyłącz latarkę</string>
+    <string name="unica_bixby_name_4">Zrzut ekranu</string>
+    <string name="unica_bixby_summary_4">Zapisz cały ekran</string>
+    <string name="unica_bixby_name_5">Odtwórz lub wstrzymaj</string>
+    <string name="unica_bixby_summary_5">Wstrzymaj lub wznów odtwarzanie</string>
+    <string name="unica_bixby_name_6">Tryb dźwięku</string>
+    <string name="unica_bixby_summary_6">Przełączaj między dźwiękiem, wibracją i wyciszeniem</string>
+    <string name="unica_bixby_name_7">Nie przeszkadzać</string>
+    <string name="unica_bixby_summary_7">Włącz lub wyłącz tryb Nie przeszkadzać</string>
+    <string name="unica_bixby_name_8">Nic nie rób</string>
+    <string name="unica_bixby_summary_8">Przycisk Bixby jest ignorowany</string>
+    <string name="unica_bixby_summary_8_hold">Przytrzymanie nie robi nic dodatkowego</string>
+</resources>

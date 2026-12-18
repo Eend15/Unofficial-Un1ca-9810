@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Bixby düyməsi</string>
+    <string name="unica_bixby_intro">Bixby düyməsini basanda və ya basılı saxlayanda nə edəcəyini seçin.</string>
+    <string name="unica_bixby_press">Basmaq</string>
+    <string name="unica_bixby_hold">Basılı saxlamaq</string>
+    <string name="unica_bixby_press_intro">Bixby düyməsini basanda nə baş verəcəyini seçin.</string>
+    <string name="unica_bixby_hold_intro">Bixby düyməsini basılı saxlayanda nə baş verəcəyini seçin. Adi basma bu halda düyməni buraxanda işləyir.</string>
+    <string name="unica_bixby_cat_assistants">Assistentlər</string>
+    <string name="unica_bixby_cat_quick">Sürətli əməliyyatlar</string>
+    <string name="unica_bixby_cat_sound">Səs</string>
+    <string name="unica_bixby_cat_off">Deaktiv</string>
+    <string name="unica_bixby_summary_0">Bixby-ni aç, orijinal düymə kimi</string>
+    <string name="unica_bixby_summary_1">Gemini pəncərəsini aç</string>
+    <string name="unica_bixby_name_2">Kamera</string>
+    <string name="unica_bixby_summary_2">Kameranı aç</string>
+    <string name="unica_bixby_name_3">Fənər</string>
+    <string name="unica_bixby_summary_3">Fənəri yandır və ya söndür</string>
+    <string name="unica_bixby_name_4">Ekran şəkli</string>
+    <string name="unica_bixby_summary_4">Bütün ekranı çək</string>
+    <string name="unica_bixby_name_5">Medianı oynat və ya dayandır</string>
+    <string name="unica_bixby_summary_5">Oynayanı dayandır və ya davam etdir</string>
+    <string name="unica_bixby_name_6">Səs rejimi</string>
+    <string name="unica_bixby_summary_6">Səs, vibrasiya və səssiz arasında keçid</string>
+    <string name="unica_bixby_name_7">Narahat etməyin</string>
+    <string name="unica_bixby_summary_7">Narahat etməyin rejimini aç və ya bağla</string>
+    <string name="unica_bixby_name_8">Heç nə etmə</string>
+    <string name="unica_bixby_summary_8">Bixby düyməsi nəzərə alınmır</string>
+    <string name="unica_bixby_summary_8_hold">Basılı saxlamaq əlavə heç nə etmir</string>
+</resources>

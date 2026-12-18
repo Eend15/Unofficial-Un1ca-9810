@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">زر Bixby</string>
+    <string name="unica_bixby_intro">اختر ما يفعله زر Bixby عند الضغط عليه أو الضغط عليه مطولاً.</string>
+    <string name="unica_bixby_press">الضغط</string>
+    <string name="unica_bixby_hold">الضغط المطول</string>
+    <string name="unica_bixby_press_intro">اختر ما يحدث عند الضغط على زر Bixby.</string>
+    <string name="unica_bixby_hold_intro">اختر ما يحدث عند الضغط مطولاً على زر Bixby. يتم تنفيذ الضغطة العادية عندها عند ترك الزر.</string>
+    <string name="unica_bixby_cat_assistants">المساعدون</string>
+    <string name="unica_bixby_cat_quick">إجراءات سريعة</string>
+    <string name="unica_bixby_cat_sound">الصوت</string>
+    <string name="unica_bixby_cat_off">إيقاف</string>
+    <string name="unica_bixby_summary_0">فتح Bixby مثل الزر الأصلي</string>
+    <string name="unica_bixby_summary_1">فتح نافذة Gemini</string>
+    <string name="unica_bixby_name_2">الكاميرا</string>
+    <string name="unica_bixby_summary_2">فتح الكاميرا</string>
+    <string name="unica_bixby_name_3">المصباح</string>
+    <string name="unica_bixby_summary_3">تشغيل المصباح أو إيقافه</string>
+    <string name="unica_bixby_name_4">لقطة شاشة</string>
+    <string name="unica_bixby_summary_4">التقاط الشاشة بالكامل</string>
+    <string name="unica_bixby_name_5">تشغيل الوسائط أو إيقافها مؤقتاً</string>
+    <string name="unica_bixby_summary_5">إيقاف ما يتم تشغيله مؤقتاً أو استئنافه</string>
+    <string name="unica_bixby_name_6">وضع الصوت</string>
+    <string name="unica_bixby_summary_6">التبديل بين الصوت والاهتزاز والصامت</string>
+    <string name="unica_bixby_name_7">عدم الإزعاج</string>
+    <string name="unica_bixby_summary_7">تشغيل وضع عدم الإزعاج أو إيقافه</string>
+    <string name="unica_bixby_name_8">عدم فعل شيء</string>
+    <string name="unica_bixby_summary_8">يتم تجاهل زر Bixby</string>
+    <string name="unica_bixby_summary_8_hold">الضغط المطول لا يفعل شيئاً إضافياً</string>
+</resources>

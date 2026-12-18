@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Bixby gomb</string>
+    <string name="unica_bixby_intro">Válassza ki, mit csináljon a Bixby gomb megnyomáskor vagy nyomva tartáskor.</string>
+    <string name="unica_bixby_press">Megnyomás</string>
+    <string name="unica_bixby_hold">Nyomva tartás</string>
+    <string name="unica_bixby_press_intro">Válassza ki, mi történjen a Bixby gomb megnyomásakor.</string>
+    <string name="unica_bixby_hold_intro">Válassza ki, mi történjen a Bixby gomb nyomva tartásakor. A normál megnyomás ekkor a gomb elengedésekor fut le.</string>
+    <string name="unica_bixby_cat_assistants">Asszisztensek</string>
+    <string name="unica_bixby_cat_quick">Gyors műveletek</string>
+    <string name="unica_bixby_cat_sound">Hang</string>
+    <string name="unica_bixby_cat_off">Ki</string>
+    <string name="unica_bixby_summary_0">Bixby megnyitása, mint a gyári gomb</string>
+    <string name="unica_bixby_summary_1">A Gemini ablak megnyitása</string>
+    <string name="unica_bixby_name_2">Kamera</string>
+    <string name="unica_bixby_summary_2">A kamera megnyitása</string>
+    <string name="unica_bixby_name_3">Zseblámpa</string>
+    <string name="unica_bixby_summary_3">A zseblámpa be- vagy kikapcsolása</string>
+    <string name="unica_bixby_name_4">Képernyőkép</string>
+    <string name="unica_bixby_summary_4">A teljes képernyő rögzítése</string>
+    <string name="unica_bixby_name_5">Lejátszás vagy szünet</string>
+    <string name="unica_bixby_summary_5">A lejátszás szüneteltetése vagy folytatása</string>
+    <string name="unica_bixby_name_6">Hangmód</string>
+    <string name="unica_bixby_summary_6">Váltás hang, rezgés és néma között</string>
+    <string name="unica_bixby_name_7">Ne zavarjanak</string>
+    <string name="unica_bixby_summary_7">A Ne zavarjanak be- vagy kikapcsolása</string>
+    <string name="unica_bixby_name_8">Ne csináljon semmit</string>
+    <string name="unica_bixby_summary_8">A Bixby gomb figyelmen kívül marad</string>
+    <string name="unica_bixby_summary_8_hold">A nyomva tartás nem csinál semmi többet</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Кнопка Bixby</string>
+    <string name="unica_bixby_intro">Выберите, что делает кнопка Bixby при нажатии или удержании.</string>
+    <string name="unica_bixby_press">Нажатие</string>
+    <string name="unica_bixby_hold">Удержание</string>
+    <string name="unica_bixby_press_intro">Выберите, что происходит при нажатии кнопки Bixby.</string>
+    <string name="unica_bixby_hold_intro">Выберите, что происходит при удержании кнопки Bixby. Обычное нажатие тогда срабатывает при отпускании.</string>
+    <string name="unica_bixby_cat_assistants">Ассистенты</string>
+    <string name="unica_bixby_cat_quick">Быстрые действия</string>
+    <string name="unica_bixby_cat_sound">Звук</string>
+    <string name="unica_bixby_cat_off">Выкл.</string>
+    <string name="unica_bixby_summary_0">Открыть Bixby, как стандартная кнопка</string>
+    <string name="unica_bixby_summary_1">Открыть окно Gemini</string>
+    <string name="unica_bixby_name_2">Камера</string>
+    <string name="unica_bixby_summary_2">Открыть камеру</string>
+    <string name="unica_bixby_name_3">Фонарик</string>
+    <string name="unica_bixby_summary_3">Включить или выключить фонарик</string>
+    <string name="unica_bixby_name_4">Снимок экрана</string>
+    <string name="unica_bixby_summary_4">Сделать снимок всего экрана</string>
+    <string name="unica_bixby_name_5">Воспроизведение или пауза</string>
+    <string name="unica_bixby_summary_5">Приостановить или продолжить воспроизведение</string>
+    <string name="unica_bixby_name_6">Режим звука</string>
+    <string name="unica_bixby_summary_6">Переключение между звуком, вибрацией и без звука</string>
+    <string name="unica_bixby_name_7">Не беспокоить</string>
+    <string name="unica_bixby_summary_7">Включить или выключить режим «Не беспокоить»</string>
+    <string name="unica_bixby_name_8">Ничего не делать</string>
+    <string name="unica_bixby_summary_8">Кнопка Bixby игнорируется</string>
+    <string name="unica_bixby_summary_8_hold">Удержание ничего не добавляет</string>
+</resources>

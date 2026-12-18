@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Nút Bixby</string>
+    <string name="unica_bixby_intro">Chọn nút Bixby sẽ làm gì khi bạn nhấn hoặc nhấn giữ.</string>
+    <string name="unica_bixby_press">Nhấn</string>
+    <string name="unica_bixby_hold">Nhấn giữ</string>
+    <string name="unica_bixby_press_intro">Chọn điều xảy ra khi bạn nhấn nút Bixby.</string>
+    <string name="unica_bixby_hold_intro">Chọn điều xảy ra khi bạn nhấn giữ nút Bixby. Khi đó lần nhấn thường sẽ chạy khi bạn thả nút.</string>
+    <string name="unica_bixby_cat_assistants">Trợ lý</string>
+    <string name="unica_bixby_cat_quick">Thao tác nhanh</string>
+    <string name="unica_bixby_cat_sound">Âm thanh</string>
+    <string name="unica_bixby_cat_off">Tắt</string>
+    <string name="unica_bixby_summary_0">Mở Bixby, như nút gốc</string>
+    <string name="unica_bixby_summary_1">Mở cửa sổ Gemini</string>
+    <string name="unica_bixby_name_2">Camera</string>
+    <string name="unica_bixby_summary_2">Mở camera</string>
+    <string name="unica_bixby_name_3">Đèn pin</string>
+    <string name="unica_bixby_summary_3">Bật hoặc tắt đèn pin</string>
+    <string name="unica_bixby_name_4">Ảnh chụp màn hình</string>
+    <string name="unica_bixby_summary_4">Chụp toàn bộ màn hình</string>
+    <string name="unica_bixby_name_5">Phát hoặc tạm dừng</string>
+    <string name="unica_bixby_summary_5">Tạm dừng hoặc tiếp tục nội dung đang phát</string>
+    <string name="unica_bixby_name_6">Chế độ âm thanh</string>
+    <string name="unica_bixby_summary_6">Chuyển giữa âm thanh, rung và tắt tiếng</string>
+    <string name="unica_bixby_name_7">Không làm phiền</string>
+    <string name="unica_bixby_summary_7">Bật hoặc tắt Không làm phiền</string>
+    <string name="unica_bixby_name_8">Không làm gì</string>
+    <string name="unica_bixby_summary_8">Nút Bixby bị bỏ qua</string>
+    <string name="unica_bixby_summary_8_hold">Nhấn giữ không làm gì thêm</string>
+</resources>

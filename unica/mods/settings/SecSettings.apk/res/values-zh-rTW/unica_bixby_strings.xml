@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Bixby 按鍵</string>
+    <string name="unica_bixby_intro">選擇按下或長按 Bixby 按鍵時執行的動作。</string>
+    <string name="unica_bixby_press">按下</string>
+    <string name="unica_bixby_hold">長按</string>
+    <string name="unica_bixby_press_intro">選擇按下 Bixby 按鍵時執行的動作。</string>
+    <string name="unica_bixby_hold_intro">選擇長按 Bixby 按鍵時執行的動作。設定後，一般按下將在放開按鍵時執行。</string>
+    <string name="unica_bixby_cat_assistants">助理</string>
+    <string name="unica_bixby_cat_quick">快速動作</string>
+    <string name="unica_bixby_cat_sound">音效</string>
+    <string name="unica_bixby_cat_off">關閉</string>
+    <string name="unica_bixby_summary_0">開啟 Bixby，與原始按鍵相同</string>
+    <string name="unica_bixby_summary_1">開啟 Gemini 浮動視窗</string>
+    <string name="unica_bixby_name_2">相機</string>
+    <string name="unica_bixby_summary_2">開啟相機</string>
+    <string name="unica_bixby_name_3">手電筒</string>
+    <string name="unica_bixby_summary_3">開啟或關閉手電筒</string>
+    <string name="unica_bixby_name_4">螢幕截圖</string>
+    <string name="unica_bixby_summary_4">擷取整個螢幕</string>
+    <string name="unica_bixby_name_5">播放或暫停媒體</string>
+    <string name="unica_bixby_summary_5">暫停或繼續目前播放</string>
+    <string name="unica_bixby_name_6">音效模式</string>
+    <string name="unica_bixby_summary_6">在音效、震動和靜音之間切換</string>
+    <string name="unica_bixby_name_7">勿擾模式</string>
+    <string name="unica_bixby_summary_7">開啟或關閉勿擾模式</string>
+    <string name="unica_bixby_name_8">不執行任何動作</string>
+    <string name="unica_bixby_summary_8">忽略 Bixby 按鍵</string>
+    <string name="unica_bixby_summary_8_hold">長按不執行額外動作</string>
+</resources>

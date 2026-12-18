@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Bixby tuşu</string>
+    <string name="unica_bixby_intro">Bixby tuşuna bastığınızda veya basılı tuttuğunuzda ne olacağını seçin.</string>
+    <string name="unica_bixby_press">Basma</string>
+    <string name="unica_bixby_hold">Basılı tutma</string>
+    <string name="unica_bixby_press_intro">Bixby tuşuna bastığınızda ne olacağını seçin.</string>
+    <string name="unica_bixby_hold_intro">Bixby tuşunu basılı tuttuğunuzda ne olacağını seçin. Normal basma bu durumda tuşu bıraktığınızda çalışır.</string>
+    <string name="unica_bixby_cat_assistants">Asistanlar</string>
+    <string name="unica_bixby_cat_quick">Hızlı işlemler</string>
+    <string name="unica_bixby_cat_sound">Ses</string>
+    <string name="unica_bixby_cat_off">Kapalı</string>
+    <string name="unica_bixby_summary_0">Bixby\'yi aç, orijinal tuş gibi</string>
+    <string name="unica_bixby_summary_1">Gemini penceresini aç</string>
+    <string name="unica_bixby_name_2">Kamera</string>
+    <string name="unica_bixby_summary_2">Kamerayı aç</string>
+    <string name="unica_bixby_name_3">El feneri</string>
+    <string name="unica_bixby_summary_3">El fenerini aç veya kapat</string>
+    <string name="unica_bixby_name_4">Ekran görüntüsü</string>
+    <string name="unica_bixby_summary_4">Tüm ekranı yakala</string>
+    <string name="unica_bixby_name_5">Medyayı oynat veya duraklat</string>
+    <string name="unica_bixby_summary_5">Çalanı duraklat veya devam ettir</string>
+    <string name="unica_bixby_name_6">Ses modu</string>
+    <string name="unica_bixby_summary_6">Ses, titreşim ve sessiz arasında geçiş yap</string>
+    <string name="unica_bixby_name_7">Rahatsız etmeyin</string>
+    <string name="unica_bixby_summary_7">Rahatsız etmeyin modunu aç veya kapat</string>
+    <string name="unica_bixby_name_8">Hiçbir şey yapma</string>
+    <string name="unica_bixby_summary_8">Bixby tuşu yok sayılır</string>
+    <string name="unica_bixby_summary_8_hold">Basılı tutmak ek bir şey yapmaz</string>
+</resources>

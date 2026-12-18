@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Tombol Bixby</string>
+    <string name="unica_bixby_intro">Pilih apa yang dilakukan tombol Bixby saat ditekan atau ditekan lama.</string>
+    <string name="unica_bixby_press">Tekan</string>
+    <string name="unica_bixby_hold">Tekan lama</string>
+    <string name="unica_bixby_press_intro">Pilih apa yang terjadi saat Anda menekan tombol Bixby.</string>
+    <string name="unica_bixby_hold_intro">Pilih apa yang terjadi saat Anda menekan lama tombol Bixby. Tekanan biasa kemudian dijalankan saat tombol dilepas.</string>
+    <string name="unica_bixby_cat_assistants">Asisten</string>
+    <string name="unica_bixby_cat_quick">Tindakan cepat</string>
+    <string name="unica_bixby_cat_sound">Suara</string>
+    <string name="unica_bixby_cat_off">Mati</string>
+    <string name="unica_bixby_summary_0">Buka Bixby, seperti tombol bawaan</string>
+    <string name="unica_bixby_summary_1">Buka jendela Gemini</string>
+    <string name="unica_bixby_name_2">Kamera</string>
+    <string name="unica_bixby_summary_2">Buka kamera</string>
+    <string name="unica_bixby_name_3">Senter</string>
+    <string name="unica_bixby_summary_3">Nyalakan atau matikan senter</string>
+    <string name="unica_bixby_name_4">Tangkapan layar</string>
+    <string name="unica_bixby_summary_4">Tangkap seluruh layar</string>
+    <string name="unica_bixby_name_5">Putar atau jeda media</string>
+    <string name="unica_bixby_summary_5">Jeda atau lanjutkan yang sedang diputar</string>
+    <string name="unica_bixby_name_6">Mode suara</string>
+    <string name="unica_bixby_summary_6">Beralih antara suara, getar, dan senyap</string>
+    <string name="unica_bixby_name_7">Jangan ganggu</string>
+    <string name="unica_bixby_summary_7">Aktifkan atau nonaktifkan Jangan ganggu</string>
+    <string name="unica_bixby_name_8">Tidak melakukan apa pun</string>
+    <string name="unica_bixby_summary_8">Tombol Bixby diabaikan</string>
+    <string name="unica_bixby_summary_8_hold">Menekan lama tidak melakukan apa pun tambahan</string>
+</resources>

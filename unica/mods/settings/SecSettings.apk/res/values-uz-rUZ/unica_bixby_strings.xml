@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Bixby tugmasi</string>
+    <string name="unica_bixby_intro">Bixby tugmasi bosilganda yoki bosib turilganda nima qilishini tanlang.</string>
+    <string name="unica_bixby_press">Bosish</string>
+    <string name="unica_bixby_hold">Bosib turish</string>
+    <string name="unica_bixby_press_intro">Bixby tugmasi bosilganda nima bo‘lishini tanlang.</string>
+    <string name="unica_bixby_hold_intro">Bixby tugmasi bosib turilganda nima bo‘lishini tanlang. Oddiy bosish bu holda tugma qo‘yib yuborilganda ishlaydi.</string>
+    <string name="unica_bixby_cat_assistants">Assistentlar</string>
+    <string name="unica_bixby_cat_quick">Tezkor amallar</string>
+    <string name="unica_bixby_cat_sound">Ovoz</string>
+    <string name="unica_bixby_cat_off">O‘chiq</string>
+    <string name="unica_bixby_summary_0">Bixby’ni ochish, asl tugma kabi</string>
+    <string name="unica_bixby_summary_1">Gemini oynasini ochish</string>
+    <string name="unica_bixby_name_2">Kamera</string>
+    <string name="unica_bixby_summary_2">Kamerani ochish</string>
+    <string name="unica_bixby_name_3">Fonar</string>
+    <string name="unica_bixby_summary_3">Fonarni yoqish yoki o‘chirish</string>
+    <string name="unica_bixby_name_4">Skrinshot</string>
+    <string name="unica_bixby_summary_4">Butun ekranni suratga olish</string>
+    <string name="unica_bixby_name_5">Ijro yoki pauza</string>
+    <string name="unica_bixby_summary_5">Ijroni pauza qilish yoki davom ettirish</string>
+    <string name="unica_bixby_name_6">Ovoz rejimi</string>
+    <string name="unica_bixby_summary_6">Ovoz, tebranish va ovozsiz o‘rtasida almashish</string>
+    <string name="unica_bixby_name_7">Bezovta qilinmasin</string>
+    <string name="unica_bixby_summary_7">Bezovta qilinmasin rejimini yoqish yoki o‘chirish</string>
+    <string name="unica_bixby_name_8">Hech narsa qilmaslik</string>
+    <string name="unica_bixby_summary_8">Bixby tugmasi e’tiborsiz qoldiriladi</string>
+    <string name="unica_bixby_summary_8_hold">Bosib turish qo‘shimcha hech narsa qilmaydi</string>
+</resources>

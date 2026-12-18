@@ -1,9 +1,9 @@
 diff --git a/b/smali_classes2/com/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable.smali b/smali_classes2/com/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable.smali
 new file mode 100644
-index 0000000..be43acc
+index 0000000..ff19e8b
 --- /dev/null
 +++ b/smali_classes2/com/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable.smali
-@@ -0,0 +1,263 @@
+@@ -0,0 +1,452 @@
 +.class final Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;
 +.super Ljava/lang/Object;
 +.source "PhoneWindowManager.java"
@@ -11,32 +11,221 @@ index 0000000..be43acc
 +# interfaces
 +.implements Ljava/lang/Runnable;
 +
++
++# static fields
++.field private static volatile sDown:Z
++
++.field private static volatile sLongFired:Z
++
++.field private static volatile sSeq:I
++
++
 +# instance fields
++.field private final mAction:I
++
 +.field private final mPolicy:Lcom/android/server/policy/PhoneWindowManager;
 +
++.field private final mSeq:I
++
++
 +# direct methods
-+.method constructor <init>(Lcom/android/server/policy/PhoneWindowManager;)V
++.method constructor <init>(Lcom/android/server/policy/PhoneWindowManager;II)V
 +    .locals 0
 +
 +    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 +
 +    iput-object p1, p0, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->mPolicy:Lcom/android/server/policy/PhoneWindowManager;
 +
++    iput p2, p0, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->mAction:I
++
++    iput p3, p0, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->mSeq:I
++
 +    return-void
 +.end method
 +
-+# virtual methods
-+.method public run()V
-+    .locals 10
++# Run an action on its own thread. seq -1 runs it now, otherwise it is the
++# long-press timer for that press.
++.method static start(Lcom/android/server/policy/PhoneWindowManager;II)V
++    .locals 3
 +
-+    :try_start_0
-+    const-string v0, "persist.sys.unica.bixby_action"
++    new-instance v0, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;
 +
-+    const/4 v1, 0x0
++    invoke-direct {v0, p0, p1, p2}, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;-><init>(Lcom/android/server/policy/PhoneWindowManager;II)V
++
++    new-instance v1, Ljava/lang/Thread;
++
++    const-string v2, "UN1CA-BixbyKey"
++
++    invoke-direct {v1, v0, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
++
++    invoke-virtual {v1}, Ljava/lang/Thread;->start()V
++
++    return-void
++.end method
++
++# Called for every Bixby key event. Without a long-press action the press
++# action runs on key down as before. With one, holding the key for 500 ms runs
++# the long-press action and a shorter press runs the press action on key up.
++.method static onKey(Lcom/android/server/policy/PhoneWindowManager;Landroid/view/KeyEvent;)V
++    .locals 5
++
++    const-string v0, "persist.sys.unica.bixby_long_action"
++
++    const/16 v1, 0x8
 +
 +    invoke-static {v0, v1}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
 +
 +    move-result v0
++
++    const-string v1, "persist.sys.unica.bixby_action"
++
++    const/4 v2, 0x0
++
++    invoke-static {v1, v2}, Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I
++
++    move-result v1
++
++    invoke-virtual {p1}, Landroid/view/KeyEvent;->getAction()I
++
++    move-result v2
++
++    if-nez v2, :key_up
++
++    invoke-virtual {p1}, Landroid/view/KeyEvent;->getRepeatCount()I
++
++    move-result v3
++
++    if-nez v3, :done
++
++    const/16 v3, 0x8
++
++    if-ne v0, v3, :arm_long_press
++
++    const/4 v3, -0x1
++
++    invoke-static {p0, v1, v3}, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->start(Lcom/android/server/policy/PhoneWindowManager;II)V
++
++    goto :done
++
++    :arm_long_press
++    const/4 v3, 0x1
++
++    sput-boolean v3, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->sDown:Z
++
++    const/4 v3, 0x0
++
++    sput-boolean v3, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->sLongFired:Z
++
++    sget v3, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->sSeq:I
++
++    add-int/lit8 v3, v3, 0x1
++
++    sput v3, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->sSeq:I
++
++    invoke-static {p0, v0, v3}, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->start(Lcom/android/server/policy/PhoneWindowManager;II)V
++
++    goto :done
++
++    :key_up
++    const/4 v3, 0x1
++
++    if-ne v2, v3, :done
++
++    sget-boolean v3, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->sDown:Z
++
++    if-eqz v3, :done
++
++    const/4 v3, 0x0
++
++    sput-boolean v3, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->sDown:Z
++
++    sget-boolean v3, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->sLongFired:Z
++
++    if-nez v3, :done
++
++    sget v3, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->sSeq:I
++
++    add-int/lit8 v3, v3, 0x1
++
++    sput v3, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->sSeq:I
++
++    const/4 v3, -0x1
++
++    invoke-static {p0, v1, v3}, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->start(Lcom/android/server/policy/PhoneWindowManager;II)V
++
++    :done
++    return-void
++.end method
++
++
++# virtual methods
++.method public run()V
++    .locals 4
++
++    iget v0, p0, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->mSeq:I
++
++    if-ltz v0, :perform
++
++    :try_start_0
++    const-wide/16 v1, 0x1f4
++
++    invoke-static {v1, v2}, Ljava/lang/Thread;->sleep(J)V
++
++    sget v1, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->sSeq:I
++
++    if-ne v0, v1, :done
++
++    sget-boolean v1, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->sDown:Z
++
++    if-eqz v1, :done
++
++    const/4 v1, 0x1
++
++    sput-boolean v1, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->sLongFired:Z
++
++    iget-object v1, p0, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->mPolicy:Lcom/android/server/policy/PhoneWindowManager;
++
++    iget-object v1, v1, Lcom/android/server/policy/PhoneWindowManager;->mContext:Landroid/content/Context;
++
++    const-class v2, Landroid/os/Vibrator;
++
++    invoke-virtual {v1, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Landroid/os/Vibrator;
++
++    if-eqz v1, :perform
++
++    const/4 v2, 0x5
++
++    invoke-static {v2}, Landroid/os/VibrationEffect;->createPredefined(I)Landroid/os/VibrationEffect;
++
++    move-result-object v2
++
++    invoke-virtual {v1, v2}, Landroid/os/Vibrator;->vibrate(Landroid/os/VibrationEffect;)V
++    :try_end_0
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++
++    :perform
++    iget v0, p0, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->mAction:I
++
++    invoke-direct {p0, v0}, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->perform(I)V
++
++    :done
++    return-void
++
++    :catch_0
++    move-exception v0
++
++    return-void
++.end method
++
++.method private perform(I)V
++    .locals 10
++
++    :try_start_0
++    move v0, p1
 +
 +    iget-object v2, p0, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->mPolicy:Lcom/android/server/policy/PhoneWindowManager;
 +
@@ -271,23 +460,16 @@ diff --git a/smali_classes2/com/android/server/policy/PhoneWindowManager.smali b
 index 62b0b81..3464153 100644
 --- a/smali_classes2/com/android/server/policy/PhoneWindowManager.smali
 +++ b/smali_classes2/com/android/server/policy/PhoneWindowManager.smali
-@@ -14720,6 +14720,23 @@
+@@ -14720,6 +14720,16 @@
  
      move-object/from16 v2, p1
  
-+    # Handle the Exynos9810 physical Bixby key by scan code.
++    # Handle the Exynos9810 physical Bixby key by scan code, both press and release.
 +    invoke-virtual {v2}, Landroid/view/KeyEvent;->getScanCode()I
 +    move-result v13
 +    const/16 v14, 0x2bf
 +    if-ne v13, v14, :unica_bixby_passthrough
-+    invoke-virtual {v2}, Landroid/view/KeyEvent;->getAction()I
-+    move-result v13
-+    if-nez v13, :unica_bixby_consume
-+    invoke-virtual {v2}, Landroid/view/KeyEvent;->getRepeatCount()I
-+    move-result v13
-+    if-nez v13, :unica_bixby_consume
-+    invoke-static {v1}, Lcom/android/server/policy/PhoneWindowManager;->unicaBixbyRemap(Lcom/android/server/policy/PhoneWindowManager;)Z
-+    :unica_bixby_consume
++    invoke-static {v1, v2}, Lcom/android/server/policy/PhoneWindowManager;->unicaBixbyRemap(Lcom/android/server/policy/PhoneWindowManager;Landroid/view/KeyEvent;)Z
 +    const/4 v0, 0x1
 +    return v0
 +    :unica_bixby_passthrough
@@ -295,20 +477,15 @@ index 62b0b81..3464153 100644
      move-object/from16 v0, p2
  
      invoke-virtual {v2}, Landroid/view/KeyEvent;->getKeyCode()I
-@@ -28122,3 +28139,25 @@
+@@ -28122,3 +28132,20 @@
  
      return-void
  .end method
 +
-+.method static synthetic unicaBixbyRemap(Lcom/android/server/policy/PhoneWindowManager;)Z
++.method static synthetic unicaBixbyRemap(Lcom/android/server/policy/PhoneWindowManager;Landroid/view/KeyEvent;)Z
 +    .locals 3
 +    :try_start_0
-+    new-instance v0, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;
-+    invoke-direct {v0, p0}, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;-><init>(Lcom/android/server/policy/PhoneWindowManager;)V
-+    new-instance v1, Ljava/lang/Thread;
-+    const-string v2, "UN1CA-BixbyKey"
-+    invoke-direct {v1, v0, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
-+    invoke-virtual {v1}, Ljava/lang/Thread;->start()V
++    invoke-static {p0, p1}, Lcom/android/server/policy/PhoneWindowManager$UnicaBixbyRunnable;->onKey(Lcom/android/server/policy/PhoneWindowManager;Landroid/view/KeyEvent;)V
 +    :try_end_0
 +    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 +    const/4 v0, 0x1

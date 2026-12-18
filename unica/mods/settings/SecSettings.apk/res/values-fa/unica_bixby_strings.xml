@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">دکمه Bixby</string>
+    <string name="unica_bixby_intro">انتخاب کنید دکمه Bixby با فشار دادن یا نگه داشتن چه کاری انجام دهد.</string>
+    <string name="unica_bixby_press">فشار دادن</string>
+    <string name="unica_bixby_hold">فشار دادن و نگه داشتن</string>
+    <string name="unica_bixby_press_intro">انتخاب کنید با فشار دادن دکمه Bixby چه اتفاقی بیفتد.</string>
+    <string name="unica_bixby_hold_intro">انتخاب کنید با نگه داشتن دکمه Bixby چه اتفاقی بیفتد. در این حالت فشار عادی هنگام رها کردن دکمه اجرا می‌شود.</string>
+    <string name="unica_bixby_cat_assistants">دستیارها</string>
+    <string name="unica_bixby_cat_quick">کارهای سریع</string>
+    <string name="unica_bixby_cat_sound">صدا</string>
+    <string name="unica_bixby_cat_off">خاموش</string>
+    <string name="unica_bixby_summary_0">باز کردن Bixby، مانند دکمه اصلی</string>
+    <string name="unica_bixby_summary_1">باز کردن پنجره Gemini</string>
+    <string name="unica_bixby_name_2">دوربین</string>
+    <string name="unica_bixby_summary_2">باز کردن دوربین</string>
+    <string name="unica_bixby_name_3">چراغ‌قوه</string>
+    <string name="unica_bixby_summary_3">روشن یا خاموش کردن چراغ‌قوه</string>
+    <string name="unica_bixby_name_4">عکس صفحه</string>
+    <string name="unica_bixby_summary_4">گرفتن عکس از کل صفحه</string>
+    <string name="unica_bixby_name_5">پخش یا توقف رسانه</string>
+    <string name="unica_bixby_summary_5">توقف یا ادامه پخش</string>
+    <string name="unica_bixby_name_6">حالت صدا</string>
+    <string name="unica_bixby_summary_6">جابه‌جایی بین صدا، لرزش و بی‌صدا</string>
+    <string name="unica_bixby_name_7">مزاحم نشوید</string>
+    <string name="unica_bixby_summary_7">روشن یا خاموش کردن مزاحم نشوید</string>
+    <string name="unica_bixby_name_8">هیچ کاری نکن</string>
+    <string name="unica_bixby_summary_8">دکمه Bixby نادیده گرفته می‌شود</string>
+    <string name="unica_bixby_summary_8_hold">نگه داشتن کار اضافه‌ای انجام نمی‌دهد</string>
+</resources>

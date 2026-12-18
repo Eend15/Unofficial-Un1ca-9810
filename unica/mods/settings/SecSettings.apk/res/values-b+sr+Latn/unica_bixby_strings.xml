@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Dugme Bixby</string>
+    <string name="unica_bixby_intro">Izaberite šta dugme Bixby radi kada ga pritisnete ili zadržite.</string>
+    <string name="unica_bixby_press">Pritisak</string>
+    <string name="unica_bixby_hold">Pritisni i zadrži</string>
+    <string name="unica_bixby_press_intro">Izaberite šta se dešava kada pritisnete dugme Bixby.</string>
+    <string name="unica_bixby_hold_intro">Izaberite šta se dešava kada zadržite dugme Bixby. Običan pritisak se tada izvršava kada pustite dugme.</string>
+    <string name="unica_bixby_cat_assistants">Asistenti</string>
+    <string name="unica_bixby_cat_quick">Brze radnje</string>
+    <string name="unica_bixby_cat_sound">Zvuk</string>
+    <string name="unica_bixby_cat_off">Isključeno</string>
+    <string name="unica_bixby_summary_0">Otvori Bixby, kao originalno dugme</string>
+    <string name="unica_bixby_summary_1">Otvori Gemini prozor</string>
+    <string name="unica_bixby_name_2">Kamera</string>
+    <string name="unica_bixby_summary_2">Otvori kameru</string>
+    <string name="unica_bixby_name_3">Baterijska lampa</string>
+    <string name="unica_bixby_summary_3">Uključi ili isključi baterijsku lampu</string>
+    <string name="unica_bixby_name_4">Snimak ekrana</string>
+    <string name="unica_bixby_summary_4">Snimi ceo ekran</string>
+    <string name="unica_bixby_name_5">Pusti ili pauziraj</string>
+    <string name="unica_bixby_summary_5">Pauziraj ili nastavi reprodukciju</string>
+    <string name="unica_bixby_name_6">Režim zvuka</string>
+    <string name="unica_bixby_summary_6">Prebacuj između zvuka, vibracije i nečujnog režima</string>
+    <string name="unica_bixby_name_7">Ne uznemiravaj</string>
+    <string name="unica_bixby_summary_7">Uključi ili isključi Ne uznemiravaj</string>
+    <string name="unica_bixby_name_8">Ne radi ništa</string>
+    <string name="unica_bixby_summary_8">Dugme Bixby se zanemaruje</string>
+    <string name="unica_bixby_summary_8_hold">Zadržavanje ne radi ništa dodatno</string>
+</resources>

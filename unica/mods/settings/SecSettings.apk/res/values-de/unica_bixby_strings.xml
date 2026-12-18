@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Bixby-Taste</string>
+    <string name="unica_bixby_intro">Lege fest, was die Bixby-Taste beim Drücken oder Gedrückthalten tut.</string>
+    <string name="unica_bixby_press">Drücken</string>
+    <string name="unica_bixby_hold">Gedrückt halten</string>
+    <string name="unica_bixby_press_intro">Lege fest, was beim Drücken der Bixby-Taste passiert.</string>
+    <string name="unica_bixby_hold_intro">Lege fest, was beim Gedrückthalten der Bixby-Taste passiert. Ein normaler Druck wird dann beim Loslassen ausgeführt.</string>
+    <string name="unica_bixby_cat_assistants">Assistenten</string>
+    <string name="unica_bixby_cat_quick">Schnellaktionen</string>
+    <string name="unica_bixby_cat_sound">Ton</string>
+    <string name="unica_bixby_cat_off">Aus</string>
+    <string name="unica_bixby_summary_0">Bixby öffnen, wie die Standardtaste</string>
+    <string name="unica_bixby_summary_1">Gemini-Overlay öffnen</string>
+    <string name="unica_bixby_name_2">Kamera</string>
+    <string name="unica_bixby_summary_2">Kamera öffnen</string>
+    <string name="unica_bixby_name_3">Taschenlampe</string>
+    <string name="unica_bixby_summary_3">Taschenlampe ein- oder ausschalten</string>
+    <string name="unica_bixby_name_4">Screenshot</string>
+    <string name="unica_bixby_summary_4">Den ganzen Bildschirm aufnehmen</string>
+    <string name="unica_bixby_name_5">Medien abspielen oder pausieren</string>
+    <string name="unica_bixby_summary_5">Wiedergabe pausieren oder fortsetzen</string>
+    <string name="unica_bixby_name_6">Tonmodus</string>
+    <string name="unica_bixby_summary_6">Zwischen Ton, Vibration und Stumm wechseln</string>
+    <string name="unica_bixby_name_7">Nicht stören</string>
+    <string name="unica_bixby_summary_7">Nicht stören ein- oder ausschalten</string>
+    <string name="unica_bixby_name_8">Nichts tun</string>
+    <string name="unica_bixby_summary_8">Die Bixby-Taste wird ignoriert</string>
+    <string name="unica_bixby_summary_8_hold">Gedrückthalten bewirkt nichts zusätzlich</string>
+</resources>

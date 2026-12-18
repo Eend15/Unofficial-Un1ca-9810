@@ -44,13 +44,69 @@
     return p0
 .end method
 
-# The saved action, or 0 (Bixby) when it is not set or out of range
-.method public static currentAction()I
+# Key prefix like "unica_bixby_action_", including the last underscore
+.method public static prefixOf(Ljava/lang/String;)Ljava/lang/String;
     .locals 2
 
-    const-string v0, "persist.sys.unica.bixby_action"
+    const/16 v0, 0x5f
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->lastIndexOf(I)I
+
+    move-result v0
+
+    add-int/lit8 v0, v0, 0x1
 
     const/4 v1, 0x0
+
+    invoke-virtual {p0, v1, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+# True for the press-and-hold preferences
+.method public static isLong(Ljava/lang/String;)Z
+    .locals 1
+
+    const-string v0, "long"
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public static propOf(Z)Ljava/lang/String;
+    .locals 0
+
+    if-eqz p0, :press
+
+    const-string p0, "persist.sys.unica.bixby_long_action"
+
+    return-object p0
+
+    :press
+    const-string p0, "persist.sys.unica.bixby_action"
+
+    return-object p0
+.end method
+
+# The saved action. Press defaults to Bixby (0), press and hold to nothing (8).
+.method public static currentAction(Z)I
+    .locals 3
+
+    const/4 v1, 0x0
+
+    if-eqz p0, :read
+
+    const/16 v1, 0x8
+
+    :read
+    invoke-static {p0}, Lio/mesalabs/unica/settings/ui/BixbyActionRadioPreferenceController;->propOf(Z)Ljava/lang/String;
+
+    move-result-object v0
 
     invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->getInt(Ljava/lang/String;I)I
 
@@ -58,12 +114,12 @@
 
     if-ltz v0, :reset
 
-    const/16 v1, 0x9
+    const/16 v2, 0x9
 
-    if-lt v0, v1, :ok
+    if-lt v0, v2, :ok
 
     :reset
-    const/4 v0, 0x0
+    move v0, v1
 
     :ok
     return v0
@@ -92,13 +148,17 @@
 
     check-cast v1, Landroidx/preference/TwoStatePreference;
 
+    invoke-static {v0}, Lio/mesalabs/unica/settings/ui/BixbyActionRadioPreferenceController;->isLong(Ljava/lang/String;)Z
+
+    move-result v2
+
+    invoke-static {v2}, Lio/mesalabs/unica/settings/ui/BixbyActionRadioPreferenceController;->currentAction(Z)I
+
+    move-result v2
+
     invoke-static {v0}, Lio/mesalabs/unica/settings/ui/BixbyActionRadioPreferenceController;->actionOf(Ljava/lang/String;)I
 
     move-result v0
-
-    invoke-static {}, Lio/mesalabs/unica/settings/ui/BixbyActionRadioPreferenceController;->currentAction()I
-
-    move-result v2
 
     if-ne v0, v2, :off
 
@@ -262,7 +322,7 @@
 .end method
 
 .method public onPreferenceChange(Landroidx/preference/Preference;Ljava/lang/Object;)Z
-    .locals 5
+    .locals 6
 
     # Tapping the selected option again must not clear it
     check-cast p2, Ljava/lang/Boolean;
@@ -280,19 +340,29 @@
     :select
     invoke-virtual {p1}, Landroidx/preference/Preference;->getKey()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object v5
 
-    invoke-static {v0}, Lio/mesalabs/unica/settings/ui/BixbyActionRadioPreferenceController;->actionOf(Ljava/lang/String;)I
+    invoke-static {v5}, Lio/mesalabs/unica/settings/ui/BixbyActionRadioPreferenceController;->actionOf(Ljava/lang/String;)I
 
     move-result v0
 
-    const-string v1, "persist.sys.unica.bixby_action"
+    invoke-static {v5}, Lio/mesalabs/unica/settings/ui/BixbyActionRadioPreferenceController;->isLong(Ljava/lang/String;)Z
+
+    move-result v1
+
+    invoke-static {v1}, Lio/mesalabs/unica/settings/ui/BixbyActionRadioPreferenceController;->propOf(Z)Ljava/lang/String;
+
+    move-result-object v1
 
     invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
 
     move-result-object v2
 
     invoke-static {v1, v2}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
+
+    invoke-static {v5}, Lio/mesalabs/unica/settings/ui/BixbyActionRadioPreferenceController;->prefixOf(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
 
     # Uncheck every other option on the page
     iget-object v1, p0, Lio/mesalabs/unica/settings/ui/BixbyActionRadioPreferenceController;->mScreen:Landroidx/preference/PreferenceScreen;
@@ -308,9 +378,7 @@
 
     new-instance v3, Ljava/lang/StringBuilder;
 
-    const-string v4, "unica_bixby_action_"
-
-    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-direct {v3, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 

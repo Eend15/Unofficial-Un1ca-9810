@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Bixby बटण</string>
+    <string name="unica_bixby_intro">Bixby बटण दाबल्यावर किंवा दाबून ठेवल्यावर काय करावे ते निवडा.</string>
+    <string name="unica_bixby_press">दाबा</string>
+    <string name="unica_bixby_hold">दाबून ठेवा</string>
+    <string name="unica_bixby_press_intro">Bixby बटण दाबल्यावर काय व्हावे ते निवडा.</string>
+    <string name="unica_bixby_hold_intro">Bixby बटण दाबून ठेवल्यावर काय व्हावे ते निवडा. तेव्हा सामान्य दाबणे बटण सोडल्यावर चालेल.</string>
+    <string name="unica_bixby_cat_assistants">सहाय्यक</string>
+    <string name="unica_bixby_cat_quick">जलद क्रिया</string>
+    <string name="unica_bixby_cat_sound">आवाज</string>
+    <string name="unica_bixby_cat_off">बंद</string>
+    <string name="unica_bixby_summary_0">Bixby उघडा, मूळ बटणाप्रमाणे</string>
+    <string name="unica_bixby_summary_1">Gemini विंडो उघडा</string>
+    <string name="unica_bixby_name_2">कॅमेरा</string>
+    <string name="unica_bixby_summary_2">कॅमेरा उघडा</string>
+    <string name="unica_bixby_name_3">टॉर्च</string>
+    <string name="unica_bixby_summary_3">टॉर्च चालू किंवा बंद करा</string>
+    <string name="unica_bixby_name_4">स्क्रीनशॉट</string>
+    <string name="unica_bixby_summary_4">संपूर्ण स्क्रीन कॅप्चर करा</string>
+    <string name="unica_bixby_name_5">मीडिया प्ले किंवा पॉझ करा</string>
+    <string name="unica_bixby_summary_5">चालू असलेले थांबवा किंवा पुन्हा सुरू करा</string>
+    <string name="unica_bixby_name_6">आवाज मोड</string>
+    <string name="unica_bixby_summary_6">आवाज, कंपन आणि म्यूट यांमध्ये बदला</string>
+    <string name="unica_bixby_name_7">व्यत्यय आणू नका</string>
+    <string name="unica_bixby_summary_7">व्यत्यय आणू नका चालू किंवा बंद करा</string>
+    <string name="unica_bixby_name_8">काहीही करू नका</string>
+    <string name="unica_bixby_summary_8">Bixby बटणाकडे दुर्लक्ष केले जाते</string>
+    <string name="unica_bixby_summary_8_hold">दाबून ठेवल्याने काहीही अतिरिक्त होत नाही</string>
+</resources>

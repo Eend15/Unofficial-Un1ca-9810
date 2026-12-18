@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Κουμπί Bixby</string>
+    <string name="unica_bixby_intro">Επιλέξτε τι κάνει το κουμπί Bixby όταν το πατάτε ή το κρατάτε πατημένο.</string>
+    <string name="unica_bixby_press">Πάτημα</string>
+    <string name="unica_bixby_hold">Παρατεταμένο πάτημα</string>
+    <string name="unica_bixby_press_intro">Επιλέξτε τι συμβαίνει όταν πατάτε το κουμπί Bixby.</string>
+    <string name="unica_bixby_hold_intro">Επιλέξτε τι συμβαίνει όταν κρατάτε πατημένο το κουμπί Bixby. Το κανονικό πάτημα εκτελείται τότε όταν το αφήνετε.</string>
+    <string name="unica_bixby_cat_assistants">Βοηθοί</string>
+    <string name="unica_bixby_cat_quick">Γρήγορες ενέργειες</string>
+    <string name="unica_bixby_cat_sound">Ήχος</string>
+    <string name="unica_bixby_cat_off">Απενεργοποίηση</string>
+    <string name="unica_bixby_summary_0">Άνοιγμα του Bixby, όπως το αρχικό κουμπί</string>
+    <string name="unica_bixby_summary_1">Άνοιγμα του παραθύρου Gemini</string>
+    <string name="unica_bixby_name_2">Κάμερα</string>
+    <string name="unica_bixby_summary_2">Άνοιγμα της κάμερας</string>
+    <string name="unica_bixby_name_3">Φακός</string>
+    <string name="unica_bixby_summary_3">Ενεργοποίηση ή απενεργοποίηση του φακού</string>
+    <string name="unica_bixby_name_4">Στιγμιότυπο οθόνης</string>
+    <string name="unica_bixby_summary_4">Λήψη ολόκληρης της οθόνης</string>
+    <string name="unica_bixby_name_5">Αναπαραγωγή ή παύση</string>
+    <string name="unica_bixby_summary_5">Παύση ή συνέχιση της αναπαραγωγής</string>
+    <string name="unica_bixby_name_6">Λειτουργία ήχου</string>
+    <string name="unica_bixby_summary_6">Εναλλαγή μεταξύ ήχου, δόνησης και σίγασης</string>
+    <string name="unica_bixby_name_7">Μην ενοχλείτε</string>
+    <string name="unica_bixby_summary_7">Ενεργοποίηση ή απενεργοποίηση του Μην ενοχλείτε</string>
+    <string name="unica_bixby_name_8">Καμία ενέργεια</string>
+    <string name="unica_bixby_summary_8">Το κουμπί Bixby αγνοείται</string>
+    <string name="unica_bixby_summary_8_hold">Το παρατεταμένο πάτημα δεν κάνει τίποτα επιπλέον</string>
+</resources>

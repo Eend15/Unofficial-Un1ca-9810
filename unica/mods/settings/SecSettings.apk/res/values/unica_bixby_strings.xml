@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_name_0">Bixby</string>
+    <string name="unica_bixby_name_1">Google Gemini</string>
+    <string name="unica_bixby_title">Bixby button</string>
+    <string name="unica_bixby_intro">Choose what the Bixby button does when you press it or hold it.</string>
+    <string name="unica_bixby_press">Press</string>
+    <string name="unica_bixby_hold">Press and hold</string>
+    <string name="unica_bixby_press_intro">Choose what happens when you press the Bixby button.</string>
+    <string name="unica_bixby_hold_intro">Choose what happens when you hold the Bixby button. A normal press then runs when you let go of the button.</string>
+    <string name="unica_bixby_cat_assistants">Assistants</string>
+    <string name="unica_bixby_cat_quick">Quick actions</string>
+    <string name="unica_bixby_cat_sound">Sound</string>
+    <string name="unica_bixby_cat_off">Off</string>
+    <string name="unica_bixby_summary_0">Open Bixby, like the stock button</string>
+    <string name="unica_bixby_summary_1">Open the Gemini overlay</string>
+    <string name="unica_bixby_name_2">Camera</string>
+    <string name="unica_bixby_summary_2">Open the camera</string>
+    <string name="unica_bixby_name_3">Flashlight</string>
+    <string name="unica_bixby_summary_3">Turn the flashlight on or off</string>
+    <string name="unica_bixby_name_4">Screenshot</string>
+    <string name="unica_bixby_summary_4">Capture the whole screen</string>
+    <string name="unica_bixby_name_5">Play or pause media</string>
+    <string name="unica_bixby_summary_5">Pause or resume what is playing</string>
+    <string name="unica_bixby_name_6">Sound mode</string>
+    <string name="unica_bixby_summary_6">Switch between sound, vibrate and mute</string>
+    <string name="unica_bixby_name_7">Do not disturb</string>
+    <string name="unica_bixby_summary_7">Turn Do not disturb on or off</string>
+    <string name="unica_bixby_name_8">Do nothing</string>
+    <string name="unica_bixby_summary_8">The Bixby button is ignored</string>
+    <string name="unica_bixby_summary_8_hold">Holding the button does nothing extra</string>
+</resources>

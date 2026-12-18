@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Bixby 버튼</string>
+    <string name="unica_bixby_intro">Bixby 버튼을 누르거나 길게 눌렀을 때 실행할 동작을 선택하세요.</string>
+    <string name="unica_bixby_press">누르기</string>
+    <string name="unica_bixby_hold">길게 누르기</string>
+    <string name="unica_bixby_press_intro">Bixby 버튼을 눌렀을 때 실행할 동작을 선택하세요.</string>
+    <string name="unica_bixby_hold_intro">Bixby 버튼을 길게 눌렀을 때 실행할 동작을 선택하세요. 이 경우 일반 누르기는 버튼에서 손을 뗄 때 실행됩니다.</string>
+    <string name="unica_bixby_cat_assistants">어시스턴트</string>
+    <string name="unica_bixby_cat_quick">빠른 실행</string>
+    <string name="unica_bixby_cat_sound">소리</string>
+    <string name="unica_bixby_cat_off">끄기</string>
+    <string name="unica_bixby_summary_0">기본 버튼처럼 Bixby 열기</string>
+    <string name="unica_bixby_summary_1">Gemini 창 열기</string>
+    <string name="unica_bixby_name_2">카메라</string>
+    <string name="unica_bixby_summary_2">카메라 열기</string>
+    <string name="unica_bixby_name_3">손전등</string>
+    <string name="unica_bixby_summary_3">손전등 켜기 또는 끄기</string>
+    <string name="unica_bixby_name_4">화면 캡처</string>
+    <string name="unica_bixby_summary_4">전체 화면 캡처</string>
+    <string name="unica_bixby_name_5">미디어 재생 또는 일시정지</string>
+    <string name="unica_bixby_summary_5">재생 중인 항목 일시정지 또는 재개</string>
+    <string name="unica_bixby_name_6">소리 모드</string>
+    <string name="unica_bixby_summary_6">소리, 진동, 무음 간 전환</string>
+    <string name="unica_bixby_name_7">방해 금지</string>
+    <string name="unica_bixby_summary_7">방해 금지 켜기 또는 끄기</string>
+    <string name="unica_bixby_name_8">아무것도 안 함</string>
+    <string name="unica_bixby_summary_8">Bixby 버튼이 무시됩니다</string>
+    <string name="unica_bixby_summary_8_hold">길게 눌러도 추가 동작이 없습니다</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Bixby बटन</string>
+    <string name="unica_bixby_intro">चुनें कि Bixby बटन दबाने या दबाकर रखने पर क्या करे।</string>
+    <string name="unica_bixby_press">दबाएं</string>
+    <string name="unica_bixby_hold">दबाकर रखें</string>
+    <string name="unica_bixby_press_intro">चुनें कि Bixby बटन दबाने पर क्या हो।</string>
+    <string name="unica_bixby_hold_intro">चुनें कि Bixby बटन दबाकर रखने पर क्या हो। तब सामान्य दबाना बटन छोड़ने पर चलेगा।</string>
+    <string name="unica_bixby_cat_assistants">असिस्टेंट</string>
+    <string name="unica_bixby_cat_quick">त्वरित कार्य</string>
+    <string name="unica_bixby_cat_sound">ध्वनि</string>
+    <string name="unica_bixby_cat_off">बंद</string>
+    <string name="unica_bixby_summary_0">Bixby खोलें, मूल बटन की तरह</string>
+    <string name="unica_bixby_summary_1">Gemini विंडो खोलें</string>
+    <string name="unica_bixby_name_2">कैमरा</string>
+    <string name="unica_bixby_summary_2">कैमरा खोलें</string>
+    <string name="unica_bixby_name_3">टॉर्च</string>
+    <string name="unica_bixby_summary_3">टॉर्च चालू या बंद करें</string>
+    <string name="unica_bixby_name_4">स्क्रीनशॉट</string>
+    <string name="unica_bixby_summary_4">पूरी स्क्रीन कैप्चर करें</string>
+    <string name="unica_bixby_name_5">मीडिया चलाएं या रोकें</string>
+    <string name="unica_bixby_summary_5">जो चल रहा है उसे रोकें या फिर से चलाएं</string>
+    <string name="unica_bixby_name_6">ध्वनि मोड</string>
+    <string name="unica_bixby_summary_6">ध्वनि, कंपन और म्यूट के बीच बदलें</string>
+    <string name="unica_bixby_name_7">परेशान न करें</string>
+    <string name="unica_bixby_summary_7">परेशान न करें चालू या बंद करें</string>
+    <string name="unica_bixby_name_8">कुछ न करें</string>
+    <string name="unica_bixby_summary_8">Bixby बटन को अनदेखा किया जाता है</string>
+    <string name="unica_bixby_summary_8_hold">दबाकर रखने से कुछ अतिरिक्त नहीं होता</string>
+</resources>

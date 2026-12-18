@@ -1,22 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen android:title="Bixby button" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.extra.ExtraSettingsFragment"
+<PreferenceScreen android:title="@string/unica_bixby_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.extra.ExtraSettingsFragment"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
-    <com.android.settingslib.widget.TopIntroPreference android:title="Choose what happens when you press the Bixby button on the left side of the phone." android:key="unica_bixby_intro" settings:searchable="false" />
-    <PreferenceCategory android:title="Assistants" android:key="unica_bixby_group_0">
-        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="Bixby" android:summary="Open Bixby, like the stock button" android:key="unica_bixby_action_0" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
-        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="Google Gemini" android:summary="Open the Gemini overlay" android:key="unica_bixby_action_1" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
-    </PreferenceCategory>
-    <PreferenceCategory android:title="Quick actions" android:key="unica_bixby_group_1">
-        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="Camera" android:summary="Open the camera" android:key="unica_bixby_action_2" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
-        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="Flashlight" android:summary="Turn the flashlight on or off" android:key="unica_bixby_action_3" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
-        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="Screenshot" android:summary="Capture the whole screen" android:key="unica_bixby_action_4" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
-        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="Play or pause media" android:summary="Pause or resume what is playing" android:key="unica_bixby_action_5" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
-    </PreferenceCategory>
-    <PreferenceCategory android:title="Sound" android:key="unica_bixby_group_2">
-        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="Sound mode" android:summary="Switch between sound, vibrate and mute" android:key="unica_bixby_action_6" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
-        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="Do not disturb" android:summary="Turn Do not disturb on or off" android:key="unica_bixby_action_7" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
-    </PreferenceCategory>
-    <PreferenceCategory android:title="Off" android:key="unica_bixby_group_3">
-        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="Do nothing" android:summary="The Bixby button is ignored" android:key="unica_bixby_action_8" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
+    <com.android.settingslib.widget.IllustrationPreference android:selectable="false" android:key="unica_bixby_illustration" settings:lottie_rawRes="@drawable/unica_bixby_key_illustration" settings:searchable="false" />
+    <com.android.settingslib.widget.TopIntroPreference android:title="@string/unica_bixby_intro" android:key="unica_bixby_intro" settings:searchable="false" />
+    <PreferenceCategory android:key="unica_bixby_main">
+        <SecPreference android:title="@string/unica_bixby_press" android:key="unica_bixby_action" android:fragment="io.mesalabs.unica.settings.ui.BixbyPressSettingsFragment" settings:controller="io.mesalabs.unica.settings.ui.BixbyKeyPreferenceController" />
+        <SecPreference android:title="@string/unica_bixby_hold" android:key="unica_bixby_long_action" android:fragment="io.mesalabs.unica.settings.ui.BixbyHoldSettingsFragment" settings:controller="io.mesalabs.unica.settings.ui.BixbyKeyPreferenceController" />
     </PreferenceCategory>
 </PreferenceScreen>

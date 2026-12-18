@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_bixby_title">Кнопка Bixby</string>
+    <string name="unica_bixby_intro">Выберыце, што робіць кнопка Bixby пры націсканні або ўтрыманні.</string>
+    <string name="unica_bixby_press">Націсканне</string>
+    <string name="unica_bixby_hold">Утрыманне</string>
+    <string name="unica_bixby_press_intro">Выберыце, што адбываецца пры націсканні кнопкі Bixby.</string>
+    <string name="unica_bixby_hold_intro">Выберыце, што адбываецца пры ўтрыманні кнопкі Bixby. Звычайнае націсканне тады спрацоўвае пры адпусканні.</string>
+    <string name="unica_bixby_cat_assistants">Асістэнты</string>
+    <string name="unica_bixby_cat_quick">Хуткія дзеянні</string>
+    <string name="unica_bixby_cat_sound">Гук</string>
+    <string name="unica_bixby_cat_off">Выкл.</string>
+    <string name="unica_bixby_summary_0">Адкрыць Bixby, як стандартная кнопка</string>
+    <string name="unica_bixby_summary_1">Адкрыць акно Gemini</string>
+    <string name="unica_bixby_name_2">Камера</string>
+    <string name="unica_bixby_summary_2">Адкрыць камеру</string>
+    <string name="unica_bixby_name_3">Ліхтарык</string>
+    <string name="unica_bixby_summary_3">Уключыць або выключыць ліхтарык</string>
+    <string name="unica_bixby_name_4">Здымак экрана</string>
+    <string name="unica_bixby_summary_4">Зняць увесь экран</string>
+    <string name="unica_bixby_name_5">Прайграванне або паўза</string>
+    <string name="unica_bixby_summary_5">Прыпыніць або працягнуць прайграванне</string>
+    <string name="unica_bixby_name_6">Рэжым гуку</string>
+    <string name="unica_bixby_summary_6">Пераключэнне паміж гукам, вібрацыяй і без гуку</string>
+    <string name="unica_bixby_name_7">Не турбаваць</string>
+    <string name="unica_bixby_summary_7">Уключыць або выключыць рэжым «Не турбаваць»</string>
+    <string name="unica_bixby_name_8">Нічога не рабіць</string>
+    <string name="unica_bixby_summary_8">Кнопка Bixby ігнаруецца</string>
+    <string name="unica_bixby_summary_8_hold">Утрыманне нічога не дадае</string>
+</resources>

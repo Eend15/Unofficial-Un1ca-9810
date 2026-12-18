@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@string/unica_bixby_hold" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.ui.BixbyKeySettingsFragment"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <com.android.settingslib.widget.TopIntroPreference android:title="@string/unica_bixby_hold_intro" android:key="unica_bixby_long_action_intro" settings:searchable="false" />
+    <PreferenceCategory android:title="@string/unica_bixby_cat_assistants" android:key="unica_bixby_long_action_group_0">
+        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="@string/unica_bixby_name_0" android:summary="@string/unica_bixby_summary_0" android:key="unica_bixby_long_action_0" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
+        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="@string/unica_bixby_name_1" android:summary="@string/unica_bixby_summary_1" android:key="unica_bixby_long_action_1" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/unica_bixby_cat_quick" android:key="unica_bixby_long_action_group_1">
+        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="@string/unica_bixby_name_2" android:summary="@string/unica_bixby_summary_2" android:key="unica_bixby_long_action_2" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
+        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="@string/unica_bixby_name_3" android:summary="@string/unica_bixby_summary_3" android:key="unica_bixby_long_action_3" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
+        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="@string/unica_bixby_name_4" android:summary="@string/unica_bixby_summary_4" android:key="unica_bixby_long_action_4" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
+        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="@string/unica_bixby_name_5" android:summary="@string/unica_bixby_summary_5" android:key="unica_bixby_long_action_5" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/unica_bixby_cat_sound" android:key="unica_bixby_long_action_group_2">
+        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="@string/unica_bixby_name_6" android:summary="@string/unica_bixby_summary_6" android:key="unica_bixby_long_action_6" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
+        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="@string/unica_bixby_name_7" android:summary="@string/unica_bixby_summary_7" android:key="unica_bixby_long_action_7" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/unica_bixby_cat_off" android:key="unica_bixby_long_action_group_3">
+        <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="@string/unica_bixby_name_8" android:summary="@string/unica_bixby_summary_8_hold" android:key="unica_bixby_long_action_8" settings:controller="io.mesalabs.unica.settings.ui.BixbyActionRadioPreferenceController" />
+    </PreferenceCategory>
+</PreferenceScreen>
