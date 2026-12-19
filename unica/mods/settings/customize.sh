@@ -51,6 +51,13 @@ SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
     'invoke-static {}, Lcom/android/settings/Utils;->getSalesCode()Ljava/lang/String;' \
     '    if-eqz p2, :unica_show_imei\n\n    invoke-static {p0}, Lio/mesalabs/unica/settings/spoof/HideImeiPreferenceController;->isHidden(Landroid/content/Context;)Z\n\n    move-result v0\n\n    if-eqz v0, :unica_show_imei\n\n    const-string v0, "********"\n\n    return-object v0\n\n    :unica_show_imei\n    invoke-static {}, Lcom/android/settings/Utils;->getSalesCode()Ljava/lang/String;'
 
+# Mask the serial number shown in Settings as well
+SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+    "smali_classes3/com/samsung/android/settings/deviceinfo/SecDeviceInfoUtils.smali" "replace" \
+    'getSerialNumber(Landroid/content/Context;)Ljava/lang/String;' \
+    'invoke-static {}, Landroid/os/Build;->getSerial()Ljava/lang/String;' \
+    '    invoke-static {p0}, Lio/mesalabs/unica/settings/spoof/HideImeiPreferenceController;->isHidden(Landroid/content/Context;)Z\n\n    move-result v0\n\n    if-eqz v0, :unica_show_serial\n\n    const-string v0, "********"\n\n    return-object v0\n\n    :unica_show_serial\n    invoke-static {}, Landroid/os/Build;->getSerial()Ljava/lang/String;'
+
 LOG_STEP_IN "- Adding UN1CA Settings"
 
 # Dynamically patch SecSettings

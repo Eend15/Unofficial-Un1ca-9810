@@ -366,3 +366,37 @@ if [ -f "$WORK_DIR/system/system/lib64/libhwui.so" ]; then
     LOG_STEP_OUT
 fi
 
+# Notification highlights (Galaxy AI): the S26 Settings ship config_na_enable=true,
+# the source firmware Settings have it false and hide the menu
+EVAL "sed -i \"s/config_na_enable\\\">false/config_na_enable\\\">true/\" \"$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/res/values/bools.xml\""
+
+# Audio eraser: the separator model runs on the Mali GPU in fp32 because the S24 libsbs
+# only allows fp16 on its light model. In fp32 it needs ~1.4 s of GPU time per 2 s of
+# audio during playback, which starves the editor preview (~3 fps). fp16 halves that.
+python3 - "$WORK_DIR/system/system/lib64/libsbs.so" <<'PY' || ABORT "libsbs.so patch failed"
+from pathlib import Path
+import subprocess, sys
+
+lib = Path(sys.argv[1])
+data = bytearray(lib.read_bytes())
+sym = "_ZN24MultiSourceSeparatorFreq4initEv"
+start = size = None
+for line in subprocess.check_output(["readelf", "-sW", str(lib)], text=True).splitlines():
+    parts = line.split()
+    if len(parts) >= 8 and parts[7] == sym and parts[3] == "FUNC":
+        start, size = int(parts[1], 16), int(parts[2])
+assert start, f"{sym} not found in libsbs.so"
+# Code segment offset: file offset = vaddr - p_vaddr + p_offset
+for line in subprocess.check_output(["readelf", "-lW", str(lib)], text=True).splitlines():
+    parts = line.split()
+    if parts[:1] == ["LOAD"] and "E" in parts[6:-1]:
+        off, vaddr = int(parts[1], 16), int(parts[2], 16)
+start = start - vaddr + off
+old = bytes.fromhex("e3031f2a")  # mov w3, wzr (allow precision loss = false)
+new = bytes.fromhex("23008052")  # mov w3, #1
+hits = [i for i in range(start, start + size, 4) if data[i:i+4] == old]
+assert len(hits) == 1, f"Expected one precision flag in {sym}, found {len(hits)}"
+data[hits[0]:hits[0]+4] = new
+lib.write_bytes(data)
+print("Enabled fp16 GPU inference for the audio eraser separator")
+PY
